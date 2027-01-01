@@ -1,0 +1,36 @@
+apiVersion: dockilot.io/repository/v1
+id: wordpress-with-openlitespeed
+name: WordPress with Openlitespeed
+description: WordPress served by OpenLiteSpeed, a high-performance web server with built-in LSPHP and HTTP/3.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/wordpress.svg
+tags:
+  - cms
+  - blog
+  - wordpress
+  - openlitespeed
+  - litespeed
+  - php
+  - mariadb
+versions:
+  - version: 2026.11.19
+    compose: compose.yaml
+    releasedAt: 2026-11-19
+    notes: |-
+      Once deployed, give a domain to: openlitespeed (port 80).
+      Documentation: https://openlitespeed.org/kb/
+    variables:
+      - name: SERVICE_USER_WORDPRESS
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_WORDPRESS
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_PASSWORD_ROOT
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+    sha256: 7b06f31eda020303dd74d3e0e8a5f9e8338cf7e2ee7f552f84be98512f618e3e

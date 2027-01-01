@@ -1,0 +1,56 @@
+apiVersion: dockilot.io/repository/v1
+id: lobe-chat
+name: Lobe Chat
+description: LobeHub (formerly Lobe Chat) is an open-source AI chat and agent workspace for many model providers.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/lobe-chat.png
+tags:
+  - ai
+  - chat
+  - openai
+  - llm
+  - chatbot
+  - agent
+  - lobehub
+versions:
+  - version: 2026.11.17
+    compose: compose.yaml
+    releasedAt: 2026-11-17
+    notes: |-
+      Once deployed, give a domain to: lobe-chat (port 3210, the address of SERVICE_URL_LOBECHAT); rustfs (port 9000, the address of SERVICE_URL_RUSTFS).
+      Documentation: https://lobehub.com/docs/self-hosting/platform/docker-compose
+    variables:
+      - name: SERVICE_URL_LOBECHAT
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: SERVICE_REALBASE64_32_KEYVAULTS
+        description: "32 random bytes in Base64: openssl rand -base64 32"
+        required: true
+        secret: true
+        generate: base64:32
+      - name: SERVICE_REALBASE64_32_AUTH
+        description: "32 random bytes in Base64: openssl rand -base64 32"
+        required: true
+        secret: true
+        generate: base64:32
+      - name: SERVICE_PASSWORD_POSTGRES
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_URL_RUSTFS
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: SERVICE_USER_RUSTFS
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_RUSTFS
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: OPENAI_API_KEY
+        required: false
+        secret: true
+        generate: none
+    sha256: 3f3c438c196f0088e2f967a17297aaa73df321ad9eb812e60e99931ff9cc7827

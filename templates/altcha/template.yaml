@@ -1,0 +1,25 @@
+apiVersion: dockilot.io/repository/v1
+id: altcha
+name: Altcha
+description: ALTCHA Sentinel protects websites and APIs from spam, bots, and abuse.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/altcha.svg
+tags:
+  - security
+  - captcha
+  - anti-spam
+  - bot protection
+  - privacy
+versions:
+  - version: 2026.11.26
+    compose: compose.yaml
+    releasedAt: 2026-11-26
+    notes: |-
+      Once deployed, give a domain to: altcha (port 8080).
+      Documentation: https://altcha.org/docs/sentinel/install/docker/
+    variables:
+      - name: SERVICE_PASSWORD_ALTCHA
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+    sha256: cc2e734ed8343c528e17b008d2f549099aed21a45d980518ad02b53ba8efffab

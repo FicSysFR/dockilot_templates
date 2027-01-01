@@ -1,0 +1,30 @@
+# Converted from https://github.com/coollabsio/coolify/blob/HEAD/templates/compose/spacebot.yaml
+# Copyright of the authors of Coolify, under the Apache License 2.0. Changed for Dockilot.
+
+services:
+  spacebot:
+    image: "ghcr.io/spacedriveapp/spacebot:v0.5.0"
+    environment:
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - OPENROUTER_API_KEY=${OPENROUTER_API_KEY}
+      - DISCORD_BOT_TOKEN=${DISCORD_BOT_TOKEN}
+      - SLACK_BOT_TOKEN=${SLACK_BOT_TOKEN}
+      - SLACK_APP_TOKEN=${SLACK_APP_TOKEN}
+      - BRAVE_SEARCH_API_KEY=${BRAVE_SEARCH_API_KEY}
+      - SPACEBOT_CHANNEL_MODEL=${SPACEBOT_CHANNEL_MODEL}
+      - SPACEBOT_WORKER_MODEL=${SPACEBOT_WORKER_MODEL}
+    volumes:
+      - "spacebot-data:/data"
+    security_opt:
+      - seccomp=unconfined
+    shm_size: 1g
+    healthcheck:
+      test: [ "CMD", "curl", "-sf", "http://localhost:19898/api/health" ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped
+    stop_grace_period: 30s
+volumes:
+  spacebot-data: {}

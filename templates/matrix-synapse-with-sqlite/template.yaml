@@ -1,0 +1,40 @@
+apiVersion: dockilot.io/repository/v1
+id: matrix-synapse-with-sqlite
+name: Matrix Synapse with SQLite
+description: Chat securely with your family, friends, community, or build great apps with Matrix!
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/matrix.svg
+tags:
+  - messaging
+  - chat
+  - slack
+  - discord
+  - voip
+  - video
+  - call
+  - matrix
+  - synapse
+  - sqlite
+versions:
+  - version: 2026.11.17
+    compose: compose.yaml
+    releasedAt: 2026-11-17
+    notes: |-
+      SYNAPSE_SERVER_NAME is permanent and cannot be changed after first deployment!
+      Once deployed, give a domain to: synapse (port 8008).
+      Documentation: https://element-hq.github.io/synapse/latest/welcome_and_overview.html
+    variables:
+      - name: SYNAPSE_SERVER_NAME
+        required: true
+      - name: SERVICE_USER_ADMIN
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_ADMIN
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_URL_SYNAPSE
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+    sha256: b6134e6cbd4523e4950eb44b7d57f84b795939dccac6dff7a02c17fb79bde5a4

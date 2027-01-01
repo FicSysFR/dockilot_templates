@@ -1,0 +1,146 @@
+apiVersion: dockilot.io/repository/v1
+id: openclaw
+name: Openclaw
+description: AI-powered coding assistant with multi-provider support and browser automation.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/openclaw.svg
+tags:
+  - ai
+  - coding
+  - assistant
+  - llm
+  - anthropic
+  - openai
+  - automation
+versions:
+  - version: 2026.12.29
+    compose: compose.yaml
+    releasedAt: 2026-12-29
+    notes: |-
+      Once deployed, give a domain to: openclaw (port 8080).
+      Documentation: https://docs.openclaw.ai
+    variables:
+      - name: SERVICE_USER_OPENCLAW
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_OPENCLAW
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_PASSWORD_64_GATEWAYTOKEN
+        description: "64 letters and digits, such as the output of: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: alphanumeric:64
+      - name: ANTHROPIC_API_KEY
+        required: false
+        secret: true
+        generate: none
+      - name: OPENAI_API_KEY
+        required: false
+        secret: true
+        generate: none
+      - name: OPENROUTER_API_KEY
+        required: false
+        secret: true
+        generate: none
+      - name: GEMINI_API_KEY
+        required: false
+        secret: true
+        generate: none
+      - name: XAI_API_KEY
+        required: false
+        secret: true
+        generate: none
+      - name: GROQ_API_KEY
+        required: false
+        secret: true
+        generate: none
+      - name: MISTRAL_API_KEY
+        required: false
+        secret: true
+        generate: none
+      - name: CEREBRAS_API_KEY
+        required: false
+        secret: true
+        generate: none
+      - name: VENICE_API_KEY
+        required: false
+        secret: true
+        generate: none
+      - name: MOONSHOT_API_KEY
+        required: false
+        secret: true
+        generate: none
+      - name: KIMI_API_KEY
+        required: false
+        secret: true
+        generate: none
+      - name: MINIMAX_API_KEY
+        required: false
+        secret: true
+        generate: none
+      - name: ZAI_API_KEY
+        required: false
+        secret: true
+        generate: none
+      - name: AI_GATEWAY_API_KEY
+        required: false
+        secret: true
+        generate: none
+      - name: OPENCODE_API_KEY
+        required: false
+        secret: true
+        generate: none
+      - name: SYNTHETIC_API_KEY
+        required: false
+        secret: true
+        generate: none
+      - name: COPILOT_GITHUB_TOKEN
+        required: false
+        secret: true
+        generate: none
+      - name: XIAOMI_API_KEY
+        required: false
+        secret: true
+        generate: none
+      - name: OPENCLAW_PRIMARY_MODEL
+        required: false
+      - name: DEEPGRAM_API_KEY
+        required: false
+        secret: true
+        generate: none
+      - name: AWS_ACCESS_KEY_ID
+        required: false
+      - name: AWS_SECRET_ACCESS_KEY
+        required: false
+        secret: true
+        generate: none
+      - name: AWS_SESSION_TOKEN
+        required: false
+        secret: true
+        generate: none
+      - name: OLLAMA_BASE_URL
+        required: false
+      - name: TELEGRAM_BOT_TOKEN
+        required: false
+        secret: true
+        generate: none
+      - name: DISCORD_BOT_TOKEN
+        required: false
+        secret: true
+        generate: none
+      - name: SLACK_BOT_TOKEN
+        required: false
+        secret: true
+        generate: none
+      - name: SLACK_APP_TOKEN
+        required: false
+        secret: true
+        generate: none
+      - name: WHATSAPP_ENABLED
+        required: false
+      - name: OPENCLAW_DOCKER_APT_PACKAGES
+        required: false
+    sha256: 2278a70edf7423d05333621ed40edf4d8ba9c526b4f5be3c45d68e7d7093faed

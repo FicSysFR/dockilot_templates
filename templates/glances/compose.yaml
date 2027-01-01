@@ -1,0 +1,28 @@
+# Converted from https://github.com/coollabsio/coolify/blob/HEAD/templates/compose/glances.yaml
+# Copyright of the authors of Coolify, under the Apache License 2.0. Changed for Dockilot.
+
+services:
+  glances:
+    image: nicolargo/glances:4.5.9
+    restart: unless-stopped
+    environment:
+      - GLANCES_OPT=-w
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - /run/user/1000/podman/podman.sock:/run/user/1000/podman/podman.sock:ro
+    pid: "host"
+    privileged: true
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://localhost:61208" ]
+      interval: 2s
+      timeout: 10s
+      retries: 30
+    stop_grace_period: 30s
+    # Uncomment for GPU compatibilty (Nvidia) inside the container
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: 1
+    #           capabilities: [gpu]

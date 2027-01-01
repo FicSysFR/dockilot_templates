@@ -1,0 +1,33 @@
+# Converted from https://github.com/coollabsio/coolify/blob/HEAD/templates/compose/mailpit.yaml
+# Copyright of the authors of Coolify, under the Apache License 2.0. Changed for Dockilot.
+
+services:
+  mailpit:
+    image: axllent/mailpit:v1.33.1
+    ports:
+      - 1025:1025
+    volumes:
+      - "mailpit-data:/data"
+    environment:
+      - MP_MAX_MESSAGES=5000
+      - MP_DATABASE=/data/mailpit.db
+      - MP_SMTP_AUTH_ACCEPT_ANY=1
+      - MP_SMTP_AUTH_ALLOW_INSECURE=1
+      - MP_UI_AUTH_FILE=/data/htpasswd
+    healthcheck:
+      test: [ "CMD", "/mailpit", "readyz" ]
+      interval: 5s
+      timeout: 20s
+      retries: 10
+    configs:
+      - source: mailpit-htpasswd
+        target: /data/htpasswd
+        mode: "0755"
+    restart: unless-stopped
+    stop_grace_period: 30s
+volumes:
+  mailpit-data: {}
+configs:
+  mailpit-htpasswd:
+    content: |+
+      

@@ -1,0 +1,18 @@
+# Converted from https://github.com/coollabsio/coolify/blob/HEAD/templates/compose/trailbase.yaml
+# Copyright of the authors of Coolify, under the Apache License 2.0. Changed for Dockilot.
+
+services:
+  trailbase:
+    image: trailbase/trailbase:0.35.12
+    volumes:
+      - trailbase-data:/app/traildepot
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://127.0.0.1:4000/api/healthcheck" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    restart: unless-stopped
+    stop_grace_period: 30s
+volumes:
+  trailbase-data: {}

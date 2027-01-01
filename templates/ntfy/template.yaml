@@ -1,0 +1,40 @@
+apiVersion: dockilot.io/repository/v1
+id: ntfy
+name: Ntfy
+description: ntfy is a simple HTTP-based pub-sub notification service. It allows you to send notifications to your phone or desktop via scripts from any computer, and/or using a REST API.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/ntfy.svg
+tags:
+  - messaging
+  - ntfy
+  - notification
+  - push notification
+  - pub-sub
+  - notify
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: ntfy (port 80).
+      Documentation: https://docs.ntfy.sh/
+    variables:
+      - name: SERVICE_URL_NTFY
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: NTFY_SMTP_SENDER_PASS
+        required: false
+        secret: true
+        generate: none
+      - name: UPSTREAM_ACCESS_TOKEN
+        required: false
+        secret: true
+        generate: none
+      - name: NTFY_WEB_PUSH_PUBLIC_KEY
+        required: false
+      - name: NTFY_WEB_PUSH_PRIVATE_KEY
+        required: false
+        secret: true
+        generate: none
+      - name: NTFY_WEB_PUSH_EMAIL_ADDRESS
+        required: false
+    sha256: 34de5eac9ad6579010fc0062a6a97671fc2ad4b26d5d7573dc602249ba7faa98

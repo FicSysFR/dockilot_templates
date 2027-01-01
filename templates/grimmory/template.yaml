@@ -1,0 +1,33 @@
+apiVersion: dockilot.io/repository/v1
+id: grimmory
+name: Grimmory
+description: Grimmory is a self-hosted application for managing your entire book collection in one place. Organize, read, annotate, sync across devices, and share without relying on third-party services.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/grimmory.svg
+tags:
+  - books
+  - ebooks
+  - library
+  - reader
+versions:
+  - version: 2026.11.17
+    compose: compose.yaml
+    releasedAt: 2026-11-17
+    notes: |-
+      Once deployed, give a domain to: grimmory (port 80).
+      Documentation: https://github.com/grimmory-tools/grimmory
+    variables:
+      - name: SERVICE_USER_MARIADB
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_MARIADB
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_PASSWORD_MARIADBROOT
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+    sha256: 0e00282ced421815ad54b2b704c15d4efe67beeb2aca2c6a5ca7592ac3074cba

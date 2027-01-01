@@ -1,0 +1,19 @@
+apiVersion: dockilot.io/repository/v1
+id: wordpress-without-database
+name: WordPress Without Database
+description: WordPress is open source software you can use to create a beautiful website, blog, or app.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/wordpress.svg
+tags:
+  - cms
+  - blog
+  - content
+  - management
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: wordpress (port 80).
+      Documentation: https://wordpress.org
+    variables: []
+    sha256: 8333f70a6c5139b4ce952b2f920f362b5addb33fdaf3cab4c6dfca9cc012674e

@@ -1,0 +1,26 @@
+# Converted from https://github.com/coollabsio/coolify/blob/HEAD/templates/compose/terraria-server.yaml
+# Copyright of the authors of Coolify, under the Apache License 2.0. Changed for Dockilot.
+
+services:
+  terraria-server:
+    image: hexlo/terraria-server-docker:1.4.5.8
+    stdin_open: true
+    tty: true
+    ports:
+      - 7777:7777
+    volumes:
+      - terraria-server:/root/.local/share/Terraria/Worlds
+    environment:
+      - worldpath=${WORLDPATH:-/root/.local/share/Terraria/Worlds}
+      - autocreate=${AUTOCREATE:-2}
+      - world=${WORLD:-world1.wld}
+      - difficulty=${DIFFICULTY:-1}
+      - maxplayers=${MAXPLAYERS:-8}
+      - password=${SERVICE_PASSWORD_TERRARIA}
+      - motd=${MOTD:-Welcome to the server!}
+      - language=${LANGUAGE:-en/US}
+      - secure=${SECURE:-1}
+    restart: unless-stopped
+    stop_grace_period: 30s
+volumes:
+  terraria-server: {}

@@ -1,0 +1,13 @@
+# Converted from https://github.com/coollabsio/coolify/blob/HEAD/templates/compose/web-check.yaml
+# Copyright of the authors of Coolify, under the Apache License 2.0. Changed for Dockilot.
+
+services:
+  web-check:
+    image: lissy93/web-check:2.4.2
+    healthcheck:
+      test: [ "CMD", "node", "healthcheck.js" ]
+      interval: 5s
+      timeout: 20s
+      retries: 10
+    restart: unless-stopped
+    stop_grace_period: 30s

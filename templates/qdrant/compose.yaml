@@ -1,0 +1,21 @@
+# Converted from https://github.com/coollabsio/coolify/blob/HEAD/templates/compose/qdrant.yaml
+# Copyright of the authors of Coolify, under the Apache License 2.0. Changed for Dockilot.
+
+services:
+  qdrant:
+    image: "qdrant/qdrant:v1.20.1"
+    environment:
+      - QDRANT__SERVICE__API_KEY=${SERVICE_PASSWORD_QDRANTAPIKEY}
+    volumes:
+      - "qdrant-storage:/qdrant/storage"
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - bash -c ':> /dev/tcp/127.0.0.1/6333' || exit 1
+      interval: 5s
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped
+    stop_grace_period: 30s
+volumes:
+  qdrant-storage: {}

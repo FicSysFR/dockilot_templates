@@ -1,0 +1,76 @@
+apiVersion: dockilot.io/repository/v1
+id: n8n-with-postgres-worker-and-ai-assistant
+name: n8n with Postgres Worker and AI Assistant
+description: n8n with queue mode, workers, and n8n Assistant.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/n8n.png
+tags:
+  - automation
+  - n8n
+  - workflow
+  - open
+  - source
+  - low
+  - code
+  - queue
+  - worker
+  - scalable
+  - assistant
+  - ai
+  - sandbox
+  - searxng
+versions:
+  - version: 2026.11.19
+    compose: compose.yaml
+    releasedAt: 2026-11-19
+    notes: |-
+      Once deployed, give a domain to: n8n (port 5678).
+      The policy of the host must allow: privileged containers.
+      Documentation: https://docs.n8n.io/deploy/host-n8n/configure-n8n/set-up-n8n-assistant
+    variables:
+      - name: SERVICE_URL_N8N
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: SERVICE_USER_POSTGRES
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_POSTGRES
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_PASSWORD_ENCRYPTION
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_PASSWORD_N8N
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_PASSWORD_SANDBOXAPI
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: N8N_INSTANCE_AI_MODEL_API_KEY
+        required: false
+        secret: true
+        generate: none
+      - name: SERVICE_PASSWORD_SANDBOXREG
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_PASSWORD_SANDBOXRUNNER
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_PASSWORD_SEARXNGSECRET
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+    sha256: 48608607f0c6acff5c1bb71c0999692dbe1d21c65b7ed27333539a39ef359df4

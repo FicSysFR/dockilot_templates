@@ -1,0 +1,53 @@
+apiVersion: dockilot.io/repository/v1
+id: flowise-with-databases
+name: Flowise with Databases
+description: Flowise is an open source low-code tool for developers to build customized LLM orchestration flows & AI agents. Also deploys Redis, Postgres and other services.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/flowise.png
+tags:
+  - ai
+  - lowcode
+  - nocode
+  - llm
+  - openai
+  - anthropic
+  - machine-learning
+  - rag
+  - agents
+  - chatbot
+  - api
+  - team
+  - bot
+  - flows
+versions:
+  - version: 2026.12.29
+    compose: compose.yaml
+    releasedAt: 2026-12-29
+    notes: |-
+      Once deployed, give a domain to: flowise (port 3001); qdrant (port 6333).
+      Coolify marks this template as outdated.
+      Documentation: https://github.com/FlowiseAI/Flowise
+    variables:
+      - name: SERVICE_USER_FLOWISE
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_FLOWISE
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_USER_POSTGRES
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_POSTGRES
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_PASSWORD_QDRANTAPIKEY
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+    sha256: 15a56b7a4cb99becf5ca79ca241d856f2aaea66a218d1749d8f567ef28882257

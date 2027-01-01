@@ -1,0 +1,24 @@
+apiVersion: dockilot.io/repository/v1
+id: docling
+name: Docling
+description: Convert documents (PDF, DOCX, PPTX, images, HTML) to Markdown, JSON, and more using AI-powered document processing.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/docling.png
+tags:
+  - ai
+  - document
+  - pdf
+  - ocr
+  - markdown
+  - extraction
+  - ibm
+  - rag
+  - nlp
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: docling-serve (port 5001).
+      Documentation: https://github.com/DS4SD/docling-serve
+    variables: []
+    sha256: 68e730150e6f08aff711ce1eeddb1ffccaf37c8e13d86676256fb06efb4863f8

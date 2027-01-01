@@ -1,0 +1,21 @@
+apiVersion: dockilot.io/repository/v1
+id: excalidraw
+name: Excalidraw
+description: Virtual whiteboard for sketching hand-drawn like diagrams
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/excalidraw.svg
+tags:
+  - productivity
+  - canvas
+  - diagrams
+  - drawing
+  - whiteboard
+versions:
+  - version: 2026.11.17
+    compose: compose.yaml
+    releasedAt: 2026-11-17
+    notes: |-
+      Once deployed, give a domain to: excalidraw (port 80).
+      Coolify marks this template as outdated.
+      Documentation: https://docs.excalidraw.com/docs
+    variables: []
+    sha256: afb11138999f44db1fec6400fa0e21b7059584a90fc5590ba38b2bcd4865a561

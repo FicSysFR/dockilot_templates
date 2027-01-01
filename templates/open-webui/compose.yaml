@@ -1,0 +1,21 @@
+# Converted from https://github.com/coollabsio/coolify/blob/HEAD/templates/compose/open-webui.yaml
+# Copyright of the authors of Coolify, under the Apache License 2.0. Changed for Dockilot.
+
+services:
+  open-webui:
+    image: "ghcr.io/open-webui/open-webui:v0.13.3"
+    volumes:
+      - "open-webui:/app/backend/data"
+    healthcheck:
+      test:
+        - CMD
+        - curl
+        - "-f"
+        - "http://127.0.0.1:8080"
+      interval: 5s
+      timeout: 30s
+      retries: 10
+    restart: unless-stopped
+    stop_grace_period: 30s
+volumes:
+  open-webui: null

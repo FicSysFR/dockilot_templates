@@ -1,0 +1,20 @@
+apiVersion: dockilot.io/repository/v1
+id: cockpit
+name: Cockpit
+description: Cockpit is a headless content platform that is lightweight, fast and ready for takeoff.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/cockpit.svg
+tags:
+  - cms
+  - cockpit
+  - headless
+  - database
+  - nosql
+versions:
+  - version: 2026.11.17
+    compose: compose.yaml
+    releasedAt: 2026-11-17
+    notes: |-
+      Once deployed, give a domain to: cockpit (port 80).
+      Documentation: https://getcockpit.com/documentation/
+    variables: []
+    sha256: a01feba073f8fe257c97a8e9d8d254eda12f82e73a65260f3652c116a87de358

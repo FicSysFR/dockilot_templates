@@ -1,0 +1,30 @@
+apiVersion: dockilot.io/repository/v1
+id: sftpgo
+name: Sftpgo
+description: SFTPGo is an event-driven SFTP, FTP/S, HTTP/S and WebDAV server.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/sftpgo.png
+tags:
+  - storage
+  - sftpgo
+  - sftp
+  - ftp
+  - file
+  - webdav
+versions:
+  - version: 2026.4.6
+    compose: compose.yaml
+    releasedAt: 2026-04-06
+    notes: |-
+      Once deployed, give a domain to: sftpgo (port 8080).
+      Documentation: https://docs.sftpgo.com/2.7/
+    variables:
+      - name: SERVICE_USER_POSTGRES
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_64_POSTGRES
+        description: "64 letters and digits, such as the output of: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: alphanumeric:64
+    sha256: 0d0377575ef4b8ef528beced04da0a2bf7586b327b684ee7b007a312ae2399b0

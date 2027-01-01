@@ -1,0 +1,41 @@
+apiVersion: dockilot.io/repository/v1
+id: unleash-without-database
+name: Unleash Without Database
+description: Open source feature flag management for enterprises.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/unleash.svg
+tags:
+  - devtools
+  - unleash
+  - feature flags
+  - feature toggles
+  - ab testing
+  - open source
+versions:
+  - version: 2026.12.14
+    compose: compose.yaml
+    releasedAt: 2026-12-14
+    notes: |-
+      Once deployed, give a domain to: unleash (port 4242).
+      Documentation: https://docs.getunleash.io
+    variables:
+      - name: SERVICE_URL_UNLEASH
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: SERVICE_PASSWORD_UNLEASH
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: DATABASE_URL
+        required: false
+      - name: SERVICE_PASSWORD_64_UNLEASHFRONTEND
+        description: "64 letters and digits, such as the output of: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: alphanumeric:64
+      - name: SERVICE_PASSWORD_64_UNLEASHCLIENT
+        description: "64 letters and digits, such as the output of: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: alphanumeric:64
+    sha256: 81cc5cb2267140082f08fcff001a5968bf29bf6eccc389baf89bd7a33e7a3884

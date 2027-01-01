@@ -1,0 +1,57 @@
+apiVersion: dockilot.io/repository/v1
+id: hermes-agent-with-webui
+name: Hermes Agent with Webui
+description: Hermes Agent - autonomous AI agent with persistent memory, scheduling, and a self-hosted web chat UI.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/hermes-agent.png
+tags:
+  - ai
+  - agent
+  - llm
+  - chatbot
+  - hermes
+  - openrouter
+  - anthropic
+  - openai
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: hermes-webui (port 8787).
+      Documentation: https://github.com/nesquena/hermes-webui
+    variables:
+      - name: FIRECRAWL_API_KEY
+        required: false
+        secret: true
+        generate: none
+      - name: OPENROUTER_API_KEY
+        required: false
+        secret: true
+        generate: none
+      - name: ANTHROPIC_API_KEY
+        required: false
+        secret: true
+        generate: none
+      - name: OPENAI_API_KEY
+        required: false
+        secret: true
+        generate: none
+      - name: GOOGLE_API_KEY
+        required: false
+        secret: true
+        generate: none
+      - name: SERVICE_PASSWORD_64_HERMESAPI
+        description: "64 letters and digits, such as the output of: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: alphanumeric:64
+      - name: SERVICE_USER_HERMESWEBUI
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_HERMESWEBUI
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+    sha256: 9c58f49b16db81dacac8445800135d3b3b0f6e449d922037381aafe23a3e99e4

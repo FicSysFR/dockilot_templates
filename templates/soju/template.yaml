@@ -1,0 +1,21 @@
+apiVersion: dockilot.io/repository/v1
+id: soju
+name: Soju
+description: A user-friendly IRC bouncer with a modern web interface
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/soju.svg
+tags:
+  - communication
+  - irc
+  - bouncer
+  - chat
+  - messaging
+  - relay
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: gamja (port 80).
+      Documentation: https://soju.im/
+    variables: []
+    sha256: 4c8cd4ea2b93a53dba1245c014aad03a36be2b659f525fef95812b0ee6787e2e

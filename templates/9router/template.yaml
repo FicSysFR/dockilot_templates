@@ -1,0 +1,41 @@
+apiVersion: dockilot.io/repository/v1
+id: 9router
+name: 9router
+description: Free AI coding gateway. Routes Claude Code, Codex, Cursor, Cline, Copilot requests to 40+ LLM providers with auto-fallback and token savings.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/9router.svg
+tags:
+  - ai
+  - gateway
+  - routing
+  - coding
+  - llm
+  - providers
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: 9router (port 20128).
+      Documentation: https://github.com/decolua/9router
+    variables:
+      - name: SERVICE_PASSWORD_PASSWORD
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_PASSWORD_64_JWTSECRET
+        description: "64 letters and digits, such as the output of: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: alphanumeric:64
+      - name: SERVICE_PASSWORD_KEYSECRET
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_HEX_64_HMACSALT
+        description: "64 hexadecimal digits: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: hex:64
+    sha256: 5e024467ee197e702b6b32f43acdee491cd5bce7da88dcf7716363cea526fe02

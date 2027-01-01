@@ -1,0 +1,22 @@
+# Converted from https://github.com/coollabsio/coolify/blob/HEAD/templates/compose/cyberchef.yaml
+# Copyright of the authors of Coolify, under the Apache License 2.0. Changed for Dockilot.
+
+services:
+  cyberchef:
+    image: ghcr.io/gchq/cyberchef:11.5.0
+    platform: linux/amd64
+    volumes:
+      - cyberchef-data:/app/data
+    healthcheck:
+      test:
+        - CMD
+        - curl
+        - '-f'
+        - 'http://127.0.0.1:8080'
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    restart: unless-stopped
+    stop_grace_period: 30s
+volumes:
+  cyberchef-data: {}

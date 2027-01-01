@@ -1,0 +1,22 @@
+# Converted from https://github.com/coollabsio/coolify/blob/HEAD/templates/compose/electricsql.yaml
+# Copyright of the authors of Coolify, under the Apache License 2.0. Changed for Dockilot.
+
+services:
+  electric:
+    image: electricsql/electric:1.8.1
+    environment:
+      - DATABASE_URL=${DATABASE_URL:?}
+      - ELECTRIC_SECRET=${SERVICE_PASSWORD_64_ELECTRIC}
+      - ELECTRIC_STORAGE_DIR=/app/persistent
+      - ELECTRIC_USAGE_REPORTING=${ELECTRIC_USAGE_REPORTING:-false}
+    volumes:
+      - electric_data:/app/persistent
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://127.0.0.1:3000/v1/health" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+    stop_grace_period: 30s
+volumes:
+  electric_data: {}

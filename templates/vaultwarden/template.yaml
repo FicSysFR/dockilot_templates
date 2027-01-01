@@ -1,0 +1,30 @@
+apiVersion: dockilot.io/repository/v1
+id: vaultwarden
+name: Vaultwarden
+description: Vaultwarden is a password manager that allows you to securely store and manage your passwords.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/bitwarden.svg
+tags:
+  - auth
+  - password manager
+  - security
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: vaultwarden (port 80).
+      Documentation: https://github.com/dani-garcia/vaultwarden
+    variables:
+      - name: SERVICE_URL_VAULTWARDEN
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: SERVICE_PASSWORD_64_ADMIN
+        description: "64 letters and digits, such as the output of: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: alphanumeric:64
+      - name: PUSH_SERVICE_ID
+        required: false
+      - name: PUSH_SERVICE_KEY
+        required: false
+    sha256: 3b8aefa451601fda5659071e574ed11cf0f48591fef487bcbee1b5b111c6d555

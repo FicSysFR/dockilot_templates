@@ -1,0 +1,22 @@
+apiVersion: dockilot.io/repository/v1
+id: triliumnext
+name: Triliumnext
+description: Build your personal knowledge base with TriliumNext Notes.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/triliumnext.svg
+tags:
+  - productivity
+  - self-hosted
+  - notes
+  - todo
+  - organize
+  - markdown
+  - wiki
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: triliumnext (port 8080).
+      Documentation: https://github.com/TriliumNext/Trilium
+    variables: []
+    sha256: b8623d2061bb1213302344c925d3dfa3ff939bae60265d9bb4766406cb6b86f1

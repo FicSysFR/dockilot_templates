@@ -1,0 +1,33 @@
+apiVersion: dockilot.io/repository/v1
+id: wikijs
+name: Wikijs
+description: The most powerful and extensible open source Wiki software.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/wikijs.svg
+tags:
+  - cms
+  - wiki
+  - collaboration
+  - documentation
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: wikijs (port 3000).
+      Documentation: https://docs.js.wiki
+    variables:
+      - name: SERVICE_PASSWORD_ADMIN
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_USER_POSTGRES
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_POSTGRES
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+    sha256: 78027eadce1c7493d45649919ccc234bc6cdd25420e4fe84f419ea6a92d4de50

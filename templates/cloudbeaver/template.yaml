@@ -1,0 +1,25 @@
+apiVersion: dockilot.io/repository/v1
+id: cloudbeaver
+name: Cloudbeaver
+description: CloudBeaver is a lightweight web application designed for comprehensive data management.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/cloudbeaver.svg
+tags:
+  - devtools
+  - dbeaver
+  - data management
+  - data
+  - database
+  - mysql
+  - postgres
+  - sqlite
+  - sql
+  - mongodb
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: cloudbeaver (port 8978).
+      Documentation: https://dbeaver.com/docs/cloudbeaver/
+    variables: []
+    sha256: 746cda1e99f974461b6266fa5884faf4abe4e8254a2c9bf73e99db1973845660

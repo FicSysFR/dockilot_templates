@@ -1,0 +1,23 @@
+apiVersion: dockilot.io/repository/v1
+id: pgadmin
+name: Pgadmin
+description: pgAdmin is a web-based database management tool for administering your PostgreSQL databases through a user-friendly interface.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/postgresql.svg
+tags:
+  - database
+  - database management
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: pgadmin (port 80).
+      Documentation: https://www.pgadmin.org/docs/pgadmin4/latest/container_deployment.html
+    variables:
+      - name: PGADMIN_DEFAULT_EMAIL
+        required: true
+      - name: PGADMIN_DEFAULT_PASSWORD
+        required: true
+        secret: true
+        generate: none
+    sha256: 7d28068aebfddc8ba730c818545296204fcb49d6dc49c8979e21f1e27e06a725

@@ -1,0 +1,58 @@
+apiVersion: dockilot.io/repository/v1
+id: gitlab
+name: Gitlab
+description: The all-in-one DevOps platform for seamless collaboration and continuous delivery.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/gitlab.svg
+tags:
+  - git
+  - gitlab
+  - devops
+  - continuousintegration
+  - continuousdelivery
+  - versioncontrol
+  - collaboration
+  - ci/cd
+  - sourcecodemanagement
+  - automation
+  - codereview
+  - agiledevelopment
+  - projectmanagement
+  - opensource
+  - repositoryhosting
+  - pipelineautomation
+  - softwaredevelopment
+  - issuetracking
+  - teamcollaboration
+  - deploymentautomation
+  - securityintegration
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: gitlab (port 80).
+      Documentation: https://docs.gitlab.com/ee/install/docker.html
+    variables:
+      - name: SERVICE_PASSWORD_GITLAB
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_URL_GITLAB
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: GITLAB_SMTP_ADDRESS
+        required: false
+      - name: GITLAB_SMTP_USER_NAME
+        required: false
+      - name: GITLAB_SMTP_PASSWORD
+        required: false
+        secret: true
+        generate: none
+      - name: GITLAB_SMTP_DOMAIN
+        required: false
+      - name: GITLAB_EMAIL_FROM
+        required: false
+      - name: GITLAB_EMAIL_REPLY_TO
+        required: false
+    sha256: cdf55e2eddc8e465f415d3a51964a1083a266ee2bfba9351a9a422065f98f67c

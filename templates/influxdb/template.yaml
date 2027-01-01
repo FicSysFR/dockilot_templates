@@ -1,0 +1,35 @@
+apiVersion: dockilot.io/repository/v1
+id: influxdb
+name: Influxdb
+description: Open source time series database for metrics, events, and analytics.
+tags:
+  - databases
+  - influxdb
+  - time series
+  - metrics
+  - iot
+  - monitoring
+  - telegraf
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: influxdb (port 8086).
+      Documentation: https://docs.influxdata.com/influxdb/
+    variables:
+      - name: SERVICE_USER_INFLUXDB
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_INFLUXDB
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_PASSWORD_INFLUXDBTOKEN
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+    sha256: a79ca4da8bc08195f5bfabd779ad53c0e0e9ec8e971a8f75a395bc046f901c20

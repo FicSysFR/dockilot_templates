@@ -1,0 +1,36 @@
+apiVersion: dockilot.io/repository/v1
+id: gitea-with-mysql
+name: Gitea with MySQL
+description: Gitea is a self-hosted, lightweight Git service, offering version control, collaboration, and code hosting.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/gitea.svg
+tags:
+  - git
+  - version control
+  - collaboration
+  - code
+  - hosting
+  - lightweight
+  - mysql
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: gitea (port 3000).
+      Documentation: https://docs.gitea.com
+    variables:
+      - name: SERVICE_USER_MYSQL
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_MYSQL
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_PASSWORD_MYSQLROOT
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+    sha256: 681da27e85524d745bbc783e2956c47cbe3874d49214b36dc2e3dc0f8dd6c858

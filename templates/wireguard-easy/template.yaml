@@ -1,0 +1,32 @@
+apiVersion: dockilot.io/repository/v1
+id: wireguard-easy
+name: Wireguard Easy
+description: The easiest way to run WireGuard VPN + Web-based Admin UI.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/wireguard.svg
+tags:
+  - vpn
+  - wireguard
+  - web
+  - admin
+versions:
+  - version: 2026.11.17
+    compose: compose.yaml
+    releasedAt: 2026-11-17
+    notes: |-
+      Once deployed, give a domain to: wg-easy (port 51821).
+      The policy of the host must allow: the host path /lib/modules; the capability NET_ADMIN, as good as root; the capability SYS_MODULE, as good as root; kernel parameters.
+      Documentation: https://wg-easy.github.io/wg-easy/latest/
+    variables:
+      - name: SERVICE_USER_ADMIN
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_ADMIN
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_FQDN_WIREGUARDEASY
+        description: Public domain alone, such as app.example.com
+        required: true
+    sha256: 0cb08efe53f281b3b6fbd258fb0feb47b20f0e4e1b966b4cfa4ed840fa55e270

@@ -1,0 +1,25 @@
+apiVersion: dockilot.io/repository/v1
+id: vert
+name: Vert
+description: The next-generation file converter. Open source, fully local and free forever.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/vert.png
+tags:
+  - devtools
+  - converter
+  - file
+  - documents
+  - files
+  - ffmpeg
+  - wasm
+versions:
+  - version: 2025.8.17
+    compose: compose.yaml
+    releasedAt: 2025-08-17
+    notes: |-
+      Once deployed, give a domain to: vert (port 80).
+      Documentation: https://github.com/VERT-sh/VERT
+    variables:
+      - name: SERVICE_URL_VERT
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+    sha256: 9c2f6e0029c2d619d840cc8bfde1c138d2d0b0ff6cf33281b17f4ce648bb5617

@@ -1,0 +1,51 @@
+apiVersion: dockilot.io/repository/v1
+id: limesurvey
+name: Limesurvey
+description: Simple, quick and anonymous online survey tool that's bursting with juicy insights.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/limesurvey.svg
+tags:
+  - productivity
+  - online survey
+  - forms
+  - no code
+  - open source
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: limesurvey (port 80).
+      Documentation: https://www.limesurvey.org/manual/
+    variables:
+      - name: SERVICE_PASSWORD_MYSQL
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_USER_MYSQL
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_ADMIN
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: LIMESURVEY_FROM_EMAIL
+        required: false
+      - name: LIMESURVEY_SMTP_HOST
+        required: false
+      - name: LIMESURVEY_SMTP_USER
+        required: false
+      - name: LIMESURVEY_SMTP_PASSWORD
+        required: false
+        secret: true
+        generate: none
+      - name: LIMESURVEY_SMTP_SSL
+        required: false
+      - name: SERVICE_PASSWORD_MYSQLROOT
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+    sha256: 5040798ddcdbc97e5939d73800c0d4153654029615d718c0bcd1d32cd331b661

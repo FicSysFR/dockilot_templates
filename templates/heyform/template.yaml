@@ -1,0 +1,42 @@
+apiVersion: dockilot.io/repository/v1
+id: heyform
+name: Heyform
+description: Allows anyone to create engaging conversational forms for surveys, questionnaires, quizzes, and polls. No coding skills required.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/heyform.svg
+tags:
+  - productivity
+  - form
+  - builder
+  - forms
+  - survey
+  - quiz
+  - open source
+  - self-hosted
+  - docker
+versions:
+  - version: 2026.11.17
+    compose: compose.yaml
+    releasedAt: 2026-11-17
+    notes: |-
+      Once deployed, give a domain to: heyform (port 9157).
+      Documentation: https://docs.heyform.net/open-source/self-hosting
+    variables:
+      - name: SERVICE_URL_HEYFORM
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: SERVICE_BASE64_64_SESSION
+        description: "64 letters and digits, such as the output of: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: alphanumeric:64
+      - name: SERVICE_BASE64_64_FORM
+        description: "64 letters and digits, such as the output of: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: alphanumeric:64
+      - name: SERVICE_PASSWORD_KEYDB
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+    sha256: e854d995553c90e5c9cd549002ae21997290a697ebe5a8eff9496d18ce09bf4b

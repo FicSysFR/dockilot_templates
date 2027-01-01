@@ -1,0 +1,21 @@
+apiVersion: dockilot.io/repository/v1
+id: jupyter-notebook-python
+name: Jupyter Notebook Python
+description: Jupyter Notebook is an open-source web application that allows you to create and share documents that contain live code, equations, visualizations, and narrative text.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/jupyter.svg
+tags:
+  - devtools
+  - notebook
+  - python
+  - data
+  - analysis
+versions:
+  - version: 2026.11.17
+    compose: compose.yaml
+    releasedAt: 2026-11-17
+    notes: |-
+      Once deployed, give a domain to: jupyter-notebook-python (port 8888).
+      The policy of the host must allow: the host path /jupyter.
+      Documentation: https://jupyter.org/
+    variables: []
+    sha256: 3f8941b8172bc108122f30fdfeecb87f72ccc8edeba387fc336f0be87b7e3ccb

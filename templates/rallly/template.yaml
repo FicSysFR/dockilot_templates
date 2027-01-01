@@ -1,0 +1,54 @@
+apiVersion: dockilot.io/repository/v1
+id: rallly
+name: Rallly
+description: Rallly is an open-source scheduling and collaboration tool designed to make organizing events and meetings easier.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/rallly.svg
+tags:
+  - productivity
+  - scheduling
+  - rallly
+  - events
+  - meeting
+  - doodle
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: rallly (port 3000).
+      Documentation: https://support.rallly.co/self-hosting/introduction
+    variables:
+      - name: SERVICE_PASSWORD_POSTGRES
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_USER_POSTGRES
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_64_RALLLY
+        description: "64 letters and digits, such as the output of: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: alphanumeric:64
+      - name: SERVICE_URL_RALLLY
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: INITIAL_ADMIN_EMAIL
+        required: true
+      - name: ALLOWED_EMAILS
+        required: false
+      - name: SUPPORT_EMAIL
+        required: true
+      - name: SMTP_HOST
+        required: false
+      - name: SMTP_PORT
+        required: false
+      - name: SMTP_USER
+        required: false
+      - name: SMTP_PWD
+        required: false
+        secret: true
+        generate: none
+    sha256: 6887e9d0678beffa270354785a3249c2e3dfaec3388f8588c83fa1219bd66632

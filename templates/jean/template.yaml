@@ -1,0 +1,35 @@
+apiVersion: dockilot.io/repository/v1
+id: jean
+name: Jean
+description: Open-source desktop and server client for orchestrating AI coding agents.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/jean.png
+tags:
+  - development
+  - jean
+  - ai
+  - coding
+  - agents
+  - git
+  - worktrees
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: jean (port 3456).
+      Documentation: https://github.com/coollabsio/jean/blob/main/docs/headless-server.md
+    variables:
+      - name: SERVICE_PASSWORD_64_JEAN
+        description: "64 letters and digits, such as the output of: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: alphanumeric:64
+      - name: JEAN_NO_TOKEN
+        required: false
+        secret: true
+        generate: none
+      - name: JEAN_ALLOW_UNSAFE_NO_TOKEN
+        required: false
+        secret: true
+        generate: none
+    sha256: f8316879d6798d10b9999e618633a5d4be68209b64297befecede271a1a05fc2

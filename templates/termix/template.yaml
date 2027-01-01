@@ -1,0 +1,22 @@
+apiVersion: dockilot.io/repository/v1
+id: termix
+name: Termix
+description: All-in-One SSH & Remote Desktop management app.
+tags:
+  - developer-tools
+  - ssh
+  - terminal
+  - remote-desktop
+  - rdp
+  - vnc
+  - server-management
+  - remote-access
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: termix (port 8080).
+      Documentation: https://docs.termix.site/install/server/docker
+    variables: []
+    sha256: 71c1c5b417364979850559c521ed2c3bda3bf1a3f823adde7f2e1addd3ed09ee

@@ -1,0 +1,80 @@
+apiVersion: dockilot.io/repository/v1
+id: superplane
+name: Superplane
+description: Open source factory for one-shot engineering
+tags:
+  - automation
+  - ai
+  - ci
+  - workflows
+versions:
+  - version: 2026.11.25
+    compose: compose.yaml
+    releasedAt: 2026-11-25
+    notes: |-
+      Once deployed, give a domain to: app (port 8000).
+      The policy of the host must allow: the socket /var/run/docker.sock.
+      Documentation: https://docs.superplane.com/
+    variables:
+      - name: SERVICE_USER_POSTGRES
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_POSTGRES
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_USER_RABBITMQ
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_RABBITMQ
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_URL_APP
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: SERVICE_PASSWORD_64_JWT
+        description: "64 letters and digits, such as the output of: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: alphanumeric:64
+      - name: SERVICE_PASSWORD_64_SESSION
+        description: "64 letters and digits, such as the output of: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: alphanumeric:64
+      - name: SERVICE_PASSWORD_64_BLOBSIGNING
+        description: "64 letters and digits, such as the output of: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: alphanumeric:64
+      - name: SERVICE_REALBASE64_32_ENCRYPTION
+        description: "32 random bytes in Base64: openssl rand -base64 32"
+        required: true
+        secret: true
+        generate: base64:32
+      - name: RESEND_API_KEY
+        required: false
+        secret: true
+        generate: none
+      - name: GITHUB_CLIENT_SECRET
+        required: false
+        secret: true
+        generate: none
+      - name: GOOGLE_CLIENT_SECRET
+        required: false
+        secret: true
+        generate: none
+      - name: ANTHROPIC_API_KEY
+        required: false
+        secret: true
+        generate: none
+      - name: INSTALLATION_ADMIN_TOKEN
+        required: false
+        secret: true
+        generate: none
+    sha256: 12f903004d74d30efc1fd6deca831c2d32d7043542d1dc5348e2513fe145376b

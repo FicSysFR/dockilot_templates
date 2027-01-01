@@ -1,0 +1,36 @@
+apiVersion: dockilot.io/repository/v1
+id: supertokens-with-postgresql
+name: Supertokens with PostgreSQL
+description: An open-source authentication solution that simplifies the implementation of secure user authentication and session management for web and mobile applications.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/supertokens.svg
+tags:
+  - auth
+  - supertokens
+  - login
+  - authentication
+  - authorization
+  - oauth
+  - user-management
+  - session-management
+  - access-control
+  - otp
+  - magic-link
+  - passwordless
+versions:
+  - version: 2026.11.17
+    compose: compose.yaml
+    releasedAt: 2026-11-17
+    notes: |-
+      Once deployed, give a domain to: supertokens (port 3567).
+      Documentation: https://supertokens.com/docs/guides
+    variables:
+      - name: SERVICE_USER_POSTGRESQL
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_POSTGRESQL
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+    sha256: d025922b37e00664522fc9af96feea6ce7727ecaa039a4bce0cfb0c5247869c0

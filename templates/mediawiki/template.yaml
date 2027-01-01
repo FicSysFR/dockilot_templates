@@ -1,0 +1,19 @@
+apiVersion: dockilot.io/repository/v1
+id: mediawiki
+name: Mediawiki
+description: MediaWiki is a collaboration and documentation platform brought to you by a vibrant community.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/mediawiki.ico
+tags:
+  - cms
+  - wiki
+  - collaboration
+  - documentation
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: mediawiki (port 80).
+      Documentation: https://www.mediawiki.org
+    variables: []
+    sha256: fe1e4be4dfc984a6a800f4bfe614d67dbfd7cdc5d7169771875924812df36989

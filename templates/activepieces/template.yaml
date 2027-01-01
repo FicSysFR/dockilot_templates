@@ -1,0 +1,46 @@
+apiVersion: dockilot.io/repository/v1
+id: activepieces
+name: Activepieces
+description: Open source no-code business automation.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/activepieces.png
+tags:
+  - automation
+  - workflow
+  - no code
+  - open source
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: activepieces (port 80).
+      Documentation: https://www.activepieces.com/docs/getting-started/introduction
+    variables:
+      - name: SERVICE_PASSWORD_64_APIKEY
+        description: "64 letters and digits, such as the output of: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: alphanumeric:64
+      - name: SERVICE_PASSWORD_ENCRYPTIONKEY
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_URL_ACTIVEPIECES
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: SERVICE_PASSWORD_64_JWT
+        description: "64 letters and digits, such as the output of: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: alphanumeric:64
+      - name: SERVICE_PASSWORD_POSTGRES
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_USER_POSTGRES
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+    sha256: 2529ed929e0939005b6c4c76521b6f603514f23507e44e42f6febc48c7b8d4fb

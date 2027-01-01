@@ -1,0 +1,28 @@
+apiVersion: dockilot.io/repository/v1
+id: electricsql
+name: Electricsql
+description: Sync shape-based subsets of your Postgres data over HTTP.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/electricsql.svg
+tags:
+  - backend
+  - electric
+  - electricsql
+  - realtime
+  - sync
+  - postgresql
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: electric (port 3000).
+      Documentation: https://electric-sql.com/docs/guides/deployment
+    variables:
+      - name: DATABASE_URL
+        required: true
+      - name: SERVICE_PASSWORD_64_ELECTRIC
+        description: "64 letters and digits, such as the output of: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: alphanumeric:64
+    sha256: 5eeaa237fd01eedb1699a7aec883e1fa2a6106656c54508584568207846b71f3

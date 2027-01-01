@@ -1,0 +1,35 @@
+apiVersion: dockilot.io/repository/v1
+id: nextcloud-with-mysql
+name: Nextcloud with MySQL
+description: NextCloud is a self-hosted, open-source platform that provides file storage, collaboration, and communication tools for seamless data management.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/nextcloud.svg
+tags:
+  - storage
+  - cloud
+  - collaboration
+  - communication
+  - filestorage
+  - data
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: nextcloud (port 80).
+      Documentation: https://docs.nextcloud.com
+    variables:
+      - name: SERVICE_USER_MYSQL
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_MYSQL
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_PASSWORD_ROOT
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+    sha256: f8b69f096a45cb986a34c55b6ba1f9decbf3e041acad9a3a6353d857f29c6146

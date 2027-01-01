@@ -1,0 +1,15 @@
+# Converted from https://github.com/coollabsio/coolify/blob/HEAD/templates/compose/termix.yaml
+# Copyright of the authors of Coolify, under the Apache License 2.0. Changed for Dockilot.
+
+services:
+  termix:
+    image: ghcr.io/termix-ssh/termix:26.11.1
+    environment:
+      - PORT=8080
+      - LOG_LEVEL=${LOG_LEVEL:-info}
+    volumes:
+      - termix-data:/app/data
+    restart: unless-stopped
+    stop_grace_period: 30s
+volumes:
+  termix-data: {}

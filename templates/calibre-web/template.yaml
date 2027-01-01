@@ -1,0 +1,25 @@
+apiVersion: dockilot.io/repository/v1
+id: calibre-web
+name: Calibre Web
+description: Calibre-web is a web app providing a clean interface for browsing, reading and downloading eBooks.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/calibre-web.svg
+tags:
+  - media
+  - calibre
+  - calibre-web
+  - ebook
+  - library
+  - epub
+  - ereader
+  - kindle
+  - book
+  - reader
+versions:
+  - version: 2026.11.17
+    compose: compose.yaml
+    releasedAt: 2026-11-17
+    notes: |-
+      Once deployed, give a domain to: calibre-web (port 8083).
+      Documentation: https://github.com/linuxserver/docker-calibre-web
+    variables: []
+    sha256: fe11fcac7e07b4f21c8942a2d2135e112078da525e5803228f9e51e559b29ec2

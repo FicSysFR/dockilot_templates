@@ -1,0 +1,20 @@
+apiVersion: dockilot.io/repository/v1
+id: pocketbase
+name: Pocketbase
+description: Open Source backend for your next SaaS and Mobile app in 1 file
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/pocketbase.svg
+tags:
+  - backend
+  - pocketbase
+  - saas
+  - mobile
+  - api
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: pocketbase (port 8080).
+      Documentation: https://pocketbase.io/docs/
+    variables: []
+    sha256: e506eedb2616a17ed771241224b88315d38adc9d94d340168ca0599beecb73c2

@@ -1,0 +1,25 @@
+apiVersion: dockilot.io/repository/v1
+id: plex
+name: Plex
+description: Plex organizes video, music and photos from personal media libraries and streams them to smart TVs, streaming boxes and mobile devices.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/plex.svg
+tags:
+  - media
+  - server
+  - movies
+  - tv
+  - music
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: plex (port 32400).
+      Documentation: https://docs.linuxserver.io/images/docker-plex/
+    variables:
+      - name: SERVICE_URL_PLEX
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: PLEX_CLAIM
+        required: false
+    sha256: fd79dff577e40a6e2f8026302fe9396ab768f0cbcb7c6f28be5fa1ae770b2af6

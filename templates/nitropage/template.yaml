@@ -1,0 +1,33 @@
+apiVersion: dockilot.io/repository/v1
+id: nitropage
+name: Nitropage
+description: Nitropage is an extensible, visual website builder, offering a growing library of versatile building blocks, focal-point image cropping and sovereign font management.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/nitropage.svg
+tags:
+  - cms
+  - nitropage
+  - builder
+  - editor
+  - wysiwyg
+  - content
+  - management
+versions:
+  - version: 2026.11.17
+    compose: compose.yaml
+    releasedAt: 2026-11-17
+    notes: |-
+      Once deployed, give a domain to: nitropage (port 3000).
+      Coolify marks this template as outdated.
+      Documentation: https://nitropage.org
+    variables:
+      - name: SERVICE_BASE64_SALT
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_PASSWORD_64_SESSION
+        description: "64 letters and digits, such as the output of: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: alphanumeric:64
+    sha256: ef1f819581fc49e8ba8b6f5ff8708a700b84e25b4baa697207522c31f10a5b3a

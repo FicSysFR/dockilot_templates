@@ -1,0 +1,52 @@
+apiVersion: dockilot.io/repository/v1
+id: argilla
+name: Argilla
+description: Argilla is a collaboration tool for AI engineers and domain experts who need to build high-quality datasets for their projects.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/argilla.png
+tags:
+  - ai
+  - workflow
+  - orchestration
+  - data-pipeline
+  - python
+  - argilla
+  - elasticsearch
+  - datasets
+  - data
+  - machine-learning
+  - data-science
+  - nlp
+versions:
+  - version: 2026.11.17
+    compose: compose.yaml
+    releasedAt: 2026-11-17
+    notes: |-
+      Once deployed, give a domain to: argilla (port 6900).
+      Coolify marks this template as outdated.
+      Documentation: https://docs.argilla.io/latest/
+    variables:
+      - name: SERVICE_USER_POSTGRES
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_POSTGRES
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_PASSWORD_AUTHSECRET
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_PASSWORD_ARGILLA
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_PASSWORD_APIKEY
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+    sha256: 4afcd744d07fd238ad9b715f959b797f4a3efd17edbad4d9453765db8e1efda2

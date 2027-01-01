@@ -1,0 +1,36 @@
+apiVersion: dockilot.io/repository/v1
+id: gowa
+name: Gowa
+description: Golang WhatsApp - Built with Go for efficient memory use
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/gowa.svg
+tags:
+  - messaging
+  - whatsapp
+  - golang
+  - multidevice
+  - api
+  - go-whatsapp
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: gowa (port 3000).
+      Documentation: https://github.com/aldinokemal/go-whatsapp-web-multidevice
+    variables:
+      - name: SERVICE_USER_GOWA
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_GOWA
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: WHATSAPP_WEBHOOK
+        required: false
+      - name: WHATSAPP_WEBHOOK_SECRET
+        required: false
+        secret: true
+        generate: none
+    sha256: dcbe94ef1fad88e3f49d5344e50fb3cbf7e8c180a54a066241a822c059a3ebd7

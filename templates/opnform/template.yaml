@@ -1,0 +1,96 @@
+apiVersion: dockilot.io/repository/v1
+id: opnform
+name: Opnform
+description: OpnForm is an open-source form builder that lets you create beautiful forms and share them anywhere. It's super fast, you don't need to know how to code
+tags:
+  - productivity
+  - opnform
+  - form
+  - survey
+  - cloud
+  - open-source
+  - self-hosted
+  - docker
+  - no-code
+  - embeddable
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: nginx (port 80).
+      Documentation: https://docs.opnform.com/introduction
+    variables:
+      - name: SERVICE_BASE64_APIKEY
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_URL_NGINX
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: MAIL_HOST
+        required: false
+      - name: MAIL_PORT
+        required: false
+      - name: MAIL_PASSWORD
+        required: false
+        secret: true
+        generate: none
+      - name: MAIL_ENCRYPTION
+        required: false
+      - name: AWS_ACCESS_KEY_ID
+        required: false
+      - name: AWS_SECRET_ACCESS_KEY
+        required: false
+        secret: true
+        generate: none
+      - name: AWS_BUCKET
+        required: false
+      - name: OPEN_AI_API_KEY
+        required: false
+        secret: true
+        generate: none
+      - name: TELEGRAM_BOT_ID
+        required: false
+      - name: TELEGRAM_BOT_TOKEN
+        required: false
+        secret: true
+        generate: none
+      - name: SERVICE_PASSWORD_64_REDIS
+        description: "64 letters and digits, such as the output of: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: alphanumeric:64
+      - name: SERVICE_USER_POSTGRESQL
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_POSTGRESQL
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_PASSWORD_FRONTAPISECRET
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_PASSWORD_JWTSECRET
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: H_CAPTCHA_SITE_KEY
+        required: false
+      - name: H_CAPTCHA_SECRET_KEY
+        required: false
+        secret: true
+        generate: none
+      - name: RE_CAPTCHA_SITE_KEY
+        required: false
+      - name: RE_CAPTCHA_SECRET_KEY
+        required: false
+        secret: true
+        generate: none
+    sha256: 283a51334c1c549a865de61433bdeb6965116f0c97f869804c7af9769e62365b

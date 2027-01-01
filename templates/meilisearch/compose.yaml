@@ -1,0 +1,21 @@
+# Converted from https://github.com/coollabsio/coolify/blob/HEAD/templates/compose/meilisearch.yaml
+# Copyright of the authors of Coolify, under the Apache License 2.0. Changed for Dockilot.
+
+services:
+  meilisearch:
+    image: getmeili/meilisearch:v1.57.0
+    environment:
+      - MEILI_NO_ANALYTICS=${MEILI_NO_ANALYTICS:-true}
+      - MEILI_ENV=${MEILI_ENV:-production}
+      - MEILI_MASTER_KEY=${SERVICE_PASSWORD_MEILISEARCH}
+    volumes:
+      - meilisearch-data:/meili_data
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://127.0.0.1:7700/health" ]
+      interval: 2s
+      timeout: 10s
+      retries: 15
+    restart: unless-stopped
+    stop_grace_period: 30s
+volumes:
+  meilisearch-data: {}

@@ -1,0 +1,30 @@
+apiVersion: dockilot.io/repository/v1
+id: gitea-runner
+name: Gitea Runner
+description: Gitea Actions runner for docker
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/gitea.svg
+tags:
+  - devtools
+  - gitea
+  - actions
+  - runner
+  - docker
+versions:
+  - version: 2026.11.17
+    compose: compose.yaml
+    releasedAt: 2026-11-17
+    notes: |-
+      The policy of the host must allow: the socket /var/run/docker.sock.
+      Documentation: https://github.com/go-gitea/gitea
+    variables:
+      - name: GITEA_INSTANCE_URL
+        required: true
+      - name: GITEA_RUNNER_REGISTRATION_TOKEN
+        required: true
+        secret: true
+        generate: none
+      - name: GITEA_TOKEN
+        required: false
+        secret: true
+        generate: none
+    sha256: 9c6a991390bb9612f1951de13358122b96060924728b2987eb2be7e8bbf1c136

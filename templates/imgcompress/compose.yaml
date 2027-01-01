@@ -1,0 +1,17 @@
+# Converted from https://github.com/coollabsio/coolify/blob/HEAD/templates/compose/imgcompress.yaml
+# Copyright of the authors of Coolify, under the Apache License 2.0. Changed for Dockilot.
+
+services:
+  imgcompress:
+    image: karimz1/imgcompress:1.0.0
+    environment:
+      - DISABLE_LOGO=${DISABLE_LOGO:-false}
+      - DISABLE_STORAGE_MANAGEMENT=${DISABLE_STORAGE_MANAGEMENT:-false}
+    healthcheck:
+      test: [ "CMD", "python", "/container/healthcheck.py" ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    restart: unless-stopped
+    stop_grace_period: 30s

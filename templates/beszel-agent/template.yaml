@@ -1,0 +1,49 @@
+apiVersion: dockilot.io/repository/v1
+id: beszel-agent
+name: Beszel Agent
+description: Monitoring agent for Beszel
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/beszel.svg
+tags:
+  - monitoring
+  - beszel
+  - server
+  - stats
+  - alerts
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      The policy of the host must allow: the network namespace of the host; the socket /var/run/docker.sock.
+      Documentation: https://www.beszel.dev/guide/agent-installation
+    variables:
+      - name: LISTEN
+        description: Must stay inside the beszel_socket volume
+        required: false
+      - name: SERVICE_URL_BESZEL
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: HUB_URL
+        description: Defaults to the hub from the beszel template
+        required: false
+      - name: TOKEN
+        description: From hub token settings
+        required: false
+        secret: true
+        generate: none
+      - name: KEY
+        description: SSH public key(s) from hub
+        required: false
+      - name: DISABLE_SSH
+        description: Disable SSH
+        required: false
+      - name: LOG_LEVEL
+        description: Logging level
+        required: false
+      - name: SKIP_GPU
+        description: Skip GPU monitoring
+        required: false
+      - name: SYSTEM_NAME
+        description: Custom system name
+        required: false
+    sha256: 0bb992ff745893412f3e0b9fdaba22dc9dd5a7e0182f902a63cd02ad47fc41e3

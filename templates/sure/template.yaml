@@ -1,0 +1,38 @@
+apiVersion: dockilot.io/repository/v1
+id: sure
+name: Sure
+description: An all-in-one personal finance platform.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/sure.png
+tags:
+  - finance
+  - budgeting
+  - budget
+  - money
+  - expenses
+  - income
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: web (port 3000).
+      Documentation: https://github.com/we-promise/sure
+    variables:
+      - name: SERVICE_FQDN_SURE
+        description: Public domain alone, such as app.example.com
+        required: true
+      - name: SERVICE_BASE64_BASE
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_USER_POSTGRESQL
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_POSTGRESQL
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+    sha256: cf1a0b33d97cedfdc7ad02d0687284194e36d582bb37f0491c9e490fd6d8cd73

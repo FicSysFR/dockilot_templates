@@ -1,0 +1,22 @@
+apiVersion: dockilot.io/repository/v1
+id: chroma
+name: Chroma
+description: Chroma is the open-source search and retrieval database for AI applications.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/chroma.svg
+tags:
+  - ai
+  - vector-database
+  - semantic-search
+  - machine-learning
+  - bm25
+  - embeddings
+  - llm
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: chromadb (port 8000).
+      Documentation: https://cookbook.chromadb.dev/
+    variables: []
+    sha256: fb44697dfaa34ef3802e0dac36649e169eeb2f49b1610256175afc44f0bf1300

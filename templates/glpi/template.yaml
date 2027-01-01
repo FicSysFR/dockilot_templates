@@ -1,0 +1,33 @@
+apiVersion: dockilot.io/repository/v1
+id: glpi
+name: Glpi
+description: GLPI (Gestionnaire Libre de Parc Informatique) is a free, open-source IT Service Management (ITSM) platform used for IT asset management, helpdesk, and service desk operations.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/glpi.svg
+tags:
+  - helpdesk
+  - ticketing
+  - support
+  - open-source
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: glpi (port 80).
+      Documentation: https://help.glpi-project.org/documentation
+    variables:
+      - name: SERVICE_USER_MYSQL
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_MYSQL
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_PASSWORD_ROOT
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+    sha256: 314534d972feaad8be451ecc37bf754e96ec6bb54456238215c0ef1f8bdb9e28

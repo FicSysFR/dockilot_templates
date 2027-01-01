@@ -1,0 +1,23 @@
+apiVersion: dockilot.io/repository/v1
+id: nocodb
+name: Nocodb
+description: NocoDB is an open source Airtable alternative. Turns any MySQL, PostgreSQL, SQL Server, SQLite & MariaDB into a smart-spreadsheet.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/nocodb.svg
+tags:
+  - productivity
+  - nocodb
+  - airtable
+  - mysql
+  - postgresql
+  - sqlserver
+  - sqlite
+  - mariadb
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: nocodb (port 8080).
+      Documentation: https://nocodb.com/
+    variables: []
+    sha256: c3d22b9d1975f70e1e5497ffe805ae180ff8b1eed917cccaa58e216d105b7c0a

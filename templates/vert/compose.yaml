@@ -1,0 +1,13 @@
+# Converted from https://github.com/coollabsio/coolify/blob/HEAD/templates/compose/vert.yaml
+# Copyright of the authors of Coolify, under the Apache License 2.0. Changed for Dockilot.
+
+services:
+  vert:
+    image: ghcr.io/vert-sh/vert:latest
+    environment:
+      - PUB_VERT_URL=${SERVICE_URL_VERT}
+      - PUB_HOSTNAME=${SERVICE_URL_VERT}
+      - PUB_PORT=80
+      - PUB_ENV=production
+    restart: unless-stopped
+    stop_grace_period: 30s

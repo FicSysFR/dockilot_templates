@@ -1,0 +1,20 @@
+apiVersion: dockilot.io/repository/v1
+id: heimdall
+name: Heimdall
+description: Heimdall is a dashboard for managing and organizing your server applications.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/heimdall.svg
+tags:
+  - productivity
+  - dashboard
+  - server
+  - applications
+  - interface
+versions:
+  - version: 2026.11.17
+    compose: compose.yaml
+    releasedAt: 2026-11-17
+    notes: |-
+      Once deployed, give a domain to: heimdall (port 80).
+      Documentation: https://github.com/linuxserver/Heimdall
+    variables: []
+    sha256: 0de25a90dff1872871f800a6a4730907520597d60997e4ffb615318e7f128c9d

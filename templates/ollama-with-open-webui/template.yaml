@@ -1,0 +1,21 @@
+apiVersion: dockilot.io/repository/v1
+id: ollama-with-open-webui
+name: Ollama with Open Webui
+description: Ollama with Open Web UI integrates AI model deployment with a user-friendly interface.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/ollama.svg
+tags:
+  - ai
+  - ollama
+  - models
+  - deployment
+  - open-web-ui
+  - integration
+versions:
+  - version: 2026.11.17
+    compose: compose.yaml
+    releasedAt: 2026-11-17
+    notes: |-
+      Once deployed, give a domain to: open-webui (port 8080).
+      Documentation: https://docs.openwebui.com
+    variables: []
+    sha256: b78962a697713c435c5dd997019090291a202a61725d721b39dbe288c5ba9645

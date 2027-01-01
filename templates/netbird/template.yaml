@@ -1,0 +1,43 @@
+apiVersion: dockilot.io/repository/v1
+id: netbird
+name: Netbird
+description: "Self-hosted NetBird control plane: management, signal, relay, STUN and the web dashboard for your WireGuard®-based overlay network."
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/netbird.png
+tags:
+  - vpn
+  - wireguard
+  - mesh-networks
+  - zero-trust-network-access
+  - sso
+  - open source
+versions:
+  - version: 2026.11.19
+    compose: compose.yaml
+    releasedAt: 2026-11-19
+    notes: |-
+      Once deployed, give a domain to: netbird-dashboard (port 80).
+      Documentation: https://docs.netbird.io/selfhosted/selfhosted-quickstart
+    variables:
+      - name: SERVICE_URL_NETBIRD_DASHBOARD
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: AUTH_CLIENT_SECRET
+        required: false
+        secret: true
+        generate: none
+      - name: SERVICE_REALBASE64_32_NBAUTH
+        description: "32 random bytes in Base64: openssl rand -base64 32"
+        required: true
+        secret: true
+        generate: base64:32
+      - name: SERVICE_REALBASE64_32_NBCOOKIE
+        description: "32 random bytes in Base64: openssl rand -base64 32"
+        required: true
+        secret: true
+        generate: base64:32
+      - name: SERVICE_REALBASE64_32_NBSTORE
+        description: "32 random bytes in Base64: openssl rand -base64 32"
+        required: true
+        secret: true
+        generate: base64:32
+    sha256: ffee1e716d4c30a516e4f1cb043baa34bc7b5e4fc982bdfb0f86f45620d21f80

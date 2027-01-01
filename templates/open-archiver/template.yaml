@@ -1,0 +1,65 @@
+apiVersion: dockilot.io/repository/v1
+id: open-archiver
+name: Open Archiver
+description: A self-hosted, open-source email archiving solution with full-text search capability.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/openarchiver.svg
+tags:
+  - email
+  - email archiving
+  - compliance
+  - search
+versions:
+  - version: 2026.11.17
+    compose: compose.yaml
+    releasedAt: 2026-11-17
+    notes: |-
+      Once deployed, give a domain to: open-archiver (port 3000).
+      Documentation: https://docs.openarchiver.com/
+    variables:
+      - name: SERVICE_HEX_64_ENCRYPTIONKEY
+        description: "64 hexadecimal digits: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: hex:64
+      - name: SERVICE_HEX_64_STORAGEENCRYPTIONKEY
+        description: "64 hexadecimal digits: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: hex:64
+      - name: SERVICE_USER_POSTGRES
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_POSTGRES
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_PASSWORD_MEILISEARCH
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_PASSWORD_VALKEY
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: STORAGE_S3_ENDPOINT
+        required: false
+      - name: STORAGE_S3_BUCKET
+        required: false
+      - name: STORAGE_S3_ACCESS_KEY_ID
+        required: false
+      - name: STORAGE_S3_SECRET_ACCESS_KEY
+        required: false
+        secret: true
+        generate: none
+      - name: STORAGE_S3_REGION
+        required: false
+      - name: SERVICE_BASE64_128_JWT
+        description: "128 letters and digits, such as the output of: openssl rand -hex 64"
+        required: true
+        secret: true
+        generate: alphanumeric:128
+    sha256: b21b338b780eb98aafcf347bb18b189e0288db1f537901dcdaa2f16e0b1c5395

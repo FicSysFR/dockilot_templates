@@ -1,0 +1,145 @@
+apiVersion: dockilot.io/repository/v1
+id: getoutline
+name: Getoutline
+description: Your team’s knowledge base
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/getoutline.jpeg
+tags:
+  - productivity
+  - knowledge base
+  - documentation
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: outline (port 3000).
+      Documentation: https://docs.getoutline.com/s/hosting/doc/hosting-outline-nipGaCRBDu
+    variables:
+      - name: SERVICE_HEX_64_OUTLINE
+        description: "64 hexadecimal digits: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: hex:64
+      - name: SERVICE_PASSWORD_64_OUTLINE
+        description: "64 letters and digits, such as the output of: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: alphanumeric:64
+      - name: SERVICE_USER_POSTGRES
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_64_POSTGRES
+        description: "64 letters and digits, such as the output of: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: alphanumeric:64
+      - name: SERVICE_PASSWORD_64_REDIS
+        description: "64 letters and digits, such as the output of: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: alphanumeric:64
+      - name: SERVICE_URL_OUTLINE
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: FILE_STORAGE_WORKSPACE_IMPORT_MAX_SIZE
+        required: false
+      - name: AWS_ACCESS_KEY_ID
+        required: false
+      - name: AWS_SECRET_ACCESS_KEY
+        required: false
+        secret: true
+        generate: none
+      - name: AWS_REGION
+        required: false
+      - name: AWS_S3_ACCELERATE_URL
+        required: false
+      - name: AWS_S3_UPLOAD_BUCKET_URL
+        required: false
+      - name: AWS_S3_UPLOAD_BUCKET_NAME
+        required: false
+      - name: SLACK_CLIENT_ID
+        required: false
+      - name: SLACK_CLIENT_SECRET
+        required: false
+        secret: true
+        generate: none
+      - name: GOOGLE_CLIENT_ID
+        required: false
+      - name: GOOGLE_CLIENT_SECRET
+        required: false
+        secret: true
+        generate: none
+      - name: AZURE_CLIENT_ID
+        required: false
+      - name: AZURE_CLIENT_SECRET
+        required: false
+        secret: true
+        generate: none
+      - name: AZURE_RESOURCE_APP_ID
+        required: false
+      - name: OIDC_CLIENT_ID
+        required: false
+      - name: OIDC_CLIENT_SECRET
+        required: false
+        secret: true
+        generate: none
+      - name: OIDC_AUTH_URI
+        required: false
+      - name: OIDC_TOKEN_URI
+        required: false
+      - name: OIDC_USERINFO_URI
+        required: false
+      - name: OIDC_LOGOUT_URI
+        required: false
+      - name: OIDC_USERNAME_CLAIM
+        required: false
+      - name: OIDC_DISPLAY_NAME
+        required: false
+      - name: OIDC_SCOPES
+        required: false
+      - name: GITHUB_CLIENT_ID
+        required: false
+      - name: GITHUB_CLIENT_SECRET
+        required: false
+        secret: true
+        generate: none
+      - name: GITHUB_APP_NAME
+        required: false
+      - name: GITHUB_APP_ID
+        required: false
+      - name: GITHUB_APP_PRIVATE_KEY
+        required: false
+        secret: true
+        generate: none
+      - name: DISCORD_CLIENT_ID
+        required: false
+      - name: DISCORD_CLIENT_SECRET
+        required: false
+        secret: true
+        generate: none
+      - name: DISCORD_SERVER_ID
+        required: false
+      - name: DISCORD_SERVER_ROLES
+        required: false
+      - name: SMTP_HOST
+        required: false
+      - name: SMTP_PORT
+        required: false
+      - name: SMTP_USERNAME
+        required: false
+      - name: SMTP_PASSWORD
+        required: false
+        secret: true
+        generate: none
+      - name: SMTP_FROM_EMAIL
+        required: false
+      - name: SMTP_REPLY_EMAIL
+        required: false
+      - name: SMTP_TLS_CIPHERS
+        required: false
+      - name: SMTP_SECURE
+        required: false
+      - name: SMTP_NAME
+        required: false
+    sha256: 91b88d0d169ac5bc94a8a486699a5a46a9e0e45bed5238fb8279a9ee57aef012

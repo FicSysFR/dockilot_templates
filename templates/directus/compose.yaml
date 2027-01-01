@@ -1,0 +1,37 @@
+# Converted from https://github.com/coollabsio/coolify/blob/HEAD/templates/compose/directus.yaml
+# Copyright of the authors of Coolify, under the Apache License 2.0. Changed for Dockilot.
+
+services:
+  directus:
+    image: directus/directus:12
+    volumes:
+      - directus-database:/directus/database
+      - directus-uploads:/directus/uploads
+      - directus-extensions:/directus/extensions
+      - directus-templates:/directus/templates
+    environment:
+      - KEY=$SERVICE_BASE64_64_KEY
+      - SECRET=$SERVICE_BASE64_64_SECRET
+      - ADMIN_EMAIL=${ADMIN_EMAIL:-admin@example.com}
+      - ADMIN_PASSWORD=$SERVICE_PASSWORD_ADMIN
+      - DB_CLIENT=sqlite3
+      - DB_FILENAME=/directus/database/data.db
+      - WEBSOCKETS_ENABLED=true
+      - IP_TRUST_PROXY=${IP_TRUST_PROXY:-true}
+      - CORS_ENABLED=${CORS_ENABLED:-true}
+      - CORS_ORIGIN=${CORS_ORIGIN}
+      - CORS_METHODS=${CORS_METHODS:-GET,POST,PATCH,DELETE,OPTIONS}
+      - CORS_ALLOWED_HEADERS=${CORS_ALLOWED_HEADERS:-Content-Type,Authorization}
+      - CORS_CREDENTIALS=${CORS_CREDENTIALS:-true}
+    healthcheck:
+      test: [ "CMD", "wget", "-q", "--spider", "http://127.0.0.1:8055/server/ping" ]
+      interval: 5s
+      timeout: 20s
+      retries: 10
+    restart: unless-stopped
+    stop_grace_period: 30s
+volumes:
+  directus-database: {}
+  directus-uploads: {}
+  directus-extensions: {}
+  directus-templates: {}

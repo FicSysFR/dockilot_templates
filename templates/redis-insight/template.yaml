@@ -1,0 +1,32 @@
+apiVersion: dockilot.io/repository/v1
+id: redis-insight
+name: Redis Insight
+description: Redis Insight lets you do both GUI- and CLI-based interactions in a fully-featured desktop GUI client.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/redisinsight.png
+tags:
+  - database,observability,developer-tools
+  - redis
+  - gui
+  - database
+  - monitoring
+  - analytics
+versions:
+  - version: 2026.12.30
+    compose: compose.yaml
+    releasedAt: 2026-12-30
+    notes: |-
+      Once deployed, give a domain to: redisinsight (port 5540).
+      Coolify marks this template as outdated.
+      Documentation: https://redis.io/docs/latest/operate/redisinsight/
+    variables:
+      - name: SERVICE_PASSWORD_ENCRYPTIONKEY
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_PASSWORD_RI_ENCRYPTION_KEY
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+    sha256: b5ef49f8e047dbbd4eb62f01e8ae82c15a2e06510f33c77894cd5f91804349ac

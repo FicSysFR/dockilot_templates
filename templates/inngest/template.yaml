@@ -1,0 +1,36 @@
+apiVersion: dockilot.io/repository/v1
+id: inngest
+name: Inngest
+description: Durable workflow engine for background jobs, queues and scheduled tasks.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/inngest.png
+tags:
+  - automation
+  - queue
+  - workflow
+  - jobs
+  - events
+  - background
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: inngest (port 8288).
+      Documentation: https://www.inngest.com/docs/self-hosting
+    variables:
+      - name: SERVICE_HEX_32_EVENTKEY
+        description: "32 hexadecimal digits: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: hex:32
+      - name: SERVICE_HEX_32_SIGNINGKEY
+        description: "32 hexadecimal digits: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: hex:32
+      - name: SERVICE_PASSWORD_POSTGRES
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+    sha256: 51c5169aa4cd8139341c7831e2a56f6eabc99bb17f97cc1318180a902a49f954

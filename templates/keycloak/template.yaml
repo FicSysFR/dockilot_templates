@@ -1,0 +1,45 @@
+apiVersion: dockilot.io/repository/v1
+id: keycloak
+name: Keycloak
+description: Keycloak is an open-source Identity and Access Management tool.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/keycloak.svg
+tags:
+  - auth
+  - keycloak
+  - identity
+  - access
+  - management
+  - iam
+  - authentication
+  - authorization
+  - security
+  - oauth2
+  - openid-connect
+  - sso
+  - single-sign-on
+  - saml
+  - rbac
+  - ldap
+  - jwt
+  - social-login
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: keycloak (port 8080).
+      Documentation: https://www.keycloak.org
+    variables:
+      - name: SERVICE_USER_ADMIN
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_ADMIN
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_URL_KEYCLOAK
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+    sha256: bd5a882a04d03fdae0192aabdd267c5cc00807e30ca5a5d0a8bbf0b9c1a6acd5

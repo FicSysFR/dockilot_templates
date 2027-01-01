@@ -1,0 +1,20 @@
+apiVersion: dockilot.io/repository/v1
+id: portainer
+name: Portainer
+description: Portainer is a lightweight management UI for Docker
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/portainer.png
+tags:
+  - devtools
+  - docker
+  - management
+  - ui
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: portainer (port 9000).
+      The policy of the host must allow: the socket /var/run/docker.sock.
+      Documentation: https://docs.portainer.io
+    variables: []
+    sha256: 93f4685dda3856516b42b163bc82e1095eda78714d360444f4181de798aa8fd0

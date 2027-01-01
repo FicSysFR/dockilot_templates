@@ -1,0 +1,40 @@
+apiVersion: dockilot.io/repository/v1
+id: directus
+name: Directus
+description: Directus wraps databases with a dynamic API, and provides an intuitive app for managing its content.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/directus.svg
+tags:
+  - cms
+  - directus
+  - database
+  - sql
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: directus (port 8055).
+      Documentation: https://directus.io
+    variables:
+      - name: SERVICE_BASE64_64_KEY
+        description: "64 letters and digits, such as the output of: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: alphanumeric:64
+      - name: SERVICE_BASE64_64_SECRET
+        description: "64 letters and digits, such as the output of: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: alphanumeric:64
+      - name: SERVICE_PASSWORD_ADMIN
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: CORS_ORIGIN
+        required: false
+      - name: CORS_CREDENTIALS
+        required: false
+        secret: true
+        generate: none
+    sha256: b956aff7663fb52f3d8210010e6b1c53c2ec7b020afd8c3dc9c8cc90b9aa22ba

@@ -1,0 +1,28 @@
+apiVersion: dockilot.io/repository/v1
+id: netbird-client
+name: Netbird Client
+description: Connect your devices into a secure WireGuard®-based overlay network with SSO, MFA and granular access controls.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/netbird.png
+tags:
+  - vpn
+  - wireguard
+  - mesh-networks
+  - zero-trust-network-access
+  - open source
+versions:
+  - version: 2026.11.19
+    compose: compose.yaml
+    releasedAt: 2026-11-19
+    notes: |-
+      The policy of the host must allow: the network namespace of the host; the UTS namespace of the host; the host path /etc/os-release; the capability NET_ADMIN, as good as root; the capability SYS_ADMIN, as good as root; the capability SYS_RESOURCE.
+      Documentation: https://docs.netbird.io/how-to/examples#net-bird-client-in-docker
+    variables:
+      - name: NB_SETUP_KEY
+        required: true
+        secret: true
+        generate: none
+      - name: NB_ENABLE_ROSENPASS
+        required: false
+        secret: true
+        generate: none
+    sha256: 7019abfb914ae190e91ab1ab1f4f8c1d3e162e21fff5df5fcb8486b7be8f528f

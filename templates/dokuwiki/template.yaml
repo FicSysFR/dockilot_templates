@@ -1,0 +1,20 @@
+apiVersion: dockilot.io/repository/v1
+id: dokuwiki
+name: Dokuwiki
+description: A lightweight and easy-to-use wiki platform for creating and managing documentation and knowledge bases.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/dokuwiki.png
+tags:
+  - cms
+  - wiki
+  - documentation
+  - knowledge
+  - base
+versions:
+  - version: 2026.11.17
+    compose: compose.yaml
+    releasedAt: 2026-11-17
+    notes: |-
+      Once deployed, give a domain to: dokuwiki (port 80).
+      Documentation: https://www.dokuwiki.org/
+    variables: []
+    sha256: 083522eb4aa9dd9fdd01558395423550d160cacdd1fe716a8a155378d211aa7a

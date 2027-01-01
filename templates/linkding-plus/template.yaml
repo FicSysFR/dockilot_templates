@@ -1,0 +1,27 @@
+apiVersion: dockilot.io/repository/v1
+id: linkding-plus
+name: Linkding Plus
+description: A self-hosted bookmark manager designed to be minimal, fast, and easy to set up. (Includes feature for archiving websites as HTML snapshots)
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/linkding.svg
+tags:
+  - rss
+  - feed
+versions:
+  - version: 2026.11.17
+    compose: compose.yaml
+    releasedAt: 2026-11-17
+    notes: |-
+      Once deployed, give a domain to: linkding-plus (port 9090).
+      Coolify marks this template as outdated.
+      Documentation: https://linkding.link/
+    variables:
+      - name: SERVICE_USER_LINKDING
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_LINKDING
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+    sha256: 1461e76305a7099470ed0cf44d459481cfaa27b827eecfd747a2d8e2e3971988

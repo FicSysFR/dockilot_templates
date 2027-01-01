@@ -1,0 +1,23 @@
+apiVersion: dockilot.io/repository/v1
+id: bitcoin-core
+name: Bitcoin Core
+description: A self-hosted Bitcoin Core full node.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/bitcoin.svg
+tags:
+  - backend
+  - cryptocurrency
+  - node
+  - blockchain
+  - bitcoin
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: "Documentation: https://hub.docker.com/r/ruimarinho/bitcoin-core/"
+    variables:
+      - name: SERVICE_PASSWORD_PASSWORD64
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+    sha256: e58e6b78c63368de56e59cd69d096f1da5807d02a2628b11afac586f156f3316

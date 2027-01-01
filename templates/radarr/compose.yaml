@@ -1,0 +1,24 @@
+# Converted from https://github.com/coollabsio/coolify/blob/HEAD/templates/compose/radarr.yaml
+# Copyright of the authors of Coolify, under the Apache License 2.0. Changed for Dockilot.
+
+services:
+  radarr:
+    image: lscr.io/linuxserver/radarr:7.0.3
+    environment:
+      - _APP_URL=$SERVICE_URL_RADARR
+      - PUID=1000
+      - PGID=1000
+      - TZ=${TZ:-America/Toronto}
+    volumes:
+      - radarr-config:/config
+      # - radarr-movies:/movies #optional
+      # - downloads:/downloads #optional
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://localhost:7878/ping" ]
+      interval: 2s
+      timeout: 10s
+      retries: 15
+    restart: unless-stopped
+    stop_grace_period: 30s
+volumes:
+  radarr-config: {}

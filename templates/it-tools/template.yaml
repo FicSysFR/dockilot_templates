@@ -1,0 +1,20 @@
+apiVersion: dockilot.io/repository/v1
+id: it-tools
+name: IT Tools
+description: IT Tools is a self-hosted solution for managing various IT tasks.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/it-tools.svg
+tags:
+  - devtools
+  - it-tools
+  - management
+  - self-hosted
+versions:
+  - version: 2026.11.17
+    compose: compose.yaml
+    releasedAt: 2026-11-17
+    notes: |-
+      Once deployed, give a domain to: it-tools (port 80).
+      Coolify marks this template as outdated.
+      Documentation: https://github.com/corentinth/it-tools
+    variables: []
+    sha256: f77c0fedf3b7947e86a515770f6cf940b18bea70642a2255c377b9561c4d8406

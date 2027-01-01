@@ -1,0 +1,19 @@
+apiVersion: dockilot.io/repository/v1
+id: dashy
+name: Dashy
+description: A self-hostable personal dashboard built for you. Includes status-checking, widgets, themes, icon packs, a UI editor and tons more!
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/dashy.png
+tags:
+  - productivity
+  - dashboard
+  - personal
+  - self-hostable
+versions:
+  - version: 2026.11.17
+    compose: compose.yaml
+    releasedAt: 2026-11-17
+    notes: |-
+      Once deployed, give a domain to: dashy (port 8080).
+      Documentation: https://dashy.to/docs
+    variables: []
+    sha256: 287eb18379021320c5da998aeab886e2c68e688bc39f1763f0116d22f42f2ccc

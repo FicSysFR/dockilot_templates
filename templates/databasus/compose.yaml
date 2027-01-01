@@ -1,0 +1,17 @@
+# Converted from https://github.com/coollabsio/coolify/blob/HEAD/templates/compose/databasus.yaml
+# Copyright of the authors of Coolify, under the Apache License 2.0. Changed for Dockilot.
+
+services:
+  databasus:
+    image: 'databasus/databasus:v3.70.1' # Released on 23 February, 2026
+    volumes:
+      - 'databasus-data:/databasus-data'
+    healthcheck:
+      test: [ 'CMD', 'databasus', 'healthcheck' ]
+      interval: 5s
+      timeout: 10s
+      retries: 5
+    restart: unless-stopped
+    stop_grace_period: 30s
+volumes:
+  databasus-data: {}

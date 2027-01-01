@@ -1,0 +1,29 @@
+# Converted from https://github.com/coollabsio/coolify/blob/HEAD/templates/compose/redis-insight.yaml
+# Copyright of the authors of Coolify, under the Apache License 2.0. Changed for Dockilot.
+
+services:
+  redisinsight:
+    image: 'redis/redisinsight:2.70' # Released on Jul 11, 2025
+    environment:
+      - RI_APP_HOST=0.0.0.0
+      - RI_APP_PORT=5540
+      - 'RI_ENCRYPTION_KEY=${SERVICE_PASSWORD_RI_ENCRYPTION_KEY:-$SERVICE_PASSWORD_ENCRYPTIONKEY}'
+      - 'RI_LOG_LEVEL=${RI_LOG_LEVEL:-info}'
+      - 'RI_FILES_LOGGER=${RI_FILES_LOGGER:-true}'
+      - 'RI_STDOUT_LOGGER=${RI_STDOUT_LOGGER:-true}'
+    volumes:
+      - 'redis_insight_data:/data'
+    healthcheck:
+      test:
+        - CMD
+        - wget
+        - '--spider'
+        - 'http://0.0.0.0:5540/api/health'
+      interval: 10s
+      retries: 3
+      timeout: 10s
+      start_period: 10s
+    restart: unless-stopped
+    stop_grace_period: 30s
+volumes:
+  redis_insight_data: {}

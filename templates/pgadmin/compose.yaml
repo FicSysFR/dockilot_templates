@@ -1,0 +1,20 @@
+# Converted from https://github.com/coollabsio/coolify/blob/HEAD/templates/compose/pgadmin.yaml
+# Copyright of the authors of Coolify, under the Apache License 2.0. Changed for Dockilot.
+
+services:
+  pgadmin:
+    image: 'dpage/pgadmin4:9.19.0'
+    environment:
+      - 'PGADMIN_DEFAULT_EMAIL=${PGADMIN_DEFAULT_EMAIL:?}'
+      - 'PGADMIN_DEFAULT_PASSWORD=${PGADMIN_DEFAULT_PASSWORD:?}'
+    volumes:
+      - pgadmin-data:/var/lib/pgadmin
+    healthcheck:
+      test: [ "CMD", "wget", "-qO-", "http://localhost:80/login" ]
+      interval: 5s
+      timeout: 10s
+      retries: 5
+    restart: unless-stopped
+    stop_grace_period: 30s
+volumes:
+  pgadmin-data: {}

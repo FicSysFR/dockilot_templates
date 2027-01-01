@@ -1,0 +1,22 @@
+# Converted from https://github.com/coollabsio/coolify/blob/HEAD/templates/compose/surrealdb.yaml
+# Copyright of the authors of Coolify, under the Apache License 2.0. Changed for Dockilot.
+
+services:
+  surrealdb:
+    image: surrealdb/surrealdb:v4.1.0
+    user: root
+    command: start rocksdb:///data/database.db
+    environment:
+      - SURREAL_USER=${SERVICE_USER_SURREALDB}
+      - SURREAL_PASS=${SERVICE_PASSWORD_SURREALDB}
+    volumes:
+      - surrealdb-data:/data
+    healthcheck:
+      test: [ "CMD", "/surreal", "is-ready" ]
+      interval: 5s
+      timeout: 20s
+      retries: 10
+    restart: unless-stopped
+    stop_grace_period: 30s
+volumes:
+  surrealdb-data: {}

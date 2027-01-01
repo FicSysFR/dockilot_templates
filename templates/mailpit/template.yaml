@@ -1,0 +1,20 @@
+apiVersion: dockilot.io/repository/v1
+id: mailpit
+name: Mailpit
+description: Email & SMTP testing tool with API for developers
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/mailpit.svg
+tags:
+  - email
+  - mailpit
+  - testing
+  - smtp
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: mailpit (port 8025).
+      Change these files in the Compose file only, as they are written again with each container: /data/htpasswd.
+      Documentation: https://mailpit.axllent.org/docs/
+    variables: []
+    sha256: a8ad7fb8a6c80ee87720fcd9b3fe1d481892cc5f0a9fafe978340bc982fff30e

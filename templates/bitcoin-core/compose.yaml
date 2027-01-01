@@ -1,0 +1,29 @@
+# Converted from https://github.com/coollabsio/coolify/blob/HEAD/templates/compose/bitcoin-core.yaml
+# Copyright of the authors of Coolify, under the Apache License 2.0. Changed for Dockilot.
+
+services:
+  bitcoin-core:
+    image: ruimarinho/bitcoin-core:32
+    environment:
+      - BITCOIN_RPCUSER=${BITCOIN_RPCUSER:-bitcoinuser}
+      - BITCOIN_RPCPASSWORD=${SERVICE_PASSWORD_PASSWORD64}
+      - BITCOIN_PRINTTOCONSOLE=${BITCOIN_PRINTTOCONSOLE:-1}
+      - BITCOIN_TXINDEX=${BITCOIN_TXINDEX:-1}
+      - BITCOIN_SERVER=${BITCOIN_SERVER:-1}
+    volumes:
+      - blockchain-data:/home/bitcoin/.bitcoin
+    command:
+      [
+        "-datadir=/home/bitcoin/.bitcoin",
+        "-rpcbind=127.0.0.1", # only allow local connections
+        "-rpcallowip=127.0.0.1",
+        "-rpcuser=${BITCOIN_RPCUSER:-bitcoinuser}",
+        "-rpcpassword=${SERVICE_PASSWORD_PASSWORD64}",
+        "-printtoconsole=${BITCOIN_PRINTTOCONSOLE:-1}",
+        "-txindex=${BITCOIN_TXINDEX:-1}",
+        "-server=${BITCOIN_SERVER:-1}"
+      ]
+    restart: unless-stopped
+    stop_grace_period: 30s
+volumes:
+  blockchain-data: {}

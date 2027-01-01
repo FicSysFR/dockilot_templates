@@ -1,0 +1,89 @@
+apiVersion: dockilot.io/repository/v1
+id: ente-photos
+name: Ente Photos
+description: Ente Photos is a fully open source, End to End Encrypted alternative to Google Photos and Apple Photos.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/ente-photos.svg
+tags:
+  - media
+  - photos
+  - gallery
+  - backup
+  - encryption
+  - privacy
+  - self-hosted
+  - google-photos
+  - alternative
+versions:
+  - version: 2026.11.3
+    compose: compose.yaml
+    releasedAt: 2026-11-03
+    notes: |-
+      Once deployed, give a domain to: museum (port 8080, the address of SERVICE_URL_MUSEUM); web (port 3000, the address of SERVICE_URL_WEB); web (port 3004, the address of SERVICE_URL_WEB_3004); web (port 3001, the address of SERVICE_URL_WEB_3001); albums (port 3002, the address of SERVICE_URL_ALBUMS).
+      Documentation: https://help.ente.io/self-hosting/installation/compose
+    variables:
+      - name: SERVICE_URL_ALBUMS
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: SERVICE_URL_WEB_3004
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: SERVICE_URL_WEB_3001
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: SERVICE_URL_WEB
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: SERVICE_USER_POSTGRES
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_POSTGRES
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_REALBASE64_ENCRYPTION
+        description: "32 random bytes in Base64: openssl rand -base64 32"
+        required: true
+        secret: true
+        generate: base64:32
+      - name: SERVICE_REALBASE64_64_HASH
+        description: '64 random bytes in Base64: openssl rand -base64 64 | tr -d "\n"'
+        required: true
+        secret: true
+        generate: base64:64
+      - name: SERVICE_PASSWORD_64_JWT
+        description: "64 letters and digits, such as the output of: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: alphanumeric:64
+      - name: S3_STORAGE_KEY
+        required: true
+      - name: S3_STORAGE_SECRET
+        required: true
+        secret: true
+        generate: none
+      - name: S3_STORAGE_ENDPOINT
+        required: true
+      - name: S3_STORAGE_BUCKET
+        required: true
+      - name: ENTE_SMTP_HOST
+        required: false
+      - name: ENTE_SMTP_PORT
+        required: false
+      - name: ENTE_SMTP_USERNAME
+        required: false
+      - name: ENTE_SMTP_PASSWORD
+        required: false
+        secret: true
+        generate: none
+      - name: ENTE_SMTP_EMAIL
+        required: false
+      - name: ENTE_SMTP_SENDER_NAME
+        required: false
+      - name: ENTE_SMTP_ENCRYPTION
+        required: false
+      - name: SERVICE_URL_MUSEUM
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+    sha256: 921372e42d1a4d6137c44bc3657d2e0979a59c72b9acffc96dc740058d92d498

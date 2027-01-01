@@ -1,0 +1,22 @@
+apiVersion: dockilot.io/repository/v1
+id: cyberchef
+name: Cyberchef
+description: The Cyber Swiss Army Knife - a web app for encryption, encoding, compression and data analysis
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/cyberchef.jpeg
+tags:
+  - security
+  - encryption
+  - encoding
+  - compression
+  - data analysis
+  - tools
+  - development
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: cyberchef (port 8080).
+      Documentation: https://github.com/gchq/CyberChef
+    variables: []
+    sha256: a3c8d6b5002b13b68bf643b4702d4306b8dd0de4b09401e08d8ae57cd166cf17

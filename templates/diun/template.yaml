@@ -1,0 +1,21 @@
+apiVersion: dockilot.io/repository/v1
+id: diun
+name: Diun
+description: Docker Image Update Notifier is a CLI application to receive notifications when a Docker image is updated on a Docker registry.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/diun.svg
+tags:
+  - automation
+  - docker
+  - notifier
+  - slack
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      The policy of the host must allow: the socket /var/run/docker.sock.
+      Documentation: https://crazymax.dev/diun/
+    variables:
+      - name: SERVICE_WEBHOOK_URL_SLACK
+        required: false
+    sha256: 292d69ef1165327fc931095351f22bb87c7e9547654496cd2812de2d2173b449

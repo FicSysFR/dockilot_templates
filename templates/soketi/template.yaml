@@ -1,0 +1,36 @@
+apiVersion: dockilot.io/repository/v1
+id: soketi
+name: Soketi
+description: Soketi is your simple, fast, and resilient open-source WebSockets server.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/soketi.jpeg
+tags:
+  - messaging
+  - websockets
+  - open
+  - source
+versions:
+  - version: 2026.11.17
+    compose: compose.yaml
+    releasedAt: 2026-11-17
+    notes: |-
+      Once deployed, give a domain to: soketi (port 6001).
+      Coolify marks this template as outdated.
+      Documentation: https://docs.soketi.app
+    variables:
+      - name: SERVICE_USER_SOKETI
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_REALBASE64_64_SOKETIKEY
+        description: '64 random bytes in Base64: openssl rand -base64 64 | tr -d "\n"'
+        required: true
+        secret: true
+        generate: base64:64
+      - name: SERVICE_REALBASE64_64_SOKETISECRET
+        description: '64 random bytes in Base64: openssl rand -base64 64 | tr -d "\n"'
+        required: true
+        secret: true
+        generate: base64:64
+      - name: DEFAULT_APP_ENABLE_CLIENT_MESSAGES
+        required: false
+    sha256: 87465709c166ccf2d013ced8265d62c7b2b52424b6ccd4244b6e45825856ec56

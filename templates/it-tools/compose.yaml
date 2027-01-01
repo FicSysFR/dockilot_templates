@@ -1,0 +1,17 @@
+# Converted from https://github.com/coollabsio/coolify/blob/HEAD/templates/compose/it-tools.yaml
+# Copyright of the authors of Coolify, under the Apache License 2.0. Changed for Dockilot.
+
+services:
+  it-tools:
+    image: corentinth/it-tools:2024.10.22-7ca5933
+    volumes:
+      - it-tools-data:/app/data
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://127.0.0.1:80" ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    restart: unless-stopped
+    stop_grace_period: 30s
+volumes:
+  it-tools-data: {}

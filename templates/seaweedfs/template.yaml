@@ -1,0 +1,38 @@
+apiVersion: dockilot.io/repository/v1
+id: seaweedfs
+name: Seaweedfs
+description: SeaweedFS is a simple and highly scalable distributed file system. Compatible with S3, with an admin web interface.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/seaweedfs.svg
+tags:
+  - storage
+  - object
+  - server
+  - s3
+  - api
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: seaweedfs-master (port 8333); seaweedfs-admin (port 23646).
+      Documentation: https://github.com/seaweedfs/seaweedfs
+    variables:
+      - name: SERVICE_USER_S3
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_S3
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_USER_ADMIN
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_ADMIN
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+    sha256: c9817b1cfdf39c6ea71a0b386dadca3b812318bd7608f25463dde6156611f5a8

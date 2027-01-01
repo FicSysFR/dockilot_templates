@@ -1,0 +1,21 @@
+apiVersion: dockilot.io/repository/v1
+id: dozzle
+name: Dozzle
+description: Dozzle is a simple and lightweight web UI for Docker logs.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/dozzle.svg
+tags:
+  - devtools
+  - dozzle
+  - docker
+  - logs
+  - web-ui
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: dozzle (port 8080).
+      The policy of the host must allow: the socket /var/run/docker.sock.
+      Documentation: https://dozzle.dev/guide/getting-started#running-with-docker
+    variables: []
+    sha256: f83f1dff343fbb88b4ef9fe3505030dae3c9cd5a7e231323adcfeae37bb431ba

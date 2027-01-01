@@ -1,0 +1,19 @@
+# Converted from https://github.com/coollabsio/coolify/blob/HEAD/templates/compose/jenkins.yaml
+# Copyright of the authors of Coolify, under the Apache License 2.0. Changed for Dockilot.
+
+services:
+  jenkins:
+    image: jenkins/jenkins:2.590
+    volumes:
+      - jenkins-home:/var/jenkins_home
+      - /var/run/docker.sock:/var/run/docker.sock
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://localhost:8080/login" ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    restart: unless-stopped
+    stop_grace_period: 30s
+volumes:
+  jenkins-home: {}

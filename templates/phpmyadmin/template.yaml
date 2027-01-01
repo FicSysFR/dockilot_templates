@@ -1,0 +1,20 @@
+apiVersion: dockilot.io/repository/v1
+id: phpmyadmin
+name: Phpmyadmin
+description: phpMyAdmin is a web-based database management tool for administering your MySQL and MariaDB databases through a user-friendly interface.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/phpmyadmin.svg
+tags:
+  - database
+  - database management
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: phpmyadmin (port 80).
+      Documentation: https://phpmyadmin.net
+    variables:
+      - name: SERVICE_URL_PHPMYADMIN
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+    sha256: de3ca87686e94265eeb1e6e6a7a210060a2f533da0dbcdf4efb89dc1729c5110

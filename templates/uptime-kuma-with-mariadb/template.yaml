@@ -1,0 +1,36 @@
+apiVersion: dockilot.io/repository/v1
+id: uptime-kuma-with-mariadb
+name: Uptime Kuma with MariaDB
+description: Uptime Kuma is a monitoring tool for tracking the status and performance of your applications in real-time.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/uptime-kuma.svg
+tags:
+  - monitoring
+  - status
+  - performance
+  - web
+  - services
+  - applications
+  - real-time
+versions:
+  - version: 2026.1.8
+    compose: compose.yaml
+    releasedAt: 2026-01-08
+    notes: |-
+      Once deployed, give a domain to: uptime-kuma (port 3001).
+      Documentation: https://github.com/louislam/uptime-kuma?tab=readme-ov-file
+    variables:
+      - name: SERVICE_USER_MARIADB
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_MARIADB
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_PASSWORD_ROOT
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+    sha256: a143f8392f89d271734cd75d1292488f7276aee76767768dc3c4821be6e76185

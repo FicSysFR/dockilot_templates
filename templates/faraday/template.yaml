@@ -1,0 +1,28 @@
+apiVersion: dockilot.io/repository/v1
+id: faraday
+name: Faraday
+description: Faraday is a powerful, open-source, web-based vulnerability management tool.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/faraday.png
+tags:
+  - security
+  - vulnerability
+  - management
+  - tool
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: faraday (port 5985).
+      Documentation: https://faradaysec.com/
+    variables:
+      - name: SERVICE_PASSWORD_POSTGRESQL
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_USER_POSTGRESQL
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+    sha256: 1f3ebfb013a6bc3ce63ee66d3a3f88d153390236483f39947916513a4011e957

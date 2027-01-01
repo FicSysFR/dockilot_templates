@@ -1,0 +1,28 @@
+apiVersion: dockilot.io/repository/v1
+id: github-runner
+name: Github Runner
+description: A GitHub Actions runner for Docker
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/github-runner.png
+tags:
+  - devtools
+  - github
+  - actions
+  - runner
+  - docker
+versions:
+  - version: 2025.8.17
+    compose: compose.yaml
+    releasedAt: 2025-08-17
+    notes: |-
+      The policy of the host must allow: the socket /var/run/docker.sock.
+      Documentation: https://github.com/myoung34/docker-github-actions-runner/wiki/Usage
+    variables:
+      - name: REPO_URL
+        required: false
+      - name: ACCESS_TOKEN
+        required: false
+        secret: true
+        generate: none
+      - name: ORG_NAME
+        required: false
+    sha256: a92eedda3d489235271567ffcbd7e9228e6feeabd4c98b3e8b0d041f7631e3e2

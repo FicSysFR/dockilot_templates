@@ -1,0 +1,51 @@
+apiVersion: dockilot.io/repository/v1
+id: wakapi
+name: Wakapi
+description: A minimalist, self-hosted WakaTime-compatible backend for coding statistics
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/wakapi.svg
+tags:
+  - analytics
+  - productivity
+  - self-hosted
+  - developer-tools
+  - time-tracker
+  - wakatime
+  - wakatime-api
+  - coding-statistics
+  - statistics
+  - timetracking
+versions:
+  - version: 2026.11.17
+    compose: compose.yaml
+    releasedAt: 2026-11-17
+    notes: |-
+      Once deployed, give a domain to: wakapi (port 3000).
+      Documentation: https://wakapi.dev/
+    variables:
+      - name: SERVICE_BASE64_64_PASSWORDSALT
+        description: "64 letters and digits, such as the output of: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: alphanumeric:64
+      - name: SERVICE_USER_DATABASE
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_DATABASE
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: WAKAPI_MAIL_SENDER
+        required: false
+      - name: WAKAPI_MAIL_SMTP_HOST
+        required: false
+      - name: WAKAPI_MAIL_SMTP_USERNAME
+        required: false
+      - name: WAKAPI_MAIL_SMTP_PASSWORD
+        required: false
+        secret: true
+        generate: none
+      - name: WAKAPI_PUBLIC_URL
+        required: false
+    sha256: 0dcb699ae2eaff2d04fcbf6b0edd80d345633250fc4bc5ff87d14582c120d7cb

@@ -1,0 +1,36 @@
+apiVersion: dockilot.io/repository/v1
+id: honcho
+name: Honcho
+description: Honcho is a developer tool to build personalized AI agents with production-ready memory, dialectic reasoning, and stateful dialogue.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/honcho.svg
+tags:
+  - ai
+  - memory
+  - llm
+  - agents
+  - rag
+  - postgres
+  - pgvector
+  - redis
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: api (port 8000).
+      Documentation: https://honcho.dev/docs/v3/contributing/self-hosting
+    variables:
+      - name: SERVICE_USER_POSTGRES
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_POSTGRES
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: LLM_OPENAI_API_KEY
+        required: false
+        secret: true
+        generate: none
+    sha256: 2a6d1c0b132b668416b15a136ffc5ea58b4bed225aeaa85e3ea73a7d34228398

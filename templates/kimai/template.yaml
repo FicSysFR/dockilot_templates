@@ -1,0 +1,44 @@
+apiVersion: dockilot.io/repository/v1
+id: kimai
+name: Kimai
+description: Open source time-tracking app.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/kimai.svg
+tags:
+  - productivity
+  - time-tracking
+  - open-source
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: kimai (port 8001).
+      Documentation: https://www.kimai.org/
+    variables:
+      - name: SERVICE_USER_MYSQL
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_MYSQL
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_PASSWORD_ROOT
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_PASSWORD_APPSECRET
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_PASSWORD_ADMINPASS
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: TRUSTED_HOSTS
+        required: false
+    sha256: e42d9d36de4d5715019fae1ab0f55d21754a5905a030f589f64049be455ddc4f

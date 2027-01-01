@@ -1,0 +1,37 @@
+# Converted from https://github.com/coollabsio/coolify/blob/HEAD/templates/compose/easyappointments.yaml
+# Copyright of the authors of Coolify, under the Apache License 2.0. Changed for Dockilot.
+
+services:
+  easyappointments:
+    image: alextselegidis/easyappointments:1.6.1
+    environment:
+      - BASE_URL=${SERVICE_URL_EASYAPPOINTMENTS}
+      - DB_HOST=mysql
+      - DB_NAME=easyappointments
+      - DB_USERNAME=root
+      - DB_PASSWORD=${SERVICE_PASSWORD_EASYAPPOINTMENTS}
+    depends_on:
+      - mysql
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://127.0.0.1" ]
+      interval: 2s
+      timeout: 10s
+      retries: 30
+    restart: unless-stopped
+    stop_grace_period: 30s
+  mysql:
+    image: mysql:8
+    volumes:
+      - easyappointments-mysql-data:/var/lib/mysql
+    environment:
+      - MYSQL_ROOT_PASSWORD=${SERVICE_PASSWORD_EASYAPPOINTMENTS}
+      - MYSQL_DATABASE=easyappointments
+    healthcheck:
+      test: [ "CMD", "mysqladmin", "ping", "-h", "127.0.0.1" ]
+      interval: 5s
+      timeout: 20s
+      retries: 10
+    restart: unless-stopped
+    stop_grace_period: 30s
+volumes:
+  easyappointments-mysql-data: {}

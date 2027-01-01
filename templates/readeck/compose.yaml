@@ -1,0 +1,24 @@
+# Converted from https://github.com/coollabsio/coolify/blob/HEAD/templates/compose/readeck.yaml
+# Copyright of the authors of Coolify, under the Apache License 2.0. Changed for Dockilot.
+
+services:
+  readeck:
+    image: codeberg.org/readeck/readeck:0.23.5
+    environment:
+      - READECK_USE_X_FORWARDED=${READECK_USE_X_FORWARDED:-true}
+    volumes:
+      - readeck_data:/readeck
+    healthcheck:
+      test:
+        - CMD
+        - /bin/readeck
+        - healthcheck
+        - '-config'
+        - config.toml
+      interval: 30s
+      timeout: 2s
+      retries: 3
+    restart: unless-stopped
+    stop_grace_period: 30s
+volumes:
+  readeck_data: {}

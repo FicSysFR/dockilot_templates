@@ -1,0 +1,19 @@
+apiVersion: dockilot.io/repository/v1
+id: web-check
+name: Web Check
+description: All-in-one OSINT tool for analysing any website
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/web-check.png
+tags:
+  - monitoring
+  - osint
+  - website
+  - analysis
+versions:
+  - version: 2026.11.17
+    compose: compose.yaml
+    releasedAt: 2026-11-17
+    notes: |-
+      Once deployed, give a domain to: web-check (port 3000).
+      Documentation: https://github.com/lissy93/web-check
+    variables: []
+    sha256: 42878cc70bc8f75f518d8296b90a2b0632c7c3f3d0f9e6e14e3805b939ce9662

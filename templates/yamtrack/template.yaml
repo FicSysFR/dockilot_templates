@@ -1,0 +1,36 @@
+apiVersion: dockilot.io/repository/v1
+id: yamtrack
+name: Yamtrack
+description: Yamtrack is a self hosted media tracker for movies, tv shows, anime, manga, video games and books.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/yamtrack.svg
+tags:
+  - productivity
+  - self-hosted
+  - automation
+  - tracker
+  - media
+  - movies
+  - shows
+  - anime
+  - manga
+  - games
+  - books
+  - comics
+versions:
+  - version: 2026.11.17
+    compose: compose.yaml
+    releasedAt: 2026-11-17
+    notes: |-
+      Once deployed, give a domain to: yamtrack (port 8000).
+      Coolify marks this template as outdated.
+      Documentation: https://github.com/FuzzyGrim/Yamtrack/wiki
+    variables:
+      - name: SERVICE_URL_YAMTRACK
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: SERVICE_PASSWORD_SECRET
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+    sha256: 9e2dfe3bf1ce29d300cc2d6c985375b6b5cd1020e2d7138bcb622f4f534b5f00

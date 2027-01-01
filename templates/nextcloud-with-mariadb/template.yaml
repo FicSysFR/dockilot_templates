@@ -1,0 +1,35 @@
+apiVersion: dockilot.io/repository/v1
+id: nextcloud-with-mariadb
+name: Nextcloud with MariaDB
+description: NextCloud is a self-hosted, open-source platform that provides file storage, collaboration, and communication tools for seamless data management.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/nextcloud.svg
+tags:
+  - storage
+  - cloud
+  - collaboration
+  - communication
+  - filestorage
+  - data
+versions:
+  - version: 2026.11.17
+    compose: compose.yaml
+    releasedAt: 2026-11-17
+    notes: |-
+      Once deployed, give a domain to: nextcloud (port 80).
+      Documentation: https://docs.nextcloud.com
+    variables:
+      - name: SERVICE_USER_MARIADB
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_MARIADB
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_PASSWORD_ROOT
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+    sha256: 315887f8f8c508e4830579fbe2025deaffd763ec7f907f17cdc688081424c195

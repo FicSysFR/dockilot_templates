@@ -1,0 +1,21 @@
+# Converted from https://github.com/coollabsio/coolify/blob/HEAD/templates/compose/dokuwiki.yaml
+# Copyright of the authors of Coolify, under the Apache License 2.0. Changed for Dockilot.
+
+services:
+  dokuwiki:
+    image: lscr.io/linuxserver/dokuwiki:version-2026-07-14c
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Europe/Madrid
+    volumes:
+      - dokuwiki-config:/config
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://127.0.0.1:80" ]
+      interval: 2s
+      timeout: 10s
+      retries: 15
+    restart: unless-stopped
+    stop_grace_period: 30s
+volumes:
+  dokuwiki-config: {}

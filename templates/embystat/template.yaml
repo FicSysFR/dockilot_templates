@@ -1,0 +1,20 @@
+apiVersion: dockilot.io/repository/v1
+id: embystat
+name: Embystat
+description: EmbyStat is a web analytics tool, designed to provide insight into website traffic and user behavior.
+tags:
+  - analytics
+  - insights
+  - statistics
+  - web
+  - traffic
+versions:
+  - version: 2026.11.17
+    compose: compose.yaml
+    releasedAt: 2026-11-17
+    notes: |-
+      Once deployed, give a domain to: embystat (port 6555).
+      Coolify marks this template as outdated.
+      Documentation: https://github.com/mregni/EmbyStat
+    variables: []
+    sha256: e9db4fa90f2501320603870da3bc13348ed6d8d45048469f9c13c620cb7c080a

@@ -1,0 +1,71 @@
+apiVersion: dockilot.io/repository/v1
+id: cap
+name: Cap
+description: Cap is the open source alternative to Loom. Lightweight, powerful, and cross-platform. Record and share in seconds.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/cap.svg
+tags:
+  - media
+  - cap
+  - loom
+  - open
+  - source
+  - low
+  - code
+versions:
+  - version: 2026.4.6
+    compose: compose.yaml
+    releasedAt: 2026-04-06
+    notes: |-
+      Once deployed, give a domain to: cap-web (port 3000).
+      Documentation: https://cap.so
+    variables:
+      - name: SERVICE_USER_MYSQL
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_MYSQL
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_URL_CAP
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: SERVICE_PASSWORD_64_DATABASEENCRYPTIONKEY
+        description: "64 letters and digits, such as the output of: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: alphanumeric:64
+      - name: SERVICE_PASSWORD_64_NEXTAUTHSECRET
+        description: "64 letters and digits, such as the output of: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: alphanumeric:64
+      - name: CAP_AWS_ACCESS_KEY
+        required: true
+        secret: true
+        generate: none
+      - name: CAP_AWS_SECRET_KEY
+        required: true
+        secret: true
+        generate: none
+      - name: CAP_AWS_BUCKET
+        required: true
+      - name: CAP_AWS_REGION
+        required: true
+      - name: S3_PUBLIC_ENDPOINT
+        required: true
+      - name: S3_INTERNAL_ENDPOINT
+        required: true
+      - name: CAP_AWS_ENDPOINT
+        required: true
+      - name: SERVICE_PASSWORD_MYSQLROOT
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: MYSQL_ALLOW_EMPTY_PASSWORD
+        required: false
+        secret: true
+        generate: none
+    sha256: 28faf600914b6def702bf22ce6e844116c30f5437d2388faa04cfbf5cf66d1ed

@@ -1,0 +1,20 @@
+# Converted from https://github.com/coollabsio/coolify/blob/HEAD/templates/compose/dbx.yaml
+# Copyright of the authors of Coolify, under the Apache License 2.0. Changed for Dockilot.
+
+services:
+  dbx:
+    image: 't8y2/dbx:${DBX_VERSION:-0.6.75}'
+    environment:
+      - 'DBX_PASSWORD=${SERVICE_PASSWORD_DBX}'
+    volumes:
+      - 'dbx-data:/app/data'
+    healthcheck:
+      test: [ "CMD-SHELL", "bash -c ':> /dev/tcp/127.0.0.1/4224' || exit 1" ]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+    stop_grace_period: 30s
+
+volumes:
+  dbx-data:

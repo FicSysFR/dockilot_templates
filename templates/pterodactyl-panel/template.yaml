@@ -1,0 +1,68 @@
+apiVersion: dockilot.io/repository/v1
+id: pterodactyl-panel
+name: Pterodactyl Panel
+description: Pterodactyl is a free, open-source game server management panel
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/pterodactyl.png
+tags:
+  - media
+  - game
+  - game server
+  - management
+  - panel
+  - minecraft
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: pterodactyl (port 80).
+      Documentation: https://pterodactyl.io/
+    variables:
+      - name: SERVICE_PASSWORD_MYSQLROOT
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_USER_MYSQL
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_MYSQL
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_PASSWORD_HASHIDS
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_USER_ADMIN
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_ADMIN
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_URL_PTERODACTYL
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: MAIL_FROM
+        required: false
+      - name: MAIL_DRIVER
+        required: false
+      - name: MAIL_HOST
+        required: false
+      - name: MAIL_PORT
+        required: false
+      - name: MAIL_USERNAME
+        required: false
+      - name: MAIL_PASSWORD
+        required: false
+        secret: true
+        generate: none
+      - name: MAIL_ENCRYPTION
+        required: false
+    sha256: 656f27e9beaffdb812a7d42fa7de45c65e09a04755a777a31f432202adc88162

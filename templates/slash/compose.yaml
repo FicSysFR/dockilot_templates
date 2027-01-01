@@ -1,0 +1,17 @@
+# Converted from https://github.com/coollabsio/coolify/blob/HEAD/templates/compose/slash.yaml
+# Copyright of the authors of Coolify, under the Apache License 2.0. Changed for Dockilot.
+
+services:
+  slash:
+    image: yourselfhosted/slash:0.5.3
+    volumes:
+      - slash-data:/var/opt/slash
+    healthcheck:
+      test: [ "CMD", "wget", "-q", "--spider", "http://127.0.0.1:5231" ]
+      interval: 2s
+      timeout: 10s
+      retries: 15
+    restart: unless-stopped
+    stop_grace_period: 30s
+volumes:
+  slash-data: {}

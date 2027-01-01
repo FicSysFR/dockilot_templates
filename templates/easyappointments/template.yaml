@@ -1,0 +1,27 @@
+apiVersion: dockilot.io/repository/v1
+id: easyappointments
+name: Easyappointments
+description: Schedule Anything. Let's start with easy! Get the best free online appointment scheduler on your server, today.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/easyappointments.png
+tags:
+  - productivity
+  - calendar
+  - scheduling
+  - database
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: easyappointments (port 80).
+      Documentation: https://easyappointments.org/
+    variables:
+      - name: SERVICE_URL_EASYAPPOINTMENTS
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: SERVICE_PASSWORD_EASYAPPOINTMENTS
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+    sha256: aaa15fd0ee4fad22f74f9bba07c0bd3c71702292da6fbd50a8f8d69176144593

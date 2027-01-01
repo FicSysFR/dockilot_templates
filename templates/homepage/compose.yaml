@@ -1,0 +1,129 @@
+# Converted from https://github.com/coollabsio/coolify/blob/HEAD/templates/compose/homepage.yaml
+# Copyright of the authors of Coolify, under the Apache License 2.0. Changed for Dockilot.
+# Except what comes from src/skeleton
+# of https://github.com/gethomepage/homepage, also changed for its use here, as of 2026-12-29.
+# Copyright of the authors of Homepage, under GPL-3.0: see LICENSES/GPL-3.0.txt.
+
+services:
+  homepage:
+    image: ghcr.io/gethomepage/homepage:v2.8.0
+    environment:
+      - HOMEPAGE_VAR_BASE=${SERVICE_URL_HOMEPAGE}
+      - HOMEPAGE_ALLOWED_HOSTS=${SERVICE_FQDN_HOMEPAGE}
+    volumes:
+      # Optional: uncomment to enable Docker integrations. Docker socket access gives full control of the host.
+      # - /var/run/docker.sock:/var/run/docker.sock:ro
+      - ./images:/app/public/images
+    configs:
+      - source: homepage-bookmarks.yaml
+        target: /app/config/bookmarks.yaml
+        mode: "0755"
+      - source: homepage-custom.css
+        target: /app/config/custom.css
+        mode: "0755"
+      - source: homepage-custom.js
+        target: /app/config/custom.js
+        mode: "0755"
+      - source: homepage-docker.yaml
+        target: /app/config/docker.yaml
+        mode: "0755"
+      - source: homepage-kubernetes.yaml
+        target: /app/config/kubernetes.yaml
+        mode: "0755"
+      - source: homepage-services.yaml
+        target: /app/config/services.yaml
+        mode: "0755"
+      - source: homepage-settings.yaml
+        target: /app/config/settings.yaml
+        mode: "0755"
+      - source: homepage-widgets.yaml
+        target: /app/config/widgets.yaml
+        mode: "0755"
+    restart: unless-stopped
+    stop_grace_period: 30s
+configs:
+  homepage-bookmarks.yaml:
+    content: |
+      ---
+      # For configuration options and examples, please see:
+      # https://gethomepage.dev/configs/bookmarks
+
+      - Developer:
+          - Github:
+              - abbr: GH
+                href: https://github.com/
+
+      - Social:
+          - Reddit:
+              - abbr: RE
+                href: https://reddit.com/
+
+      - Entertainment:
+          - YouTube:
+              - abbr: YT
+                href: https://youtube.com/
+  homepage-custom.css:
+    content: |+
+      
+  homepage-custom.js:
+    content: |+
+      
+  homepage-docker.yaml:
+    content: |
+      ---
+      # For configuration options and examples, please see:
+      # https://gethomepage.dev/configs/docker/
+
+      # my-docker:
+      #   host: 127.0.0.1
+      #   port: 2375
+
+      # my-docker:
+      #   socket: /var/run/docker.sock
+  homepage-kubernetes.yaml:
+    content: |
+      ---
+      # sample kubernetes config
+  homepage-services.yaml:
+    content: |
+      ---
+      # For configuration options and examples, please see:
+      # https://gethomepage.dev/configs/services
+
+      - My First Group:
+          - My First Service:
+              href: http://localhost/
+              description: Homepage is awesome
+
+      - My Second Group:
+          - My Second Service:
+              href: http://localhost/
+              description: Homepage is the best
+
+      - My Third Group:
+          - My Third Service:
+              href: http://localhost/
+              description: Homepage is 😎
+  homepage-settings.yaml:
+    content: |
+      ---
+      # For configuration options and examples, please see:
+      # https://gethomepage.dev/configs/settings
+
+      providers:
+        openweathermap: openweathermapapikey
+        weatherapi: weatherapiapikey
+  homepage-widgets.yaml:
+    content: |
+      ---
+      # For configuration options and examples, please see:
+      # https://gethomepage.dev/widgets/services
+
+      - resources:
+          cpu: true
+          memory: true
+          disk: /
+
+      - search:
+          provider: duckduckgo
+          target: _blank

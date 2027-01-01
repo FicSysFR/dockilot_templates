@@ -1,0 +1,53 @@
+apiVersion: dockilot.io/repository/v1
+id: airbyte
+name: Airbyte
+description: Open-source data movement for ELT pipelines and AI agents.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/airbyte.svg
+tags:
+  - analytics
+  - data
+  - elt
+  - pipeline
+versions:
+  - version: 2026.11.25
+    compose: compose.yaml
+    releasedAt: 2026-11-25
+    notes: |-
+      Once deployed, give a domain to: server (port 8001).
+      The policy of the host must allow: privileged containers.
+      Documentation: https://docs.airbyte.com
+    variables:
+      - name: SERVICE_PASSWORD_POSTGRES
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_PASSWORD_MINIO
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_PASSWORD_AIRBYTEADMIN
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_PASSWORD_AIRBYTECLIENTID
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_PASSWORD_AIRBYTECLIENTSECRET
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_PASSWORD_64_AIRBYTEJWTSECRET
+        description: "64 letters and digits, such as the output of: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: alphanumeric:64
+      - name: SERVICE_URL_AIRBYTE
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+    sha256: a6aec1ae6360f1220b31396e7ed6bdc157bfad5b4614be0ad0829469ca0ad739

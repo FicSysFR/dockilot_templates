@@ -1,0 +1,57 @@
+apiVersion: dockilot.io/repository/v1
+id: spacebot
+name: Spacebot
+description: An agentic AI system with specialized processes for thinking, working, and remembering.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/spacebot.png
+tags:
+  - ai
+  - agent
+  - anthropic
+  - openai
+  - discord
+  - slack
+  - llm
+  - agentic
+versions:
+  - version: 2026.11.17
+    compose: compose.yaml
+    releasedAt: 2026-11-17
+    notes: |-
+      Once deployed, give a domain to: spacebot (port 19898).
+      The policy of the host must allow: containers without a security profile.
+      Coolify marks this template as outdated.
+      Documentation: https://docs.spacebot.sh/docker
+    variables:
+      - name: ANTHROPIC_API_KEY
+        required: false
+        secret: true
+        generate: none
+      - name: OPENAI_API_KEY
+        required: false
+        secret: true
+        generate: none
+      - name: OPENROUTER_API_KEY
+        required: false
+        secret: true
+        generate: none
+      - name: DISCORD_BOT_TOKEN
+        required: false
+        secret: true
+        generate: none
+      - name: SLACK_BOT_TOKEN
+        required: false
+        secret: true
+        generate: none
+      - name: SLACK_APP_TOKEN
+        required: false
+        secret: true
+        generate: none
+      - name: BRAVE_SEARCH_API_KEY
+        required: false
+        secret: true
+        generate: none
+      - name: SPACEBOT_CHANNEL_MODEL
+        required: false
+      - name: SPACEBOT_WORKER_MODEL
+        required: false
+    sha256: 1fae6a220d7fac00226ac9843bfaa1fe086316796ee2df8cb7b6e9d2636aeba3

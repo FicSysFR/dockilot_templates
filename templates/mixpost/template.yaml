@@ -1,0 +1,50 @@
+apiVersion: dockilot.io/repository/v1
+id: mixpost
+name: Mixpost
+description: Mixpost is a robust and versatile social media management software, designed to streamline social media operations and enhance content marketing strategies.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/mixpost.svg
+tags:
+  - analytics
+  - social media
+  - marketing
+  - content
+  - management
+  - automation
+  - self-hosted
+versions:
+  - version: 2026.11.17
+    compose: compose.yaml
+    releasedAt: 2026-11-17
+    notes: |-
+      Once deployed, give a domain to: mixpost (port 80).
+      The account to sign in with is admin@example.com.
+      Documentation: https://docs.mixpost.app/lite
+    variables:
+      - name: SERVICE_BASE64_MIXPOST
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_URL_MIXPOST
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: SERVICE_USER_MYSQL
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_MYSQL
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_PASSWORD_ADMIN
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_PASSWORD_MYSQLROOT
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+    sha256: 45ee8424ca92edf0febd6e4a891789087a73e3275cf3f9c131cdba9a5f7f13ac

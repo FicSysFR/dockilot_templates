@@ -1,0 +1,47 @@
+apiVersion: dockilot.io/repository/v1
+id: onedev
+name: Onedev
+description: Git server with CI/CD, kanban, and packages. Seamless integration. Unparalleled experience.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/onedev.svg
+tags:
+  - git
+  - scm
+  - ci
+  - cd
+  - kanban
+  - packages
+  - devops
+  - collaboration
+  - code
+  - repository
+  - management
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: onedev (port 6610).
+      Documentation: https://docs.onedev.io/
+    variables:
+      - name: SERVICE_USER_DATABASE
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_64_DATABASE
+        description: "64 letters and digits, such as the output of: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: alphanumeric:64
+      - name: SERVICE_USER_ONEDEV
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_ONEDEV
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_URL_ONEDEV
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+    sha256: e801ea8e7407a5f86402bd5d50e5868fcda1433a4d05698f1667f3be94fffb70

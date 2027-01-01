@@ -1,0 +1,57 @@
+apiVersion: dockilot.io/repository/v1
+id: notifuse
+name: Notifuse
+description: Self-hosted email marketing and automation platform with built-in cookieless web analytics.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/notifuse.svg
+tags:
+  - email
+  - newsletter
+  - marketing
+  - automation
+  - smtp
+  - analytics
+  - self-hosted
+versions:
+  - version: 2026.11.26
+    compose: compose.yaml
+    releasedAt: 2026-11-26
+    notes: |-
+      Once deployed, give a domain to: notifuse (port 8080).
+      Documentation: https://docs.notifuse.com/self-hosting/installation
+    variables:
+      - name: SERVICE_URL_NOTIFUSE
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: SERVICE_REALBASE64_64_NOTIFUSE
+        description: '64 random bytes in Base64: openssl rand -base64 64 | tr -d "\n"'
+        required: true
+        secret: true
+        generate: base64:64
+      - name: SERVICE_USER_POSTGRES
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_POSTGRES
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: NOTIFUSE_ROOT_EMAIL
+        required: true
+      - name: NOTIFUSE_SMTP_HOST
+        required: false
+      - name: NOTIFUSE_SMTP_PORT
+        required: false
+      - name: NOTIFUSE_SMTP_USERNAME
+        required: false
+      - name: NOTIFUSE_SMTP_PASSWORD
+        required: false
+        secret: true
+        generate: none
+      - name: NOTIFUSE_SMTP_FROM_EMAIL
+        required: false
+      - name: NOTIFUSE_SMTP_FROM_NAME
+        required: false
+      - name: NOTIFUSE_SMTP_EHLO_HOSTNAME
+        required: false
+    sha256: 40e7800cb6239fe2062b8a6d605c8040f609ac43958c1820d4e3b75a1a4360f9

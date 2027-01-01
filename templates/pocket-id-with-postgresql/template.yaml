@@ -1,0 +1,56 @@
+apiVersion: dockilot.io/repository/v1
+id: pocket-id-with-postgresql
+name: Pocket Id with PostgreSQL
+description: A simple and secure OIDC provider with passkey authentication
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/pocketid-logo.png
+tags:
+  - auth
+  - identity
+  - oidc
+  - oauth
+  - passkey
+  - webauthn
+  - authentication
+  - sso
+  - openid
+  - postgresql
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: pocket-id (port 1411).
+      Documentation: https://pocket-id.org/docs/setup/installation
+    variables:
+      - name: SERVICE_URL_POCKETID
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: SERVICE_USER_POSTGRESQL
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_POSTGRESQL
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_PASSWORD_64_POCKETID
+        description: "64 letters and digits, such as the output of: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: alphanumeric:64
+      - name: MAXMIND_LICENSE_KEY
+        required: false
+        secret: true
+        generate: none
+      - name: SMTP_HOST
+        required: false
+      - name: SMTP_FROM
+        required: false
+      - name: SMTP_USER
+        required: false
+      - name: SMTP_PASSWORD
+        required: false
+        secret: true
+        generate: none
+    sha256: 5fd42388acc678708f6ef7710744439e68580a5ca615e67674544c735826ae5a

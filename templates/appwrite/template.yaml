@@ -1,0 +1,313 @@
+apiVersion: dockilot.io/repository/v1
+id: appwrite
+name: Appwrite
+description: A backend-as-a-service platform that simplifies the web & mobile app development.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/appwrite.svg
+tags:
+  - backend
+  - backend-as-a-service
+  - platform
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: appwrite (port 80, path /v1, the address of SERVICE_FQDN_APPWRITE); appwrite-realtime (port 80, path /v1/realtime, the address of SERVICE_FQDN_APPWRITE); appwrite-console (port 3000, the address of SERVICE_FQDN_APPWRITE).
+      The policy of the host must allow: the socket /var/run/docker.sock; the host path /tmp.
+      Documentation: https://appwrite.io/docs
+    variables:
+      - name: _APP_DNS_EXTERNAL
+        required: false
+      - name: _APP_ALLOWED_INTERNAL_ADDRESSES
+        required: false
+      - name: SERVICE_PASSWORD_CLICKHOUSE
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: _APP_COMPRESSION_MIN_SIZE_BYTES
+        required: false
+      - name: _APP_CONSOLE_WHITELIST_EMAILS
+        required: false
+      - name: _APP_CONSOLE_WHITELIST_IPS
+        required: false
+      - name: _APP_CONSOLE_HOSTNAMES
+        required: false
+      - name: _APP_CONSOLE_GITHUB_APP_ID
+        required: false
+      - name: _APP_CONSOLE_GITHUB_SECRET
+        required: false
+        secret: true
+        generate: none
+      - name: _APP_CONSOLE_GITLAB_APP_ID
+        required: false
+      - name: _APP_CONSOLE_GITLAB_SECRET
+        required: false
+        secret: true
+        generate: none
+      - name: _APP_CONSOLE_GITLAB_ENDPOINT
+        required: false
+      - name: _APP_CONSOLE_BITBUCKET_APP_ID
+        required: false
+      - name: _APP_CONSOLE_BITBUCKET_SECRET
+        required: false
+        secret: true
+        generate: none
+      - name: _APP_CONSOLE_GOOGLE_APP_ID
+        required: false
+      - name: _APP_CONSOLE_GOOGLE_SECRET
+        required: false
+        secret: true
+        generate: none
+      - name: _APP_SYSTEM_RESPONSE_FORMAT
+        required: false
+      - name: _APP_OPTIONS_ABUSE_INCREASED_LIMIT_PROJECTS
+        required: false
+      - name: SERVICE_PASSWORD_64_APPWRITE
+        description: "64 letters and digits, such as the output of: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: alphanumeric:64
+      - name: _APP_OPENSSL_KEY_V2
+        required: false
+      - name: SERVICE_PASSWORD_64_NOTIFICATIONS
+        description: "64 letters and digits, such as the output of: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: alphanumeric:64
+      - name: SERVICE_FQDN_APPWRITE
+        description: Public domain alone, such as app.example.com
+        required: true
+      - name: _APP_CONSOLE_DOMAIN
+        required: false
+      - name: _APP_CONSOLE_URL
+        required: false
+      - name: _APP_CONSOLE_TRUSTED_PROJECTS
+        required: false
+      - name: _APP_DOMAIN_TARGET_CAA
+        required: false
+      - name: _APP_DNS
+        required: false
+      - name: _APP_DOMAIN_FUNCTIONS_FALLBACK
+        required: false
+      - name: _APP_REDIS_USER
+        required: false
+      - name: _APP_REDIS_PASS
+        required: false
+        secret: true
+        generate: none
+      - name: SERVICE_USER_POSTGRES
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_POSTGRES
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: _APP_DB_HOST_DOCUMENTSDB
+        required: false
+      - name: _APP_DB_SCHEMA_DOCUMENTSDB
+        required: false
+      - name: _APP_DB_USER_DOCUMENTSDB
+        required: false
+      - name: _APP_DB_PASS_DOCUMENTSDB
+        required: false
+      - name: _APP_CONNECTIONS_DATABASE_DOCUMENTSDB
+        required: false
+      - name: _APP_CONNECTIONS_DATABASE_VECTORSDB
+        required: false
+      - name: _APP_SMTP_HOST
+        required: false
+      - name: _APP_SMTP_PORT
+        required: false
+      - name: _APP_SMTP_SECURE
+        required: false
+      - name: _APP_SMTP_USERNAME
+        required: false
+      - name: _APP_SMTP_PASSWORD
+        required: false
+        secret: true
+        generate: none
+      - name: _APP_AUTOGRAVITY_HOST
+        required: false
+      - name: _APP_STORAGE_ANTIVIRUS_HOST
+        required: false
+      - name: _APP_STORAGE_S3_ACCESS_KEY
+        required: false
+        secret: true
+        generate: none
+      - name: _APP_STORAGE_S3_SECRET
+        required: false
+        secret: true
+        generate: none
+      - name: _APP_STORAGE_S3_BUCKET
+        required: false
+      - name: _APP_STORAGE_S3_ENDPOINT
+        required: false
+      - name: _APP_STORAGE_S3_PATH_STYLE
+        required: false
+      - name: _APP_STORAGE_DO_SPACES_ACCESS_KEY
+        required: false
+        secret: true
+        generate: none
+      - name: _APP_STORAGE_DO_SPACES_SECRET
+        required: false
+        secret: true
+        generate: none
+      - name: _APP_STORAGE_DO_SPACES_BUCKET
+        required: false
+      - name: _APP_STORAGE_BACKBLAZE_ACCESS_KEY
+        required: false
+        secret: true
+        generate: none
+      - name: _APP_STORAGE_BACKBLAZE_SECRET
+        required: false
+        secret: true
+        generate: none
+      - name: _APP_STORAGE_BACKBLAZE_BUCKET
+        required: false
+      - name: _APP_STORAGE_LINODE_ACCESS_KEY
+        required: false
+        secret: true
+        generate: none
+      - name: _APP_STORAGE_LINODE_SECRET
+        required: false
+        secret: true
+        generate: none
+      - name: _APP_STORAGE_LINODE_BUCKET
+        required: false
+      - name: _APP_STORAGE_WASABI_ACCESS_KEY
+        required: false
+        secret: true
+        generate: none
+      - name: _APP_STORAGE_WASABI_SECRET
+        required: false
+        secret: true
+        generate: none
+      - name: _APP_STORAGE_WASABI_BUCKET
+        required: false
+      - name: SERVICE_PASSWORD_64_EXECUTOR
+        description: "64 letters and digits, such as the output of: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: alphanumeric:64
+      - name: SERVICE_PASSWORD_64_JOBS
+        description: "64 letters and digits, such as the output of: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: alphanumeric:64
+      - name: _APP_LOGGING_CONFIG
+        required: false
+      - name: _APP_MAINTENANCE_RETENTION_AUDIT_CONSOLE
+        required: false
+      - name: _APP_SMS_PROVIDER
+        required: false
+      - name: _APP_SMS_FROM
+        required: false
+      - name: _APP_VCS_GITHUB_APP_NAME
+        required: false
+      - name: _APP_VCS_GITHUB_PRIVATE_KEY
+        required: false
+        secret: true
+        generate: none
+      - name: _APP_VCS_GITHUB_APP_ID
+        required: false
+      - name: _APP_VCS_GITHUB_WEBHOOK_SECRET
+        required: false
+        secret: true
+        generate: none
+      - name: _APP_VCS_GITHUB_CLIENT_SECRET
+        required: false
+        secret: true
+        generate: none
+      - name: _APP_VCS_GITHUB_CLIENT_ID
+        required: false
+      - name: _APP_VCS_GITEA_ENDPOINT
+        required: false
+      - name: _APP_VCS_GITEA_BROWSER_ENDPOINT
+        required: false
+      - name: _APP_VCS_GITEA_CLIENT_ID
+        required: false
+      - name: _APP_VCS_GITEA_CLIENT_SECRET
+        required: false
+        secret: true
+        generate: none
+      - name: _APP_VCS_GITEA_WEBHOOK_SECRET
+        required: false
+        secret: true
+        generate: none
+      - name: _APP_VCS_GITLAB_ENDPOINT
+        required: false
+      - name: _APP_VCS_GITLAB_CLIENT_ID
+        required: false
+      - name: _APP_VCS_GITLAB_CLIENT_SECRET
+        required: false
+        secret: true
+        generate: none
+      - name: _APP_VCS_GITLAB_WEBHOOK_SECRET
+        required: false
+        secret: true
+        generate: none
+      - name: _APP_VCS_BITBUCKET_CLIENT_ID
+        required: false
+      - name: _APP_VCS_BITBUCKET_CLIENT_SECRET
+        required: false
+        secret: true
+        generate: none
+      - name: _APP_VCS_BITBUCKET_WEBHOOK_SECRET
+        required: false
+        secret: true
+        generate: none
+      - name: _APP_VCS_ORIGIN_CLIENT_ID
+        required: false
+      - name: _APP_VCS_ORIGIN_PRIVATE_KEY
+        required: false
+        secret: true
+        generate: none
+      - name: _APP_VCS_ENTIRE_PLUGIN
+        required: false
+      - name: _APP_VCS_ENTIRE_PRIVATE_KEY
+        required: false
+        secret: true
+        generate: none
+      - name: _APP_VCS_ENTIRE_ISSUER
+        required: false
+      - name: _APP_VCS_ENTIRE_ENDPOINT
+        required: false
+      - name: _APP_VCS_WEBHOOK_URL
+        required: false
+      - name: _APP_MIGRATIONS_FIREBASE_CLIENT_ID
+        required: false
+      - name: _APP_MIGRATIONS_FIREBASE_CLIENT_SECRET
+        required: false
+        secret: true
+        generate: none
+      - name: _APP_CONSOLE_COUNTRIES_DENYLIST
+        required: false
+      - name: _APP_DATABASE_SHARED_TABLES
+        required: false
+      - name: _APP_DATABASE_SHARED_NAMESPACE
+        required: false
+      - name: _APP_FUNCTIONS_CREATION_ABUSE_LIMIT
+        required: false
+      - name: SERVICE_PASSWORD_64_GEO
+        description: "64 letters and digits, such as the output of: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: alphanumeric:64
+      - name: _APP_EMAIL_CERTIFICATES
+        required: false
+      - name: _APP_QUEUE_NAME
+        required: false
+      - name: _APP_DOCKER_HUB_USERNAME
+        required: false
+      - name: _APP_DOCKER_HUB_PASSWORD
+        required: false
+        secret: true
+        generate: none
+      - name: _APP_SMS_PROJECTS_DENY_LIST
+        required: false
+      - name: _APP_MAINTENANCE_START_TIME
+        required: false
+    sha256: 39a7b5fba9bd4c3e4173f425b25d801e1fa888b27aa4477f535a860bd1b5fd9e

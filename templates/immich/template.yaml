@@ -1,0 +1,36 @@
+apiVersion: dockilot.io/repository/v1
+id: immich
+name: Immich
+description: Self-hosted photo and video management solution.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/immich.svg
+tags:
+  - media
+  - photo
+  - video
+  - management
+  - server
+  - cloud
+  - storage
+  - sharing
+  - metadata
+  - face
+  - recognition
+versions:
+  - version: 2026.11.17
+    compose: compose.yaml
+    releasedAt: 2026-11-17
+    notes: |-
+      Once deployed, give a domain to: immich (port 2283).
+      The policy of the host must allow: the host path /etc/localtime.
+      Documentation: https://immich.app/docs/overview/introduction
+    variables:
+      - name: SERVICE_PASSWORD_POSTGRES
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_USER_POSTGRES
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+    sha256: a5975070b2be5412fea834b19daf4e4de39b2fac48390f8d6541f6ef740fae8d

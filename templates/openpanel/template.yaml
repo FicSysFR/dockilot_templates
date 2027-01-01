@@ -1,0 +1,54 @@
+apiVersion: dockilot.io/repository/v1
+id: openpanel
+name: Openpanel
+description: Open source alternative to Mixpanel and Plausible for product analytics
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/openpanel.svg
+tags:
+  - analytics
+  - insights
+  - privacy
+  - mixpanel
+  - plausible
+  - google
+  - alternative
+versions:
+  - version: 2026.11.17
+    compose: compose.yaml
+    releasedAt: 2026-11-17
+    notes: |-
+      Once deployed, give a domain to: openpanel-dashboard (port 3000, the address of SERVICE_URL_OPDASHBOARD); openpanel-api (port 3000, the address of SERVICE_URL_OPAPI); openpanel-worker (port 3000).
+      Coolify marks this template as outdated.
+      Documentation: https://openpanel.dev/docs
+    variables:
+      - name: SERVICE_URL_OPAPI
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: SERVICE_URL_OPDASHBOARD
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: SERVICE_USER_POSTGRES
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_POSTGRES
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_PASSWORD_REDIS
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_BASE64_COOKIESECRET
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: OPENPANEL_EMAIL_SENDER
+        required: false
+      - name: RESEND_API_KEY
+        required: false
+        secret: true
+        generate: none
+    sha256: a295a04c84b9973cb541c9b3e7836f105624326045f66b68bd2c5857ba857ea6

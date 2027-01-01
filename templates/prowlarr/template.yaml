@@ -1,0 +1,26 @@
+apiVersion: dockilot.io/repository/v1
+id: prowlarr
+name: Prowlarr
+description: Prowlarr⁠ is a indexer manager/proxy built on the popular arr .net/reactjs base stack to integrate with your various PVR apps.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/prowlarr.svg
+tags:
+  - media
+  - server
+  - movies
+  - tv
+  - indexer
+  - torrent
+  - nzb
+  - usenet
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: prowlarr (port 9696).
+      Documentation: https://hub.docker.com/r/linuxserver/prowlarr
+    variables:
+      - name: SERVICE_URL_PROWLARR
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+    sha256: 2872587b6507a9c863c31cbe23252309528fc8957a721289ebe05fcc3cc830d5

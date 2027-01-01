@@ -1,0 +1,33 @@
+apiVersion: dockilot.io/repository/v1
+id: celld
+name: Celld
+description: Self-hosted, distributed Durable Objects powered by Deno.
+tags:
+  - backend
+  - deno
+  - durable-objects
+  - workers
+  - sqlite
+  - distributed
+  - serverless
+versions:
+  - version: 2026.11.17
+    compose: compose.yaml
+    releasedAt: 2026-11-17
+    notes: |-
+      Once deployed, give a domain to: celld (port 8080).
+      Documentation: https://celld.dev/docs
+    variables:
+      - name: CELLD_BUCKET
+        required: true
+      - name: AWS_ACCESS_KEY_ID
+        required: true
+      - name: AWS_SECRET_ACCESS_KEY
+        required: true
+        secret: true
+        generate: none
+      - name: AWS_SESSION_TOKEN
+        required: false
+        secret: true
+        generate: none
+    sha256: 6d14aa8481ef4eb3101d47fe48280063243fe08275218e08fad027261c44f649

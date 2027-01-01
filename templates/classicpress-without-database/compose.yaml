@@ -1,0 +1,17 @@
+# Converted from https://github.com/coollabsio/coolify/blob/HEAD/templates/compose/classicpress-without-database.yaml
+# Copyright of the authors of Coolify, under the Apache License 2.0. Changed for Dockilot.
+
+services:
+  classicpress:
+    image: classicpress/classicpress:2.7.4-php8.5-apache
+    volumes:
+      - classicpress-files:/var/www/html
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://127.0.0.1" ]
+      interval: 2s
+      timeout: 10s
+      retries: 10
+    restart: unless-stopped
+    stop_grace_period: 30s
+volumes:
+  classicpress-files: {}

@@ -1,0 +1,54 @@
+apiVersion: dockilot.io/repository/v1
+id: garage
+name: Garage
+description: Garage is an S3-compatible distributed object storage service designed for self-hosting.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/garage.svg
+tags:
+  - storage
+  - object
+  - server
+  - s3
+  - api
+  - distributed
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: garage (port 3900, the address of GARAGE_S3_API_URL); garage (port 3902, the address of GARAGE_WEB_URL); garage (port 3903, the address of GARAGE_ADMIN_URL).
+      Documentation: https://garagehq.deuxfleurs.fr/documentation/
+    variables:
+      - name: GARAGE_S3_API_URL
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: GARAGE_WEB_URL
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: GARAGE_ADMIN_URL
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: SERVICE_HEX_64_RPCSECRET
+        description: "64 hexadecimal digits: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: hex:64
+      - name: SERVICE_PASSWORD_GARAGE
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_PASSWORD_GARAGEMETRICS
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_USER_GARAGE
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_64_GARAGE
+        description: "64 letters and digits, such as the output of: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: alphanumeric:64
+    sha256: 70b78a426a6c586505128748cadc2a1c5c5327b834d19db9f307197869e12e03

@@ -1,0 +1,26 @@
+apiVersion: dockilot.io/repository/v1
+id: bulwark
+name: Bulwark
+description: Modern webmail platform
+tags:
+  - mail
+  - webmail
+  - jmap
+  - email
+  - messaging
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: bulwark (port 3000).
+      Documentation: https://bulwarkmail.org/docs
+    variables:
+      - name: JMAP_SERVER_URL
+        required: true
+      - name: SERVICE_HEX_64_BULWARK
+        description: "64 hexadecimal digits: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: hex:64
+    sha256: b5d80d6ee0278e00501b58c1239c8a0ed51114e3ee8175297532fea8f6a2ecc6

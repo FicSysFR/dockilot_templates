@@ -1,0 +1,101 @@
+apiVersion: dockilot.io/repository/v1
+id: dify
+name: Dify
+description: Dify is an open-source LLM app development platform. Dify's intuitive interface combines AI workflow, RAG pipeline, agent capabilities, model management, observability features and more, letting you quickly go from prototype to production.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/dify.png
+tags:
+  - ai
+  - weaviate
+  - openai
+  - gpt
+  - llm
+  - lmops
+  - dify
+  - redis
+  - postgres
+  - qdrant
+  - rag
+  - agent
+versions:
+  - version: 2026.11.17
+    compose: compose.yaml
+    releasedAt: 2026-11-17
+    notes: |-
+      Once deployed, give a domain to: nginx (port 80).
+      Documentation: https://docs.dify.ai
+    variables:
+      - name: SERVICE_PASSWORD_64_SECRETKEY
+        description: "64 letters and digits, such as the output of: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: alphanumeric:64
+      - name: SERVICE_USER_INITPASSWORD
+        description: "16 letters and digits, such as the output of: openssl rand -hex 8"
+        required: true
+        secret: true
+        generate: alphanumeric:16
+      - name: SERVICE_URL_DIFY
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: SERVICE_USER_POSTGRES
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_POSTGRES
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_PASSWORD_REDIS
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_PASSWORD_WEAVIATE
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_PASSWORD_SANDBOX
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_PASSWORD_64_PLUGINDAEMON
+        description: "64 letters and digits, such as the output of: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: alphanumeric:64
+      - name: SERVICE_PASSWORD_64_PLUGININNER
+        description: "64 letters and digits, such as the output of: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: alphanumeric:64
+      - name: SERVICE_PASSWORD_64_AGENTAPI
+        description: "64 letters and digits, such as the output of: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: alphanumeric:64
+      - name: SMTP_PASSWORD
+        required: false
+        secret: true
+        generate: none
+      - name: SERVICE_PASSWORD_64_AGENTSANDBOX
+        description: "64 letters and digits, such as the output of: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: alphanumeric:64
+      - name: DIFY_AGENT_E2B_API_KEY
+        required: false
+        secret: true
+        generate: none
+      - name: SERVICE_PASSWORD_64_AGENTSERVER
+        description: "64 letters and digits, such as the output of: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: alphanumeric:64
+      - name: SERVICE_USER_WEAVIATE
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+    sha256: 380623272ebf1bd0a128e207828f666f1998854a35974666a53b5e7509b7cc53

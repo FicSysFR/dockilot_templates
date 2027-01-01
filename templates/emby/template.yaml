@@ -1,0 +1,20 @@
+apiVersion: dockilot.io/repository/v1
+id: emby
+name: Emby
+description: A media server software that allows you to organize, stream, and access your multimedia content effortlessly.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/emby.png
+tags:
+  - media
+  - server
+  - movies
+  - tv
+  - music
+versions:
+  - version: 2026.11.17
+    compose: compose.yaml
+    releasedAt: 2026-11-17
+    notes: |-
+      Once deployed, give a domain to: emby (port 8096).
+      Documentation: https://emby.media/support/articles/Home.html
+    variables: []
+    sha256: ba9579f329fe36a0f7438f8b2bbbbccd16082e3693fc17127515192237fe4154

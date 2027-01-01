@@ -1,0 +1,26 @@
+apiVersion: dockilot.io/repository/v1
+id: opensearch
+name: Opensearch
+description: OpenSearch is an open-source search and analytics engine.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/opensearch.svg
+tags:
+  - search
+  - engine
+  - fulltext
+  - full
+  - text
+  - opensearch
+versions:
+  - version: 2026.11.25
+    compose: compose.yaml
+    releasedAt: 2026-11-25
+    notes: |-
+      Once deployed, give a domain to: opensearch (port 9200).
+      Documentation: https://docs.opensearch.org/latest
+    variables:
+      - name: SERVICE_PASSWORD_OPENSEARCH
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+    sha256: c6ded58f41372036896af52fd9d7650d9073fdacc02164fcd47a9f217ea88df8

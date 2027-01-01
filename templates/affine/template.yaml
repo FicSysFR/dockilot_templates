@@ -1,0 +1,57 @@
+apiVersion: dockilot.io/repository/v1
+id: affine
+name: Affine
+description: Affine is an open-source, all-in-one workspace and OS for knowledge management, a Notion/Miro alternative.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/affine.svg
+tags:
+  - productivity
+  - knowledge-management
+  - notion
+  - miro
+  - workspace
+versions:
+  - version: 2026.11.17
+    compose: compose.yaml
+    releasedAt: 2026-11-17
+    notes: |-
+      Once deployed, give a domain to: affine (port 3010).
+      Coolify marks this template as outdated.
+      Documentation: https://docs.affine.pro/docs/self-host-affine
+    variables:
+      - name: SERVICE_USER_POSTGRES
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_POSTGRES
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_URL_AFFINE
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: MAILER_HOST
+        required: false
+      - name: MAILER_PORT
+        required: false
+      - name: MAILER_USER
+        required: false
+      - name: MAILER_PASSWORD
+        required: false
+        secret: true
+        generate: none
+      - name: MAILER_SENDER
+        required: false
+      - name: COPILOT_FAL_API_KEY
+        required: false
+        secret: true
+        generate: none
+      - name: COPILOT_PERPLEXITY_API_KEY
+        required: false
+        secret: true
+        generate: none
+      - name: COPILOT_OPENAI_API_KEY
+        required: false
+        secret: true
+        generate: none
+    sha256: d7498c0c8e64e0ddf549112ee987441286a0d35ea3306ddeadd97a0a4b7ef4e6

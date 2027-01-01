@@ -1,0 +1,45 @@
+apiVersion: dockilot.io/repository/v1
+id: ghost
+name: Ghost
+description: Ghost is a content management system (CMS) and blogging platform.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/ghost.svg
+tags:
+  - cms
+  - blog
+  - content
+  - management
+  - system
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: ghost (port 2368).
+      Documentation: https://ghost.org
+    variables:
+      - name: SERVICE_URL_GHOST
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: SERVICE_USER_MYSQL
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_MYSQL
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: MAIL_OPTIONS_AUTH_PASS
+        required: false
+        secret: true
+        generate: none
+      - name: MAIL_OPTIONS_AUTH_USER
+        required: false
+      - name: MAIL_OPTIONS_HOST
+        required: false
+      - name: SERVICE_PASSWORD_MYSQLROOT
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+    sha256: ed0456755c0f6f963513eefecf08cfe9aca0aa1e9e45d40524d3e703e338d7e2

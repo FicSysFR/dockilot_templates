@@ -1,0 +1,28 @@
+apiVersion: dockilot.io/repository/v1
+id: homarr
+name: Homarr
+description: Homarr is a self-hosted homepage for your services.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/homarr.svg
+tags:
+  - productivity
+  - homarr
+  - self-hosted
+  - homepage
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: homarr (port 7575).
+      The policy of the host must allow: the socket /var/run/docker.sock.
+      Documentation: https://homarr.dev
+    variables:
+      - name: SERVICE_URL_HOMARR
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: SERVICE_HEX_64_HOMARR
+        description: "64 hexadecimal digits: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: hex:64
+    sha256: ea7666fa248a4fa96311f33932efe78f5262f44ef3aec4503bbf2f64d587f854

@@ -1,0 +1,54 @@
+apiVersion: dockilot.io/repository/v1
+id: sparkyfitness
+name: Sparkyfitness
+description: SparkyFitness is a comprehensive fitness tracking and management application designed to help users monitor their nutrition, exercise, and body measurements. It provides tools for daily progress tracking, goal setting, and insightful reports to support a healthy lifestyle.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/sparkyfitness.svg
+tags:
+  - health
+  - sparkyfitness
+  - fitness
+  - nutrition
+  - exercise
+  - body measurements
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: sparkyfitness-frontend (port 80).
+      Documentation: https://codewithcj.github.io/SparkyFitness/
+    variables:
+      - name: SERVICE_URL_SPARKYFITNESS
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: SERVICE_USER_POSTGRES
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_POSTGRES
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_PASSWORD_64_APPDBPASSWORD
+        description: "64 letters and digits, such as the output of: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: alphanumeric:64
+      - name: SERVICE_PASSWORD_64_SERVERAPIENCRYPTIONKEY
+        description: "64 letters and digits, such as the output of: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: alphanumeric:64
+      - name: SERVICE_PASSWORD_64_BETTERAUTHSECRET
+        description: "64 letters and digits, such as the output of: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: alphanumeric:64
+      - name: SPARKY_FITNESS_EMAIL_USER
+        required: false
+      - name: SPARKY_FITNESS_EMAIL_PASS
+        required: false
+        secret: true
+        generate: none
+    sha256: a2b5eaabe899291fb264f99d18bddbeb510d56d03d76578c93fa83f422ef6ba9

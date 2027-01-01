@@ -1,0 +1,17 @@
+# Converted from https://github.com/coollabsio/coolify/blob/HEAD/templates/compose/wordpress-without-database.yaml
+# Copyright of the authors of Coolify, under the Apache License 2.0. Changed for Dockilot.
+
+services:
+  wordpress:
+    image: wordpress:7.1.4
+    volumes:
+      - wordpress-files:/var/www/html
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://127.0.0.1" ]
+      interval: 2s
+      timeout: 10s
+      retries: 10
+    restart: unless-stopped
+    stop_grace_period: 30s
+volumes:
+  wordpress-files: {}

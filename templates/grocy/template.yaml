@@ -1,0 +1,21 @@
+apiVersion: dockilot.io/repository/v1
+id: grocy
+name: Grocy
+description: Grocy is a web-based household management and grocery list application.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/grocy.svg
+tags:
+  - productivity
+  - groceries
+  - household
+  - management
+  - grocery
+  - shopping
+versions:
+  - version: 2026.10.22
+    compose: compose.yaml
+    releasedAt: 2026-10-22
+    notes: |-
+      Once deployed, give a domain to: grocy (port 80).
+      Documentation: https://github.com/grocy/grocy
+    variables: []
+    sha256: 3fa3ed6feb56fe28e07c403122e9d945ed7f78ceafb4201380043552826398b5

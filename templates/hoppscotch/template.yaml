@@ -1,0 +1,39 @@
+apiVersion: dockilot.io/repository/v1
+id: hoppscotch
+name: Hoppscotch
+description: The Open Source API Development Platform
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/hoppscotch.png
+tags:
+  - devtools
+  - api
+  - development
+  - platform
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: backend (port 80).
+      Documentation: https://docs.hoppscotch.io
+    variables:
+      - name: SERVICE_USER_POSTGRES
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_POSTGRES
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_BASE64_DATAENCRYPTIONKEY
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_URL_HOPPSCOTCH
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: SERVICE_FQDN_HOPPSCOTCH
+        description: Public domain alone, such as app.example.com
+        required: true
+    sha256: 2ee2c1d32596c1761450251bc0287de129d67b7e8bf53ca5e4aeb5e04c6f697c

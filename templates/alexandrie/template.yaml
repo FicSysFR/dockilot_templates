@@ -1,0 +1,61 @@
+apiVersion: dockilot.io/repository/v1
+id: alexandrie
+name: Alexandrie
+description: A powerful Markdown workspace designed for speed, clarity, and creativity.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/alexandrie.svg
+tags:
+  - productivity
+  - note-taking
+  - markdown
+  - knowledge-management
+  - personal-wiki
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: frontend (port 8200, the address of SERVICE_URL_FRONTEND); backend (port 8201, the address of SERVICE_URL_BACKEND); rustfs (port 9000, the address of SERVICE_URL_RUSTFS).
+      Documentation: https://github.com/Smaug6739/Alexandrie/tree/main/docs
+    variables:
+      - name: SERVICE_URL_BACKEND
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: SERVICE_URL_RUSTFS
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: SERVICE_URL_FRONTEND
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: SERVICE_PASSWORD_JWT
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_USER_MYSQL
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_MYSQL
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_USER_RUSTFS
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_RUSTFS
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SMTP_PASSWORD
+        required: false
+        secret: true
+        generate: none
+      - name: SERVICE_PASSWORD_MYSQLROOT
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+    sha256: 4c5d7707b47091578002fce2fa8953535bdd3916082640f49e696027f15f15c2

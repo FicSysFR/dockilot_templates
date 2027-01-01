@@ -1,0 +1,19 @@
+# Converted from https://github.com/coollabsio/coolify/blob/HEAD/templates/compose/organizr.yaml
+# Copyright of the authors of Coolify, under the Apache License 2.0. Changed for Dockilot.
+
+services:
+  organizr:
+    image: organizr/organizr:latest
+    environment:
+      - branch=${branch:-v2-master}
+    volumes:
+      - organizr-data:/config
+    healthcheck:
+      test: [ "CMD-SHELL", "curl -sf http://localhost:80 || exit 1" ]
+      interval: 10s
+      timeout: 1s
+      retries: 3
+    restart: unless-stopped
+    stop_grace_period: 30s
+volumes:
+  organizr-data: {}

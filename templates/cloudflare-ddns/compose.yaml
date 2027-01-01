@@ -1,0 +1,18 @@
+# Converted from https://github.com/coollabsio/coolify/blob/HEAD/templates/compose/cloudflare-ddns.yaml
+# Copyright of the authors of Coolify, under the Apache License 2.0. Changed for Dockilot.
+
+services:
+  cloudflare-ddns:
+    image: favonia/cloudflare-ddns:1.18.0
+    network_mode: host
+    user: "1000:1000"
+    read_only: true
+    cap_drop: [ all ]
+    security_opt: [ no-new-privileges:true ]
+    environment:
+      - CLOUDFLARE_API_TOKEN=${CLOUDFLARE_API_TOKEN:?}
+      - DOMAINS=${DOMAINS:?}
+      - PROXIED=${PROXIED:-false}
+      - IP6_PROVIDER=${IP6_PROVIDER:-none}
+    restart: unless-stopped
+    stop_grace_period: 30s

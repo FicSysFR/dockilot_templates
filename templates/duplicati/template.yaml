@@ -1,0 +1,28 @@
+apiVersion: dockilot.io/repository/v1
+id: duplicati
+name: Duplicati
+description: Duplicati is a backup solution, allowing you to make scheduled backups with encryption.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/duplicati.webp
+tags:
+  - storage
+  - backup
+  - encryption
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: duplicati (port 8200).
+      Documentation: https://duplicati.readthedocs.io
+    variables:
+      - name: SERVICE_PASSWORD_ENCRYPT
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_PASSWORD_WEB
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+    sha256: 4b1319c0cb7c793a551917fdac4c2a18c5f6c59809a2c68d8ef0ac8cb8656ae4

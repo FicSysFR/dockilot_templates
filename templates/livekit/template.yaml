@@ -1,0 +1,35 @@
+apiVersion: dockilot.io/repository/v1
+id: livekit
+name: Livekit
+description: Self-hosted real-time audio and video infrastructure
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/livekit.svg
+tags:
+  - messaging
+  - livekit
+  - webrtc
+  - audio
+  - video
+  - realtime
+versions:
+  - version: 2026.11.26
+    compose: compose.yaml
+    releasedAt: 2026-11-26
+    notes: |-
+      Once deployed, give a domain to: livekit (port 7880).
+      Documentation: https://docs.livekit.io/transport/self-hosting/
+    variables:
+      - name: SERVICE_USER_LIVEKIT
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_64_LIVEKIT
+        description: "64 letters and digits, such as the output of: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: alphanumeric:64
+      - name: SERVICE_PASSWORD_64_REDIS
+        description: "64 letters and digits, such as the output of: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: alphanumeric:64
+    sha256: 6f545ce4bda2d99d72638ae8c671f78d172f0485e73cbd7031a1349058945708

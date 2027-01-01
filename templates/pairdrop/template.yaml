@@ -1,0 +1,20 @@
+apiVersion: dockilot.io/repository/v1
+id: pairdrop
+name: Pairdrop
+description: Pairdrop is a self-hosted file sharing and collaboration platform, offering secure file sharing and collaboration capabilities for efficient teamwork.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/pairdrop.png
+tags:
+  - productivity
+  - file
+  - sharing
+  - collaboration
+  - teamwork
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: pairdrop (port 3000).
+      Documentation: https://pairdrop.net/
+    variables: []
+    sha256: 245c4eeaf4167553c26bf8b703c2878c4667f03a28ffbdae15b11245d3ba645c

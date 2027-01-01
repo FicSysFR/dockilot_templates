@@ -1,0 +1,20 @@
+apiVersion: dockilot.io/repository/v1
+id: flipt
+name: Flipt
+description: Flipt is a fully managed feature flag solution that enables you to keep your feature flags and remote config next to your code in Git.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/flipt.svg
+tags:
+  - backend
+  - feature flags
+  - devops
+  - ci
+  - cd
+versions:
+  - version: 2026.12.29
+    compose: compose.yaml
+    releasedAt: 2026-12-29
+    notes: |-
+      Once deployed, give a domain to: flipt (port 8080).
+      Documentation: https://docs.flipt.io/v1/introduction
+    variables: []
+    sha256: 027a7756e0245b58c44c1b700f5ba86c6d8e06c7539548f52eaf98f6ae5b7e5f

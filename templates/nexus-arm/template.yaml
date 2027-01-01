@@ -1,0 +1,23 @@
+apiVersion: dockilot.io/repository/v1
+id: nexus-arm
+name: Nexus Arm
+description: Open source Universal Repository Manager (ARM version, community edition), the initial password of admin is in /nexus-data/admin.password in the container
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/nexus.png
+tags:
+  - devtools
+  - repository
+  - manager
+  - open source
+  - docker
+  - registry
+  - container
+versions:
+  - version: 2026.12.14
+    compose: compose.yaml
+    releasedAt: 2026-12-14
+    notes: |-
+      Once deployed, give a domain to: nexus (port 8081).
+      Coolify marks this template as outdated.
+      Documentation: https://help.sonatype.com/en/sonatype-nexus-repository.html
+    variables: []
+    sha256: b877968d1ad646f28bc228ed9f9adab8224b0263f76848e823fdf8d79213420a

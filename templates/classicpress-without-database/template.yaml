@@ -1,0 +1,19 @@
+apiVersion: dockilot.io/repository/v1
+id: classicpress-without-database
+name: Classicpress Without Database
+description: A lightweight, stable, instantly familiar free open-source content management system, based on WordPress without the block editor (Gutenberg).
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/classicpress.svg
+tags:
+  - cms
+  - blog
+  - content
+  - management
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: classicpress (port 80).
+      Documentation: https://www.classicpress.net/
+    variables: []
+    sha256: 1b9f22231f63b1004b7b91491c2e74bd105e7a5856e2f293ca5a3ed8bdbfd369

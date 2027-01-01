@@ -1,0 +1,24 @@
+apiVersion: dockilot.io/repository/v1
+id: gotify
+name: Gotify
+description: Gotify is an open-source self-hosted notification server.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/gotify.png
+tags:
+  - messaging
+  - productivity
+  - notification
+  - collaboration
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: gotify (port 80).
+      Documentation: https://gotify.net/docs/install
+    variables:
+      - name: SERVICE_PASSWORD_GOTIFY
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+    sha256: a53fd9c8f08a250bbdd15131e2a446921f1396a9c9ae3f989e47c92c97d73e33

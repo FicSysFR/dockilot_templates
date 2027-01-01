@@ -1,0 +1,37 @@
+apiVersion: dockilot.io/repository/v1
+id: ryot
+name: Ryot
+description: Roll your own tracker! Ryot is a self-hosted platform for tracking various aspects of life such as media consumption, fitness activities, and more.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/ryot.svg
+tags:
+  - productivity
+  - rss
+  - reader
+  - self-hosted
+  - automation
+  - tracker
+  - media
+  - fitness
+versions:
+  - version: 2026.11.17
+    compose: compose.yaml
+    releasedAt: 2026-11-17
+    notes: |-
+      Once deployed, give a domain to: ryot (port 8000).
+      Documentation: https://github.com/ignisda/ryot
+    variables:
+      - name: SERVICE_USER_POSTGRES
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_POSTGRES
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_PASSWORD_64_RYOT
+        description: "64 letters and digits, such as the output of: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: alphanumeric:64
+    sha256: f13e22a7e7a5c21dde8222de53662081fab7470d1260e579805c5dd812a95b86

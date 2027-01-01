@@ -1,0 +1,32 @@
+# Converted from https://github.com/coollabsio/coolify/blob/HEAD/templates/compose/influxdb.yaml
+# Copyright of the authors of Coolify, under the Apache License 2.0. Changed for Dockilot.
+
+services:
+  influxdb:
+    image: influxdb:2.9-alpine
+    environment:
+      - DOCKER_INFLUXDB_INIT_MODE=setup
+      - DOCKER_INFLUXDB_INIT_USERNAME=$SERVICE_USER_INFLUXDB
+      - DOCKER_INFLUXDB_INIT_PASSWORD=$SERVICE_PASSWORD_INFLUXDB
+      - 'DOCKER_INFLUXDB_INIT_ORG=${INFLUXDB_ORG:-coolify}'
+      - 'DOCKER_INFLUXDB_INIT_BUCKET=${INFLUXDB_BUCKET:-coolify}'
+      - DOCKER_INFLUXDB_INIT_ADMIN_TOKEN=$SERVICE_PASSWORD_INFLUXDBTOKEN
+    volumes:
+      - influxdb-data:/var/lib/influxdb2
+      - influxdb-config:/etc/influxdb2
+    healthcheck:
+      test:
+        - CMD
+        - influx
+        - ping
+        - --host
+        - http://127.0.0.1:8086
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    restart: unless-stopped
+    stop_grace_period: 30s
+volumes:
+  influxdb-data: {}
+  influxdb-config: {}

@@ -1,0 +1,22 @@
+apiVersion: dockilot.io/repository/v1
+id: navidrome
+name: Navidrome
+description: Standalone server, that allows you to browse and listen to your music collection using a web browser or any Subsonic-compatible client.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/navidrome.svg
+tags:
+  - media
+  - server
+  - music
+  - subsonic
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: navidrome (port 4533).
+      Documentation: https://www.navidrome.org/docs/
+    variables:
+      - name: SERVICE_URL_NAVIDROME
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+    sha256: d479250ad7094a888569aa38d9e26d1d14c27de61d61c68d5db77c1a29430403

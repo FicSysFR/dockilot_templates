@@ -1,0 +1,24 @@
+apiVersion: dockilot.io/repository/v1
+id: cap-captcha
+name: Cap Captcha
+description: The self-hosted CAPTCHA for the modern web.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/cap-captcha.png
+tags:
+  - security
+  - captcha
+  - privacy
+  - proof-of-work
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: cap (port 3000).
+      Documentation: https://capjs.js.org/guide/
+    variables:
+      - name: SERVICE_PASSWORD_ADMIN
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+    sha256: aac084be09995561937651bcb84048a52f490f15b68bff84de4f0abff33f9121

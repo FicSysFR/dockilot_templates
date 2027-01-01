@@ -1,0 +1,19 @@
+apiVersion: dockilot.io/repository/v1
+id: firefox
+name: Firefox
+description: Fast, private, and self-hosted secure browser for browsing without limits.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/firefox.svg
+tags:
+  - productivity
+  - browser
+  - web
+  - privacy
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: firefox (port 5800).
+      Documentation: https://github.com/jlesage/docker-firefox
+    variables: []
+    sha256: c0b692d02ab0002cf07251201a8003b7db45d16689f523400c416df011e3c485

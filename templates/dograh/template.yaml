@@ -1,0 +1,77 @@
+apiVersion: dockilot.io/repository/v1
+id: dograh
+name: Dograh
+description: Dograh is an open-source, self-hostable voice AI platform (an alternative to Vapi/Retell) with a visual workflow builder, MCP support, and telephony integrations.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/dograh.png
+tags:
+  - ai
+  - voice
+  - voice-ai
+  - agent
+  - telephony
+  - ivr
+  - webrtc
+  - stun
+  - turn
+  - coturn
+  - conversational-ai
+  - mcp
+  - vapi-alternative
+  - retell-alternative
+versions:
+  - version: 2026.11.25
+    compose: compose.yaml
+    releasedAt: 2026-11-25
+    notes: |-
+      Once deployed, give a domain to: minio (port 9000, the address of SERVICE_URL_MINIO); api (port 8000, the address of SERVICE_URL_API and SERVICE_FQDN_API); ui (port 3010).
+      Documentation: https://docs.dograh.com
+    variables:
+      - name: SERVICE_USER_POSTGRES
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_POSTGRES
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_PASSWORD_REDIS
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_USER_MINIO
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_MINIO
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_URL_API
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: SERVICE_FQDN_API
+        description: Public domain alone, such as app.example.com
+        required: true
+      - name: AWS_SECRET_ACCESS_KEY
+        required: false
+        secret: true
+        generate: none
+      - name: SERVICE_URL_MINIO
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: SERVICE_PASSWORD_64_OSSJWT
+        description: "64 letters and digits, such as the output of: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: alphanumeric:64
+      - name: TURN_EXTERNAL_IP
+        required: true
+      - name: SERVICE_PASSWORD_64_TURN
+        description: "64 letters and digits, such as the output of: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: alphanumeric:64
+    sha256: 2f212d3eb966d956f9f0e2d441a446787fdbd62cfcc68f5e1435087cd5809d81

@@ -1,0 +1,28 @@
+apiVersion: dockilot.io/repository/v1
+id: netbird-proxy
+name: Netbird Proxy
+description: NetBird reverse proxy. Expose services of your NetBird network to the internet, with automatic TLS certificates.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/netbird.png
+tags:
+  - vpn
+  - wireguard
+  - reverse-proxy
+  - zero-trust-network-access
+  - open source
+versions:
+  - version: 2026.11.19
+    compose: compose.yaml
+    releasedAt: 2026-11-19
+    notes: "Documentation: https://docs.netbird.io/selfhosted/migration/enable-reverse-proxy"
+    variables:
+      - name: NB_PROXY_TOKEN
+        required: true
+        secret: true
+        generate: none
+      - name: NB_PROXY_DOMAIN
+        description: The domain of the proxy. Services get subdomains of it.
+        required: true
+      - name: NB_PROXY_ALLOW_INSECURE
+        description: Set to true only when the management URL uses plain http (gRPC without TLS).
+        required: false
+    sha256: 651a378b663a29237b3cd25e37cc9a1274fc1ab5ad37bd798df09cc36a9838ef

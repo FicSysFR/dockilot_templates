@@ -1,0 +1,21 @@
+# Converted from https://github.com/coollabsio/coolify/blob/HEAD/templates/compose/mediawiki.yaml
+# Copyright of the authors of Coolify, under the Apache License 2.0. Changed for Dockilot.
+
+services:
+  mediawiki:
+    image: mediawiki:1.46.2
+    volumes:
+      - mediawiki-images:/var/www/html/images
+      - mediawiki-sqlite:/var/www/html/data
+    # Follow the instructions in https://coolify.io/docs/services/mediawiki#installation-steps for the following line
+    # - ./LocalSettings.php:/var/www/html/LocalSettings.php
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://localhost:80" ]
+      interval: 5s
+      timeout: 20s
+      retries: 10
+    restart: unless-stopped
+    stop_grace_period: 30s
+volumes:
+  mediawiki-images: {}
+  mediawiki-sqlite: {}

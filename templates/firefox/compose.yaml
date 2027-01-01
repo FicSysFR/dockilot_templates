@@ -1,0 +1,22 @@
+# Converted from https://github.com/coollabsio/coolify/blob/HEAD/templates/compose/firefox.yaml
+# Copyright of the authors of Coolify, under the Apache License 2.0. Changed for Dockilot.
+
+services:
+  firefox:
+    image: jlesage/firefox:v26.09.1
+    volumes:
+      - firefox_config:/config
+    healthcheck:
+      test:
+        - CMD
+        - wget
+        - "-q"
+        - "--spider"
+        - "http://127.0.0.1:5800/"
+      interval: 5s
+      timeout: 20s
+      retries: 10
+    restart: unless-stopped
+    stop_grace_period: 30s
+volumes:
+  firefox_config: {}

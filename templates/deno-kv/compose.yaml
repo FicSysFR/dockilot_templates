@@ -1,0 +1,25 @@
+# Converted from https://github.com/coollabsio/coolify/blob/HEAD/templates/compose/deno-kv.yaml
+# Copyright of the authors of Coolify, under the Apache License 2.0. Changed for Dockilot.
+
+services:
+  denokv:
+    image: ghcr.io/denoland/denokv:0.14.0
+    environment:
+      - 'ACCESS_TOKEN=${SERVICE_PASSWORD_DENOKV}'
+    volumes:
+      - 'data:/data'
+    command: '--sqlite-path /data/denokv.sqlite serve --access-token ${SERVICE_PASSWORD_DENOKV}'
+    healthcheck:
+      test:
+        - CMD
+        - nc
+        - '-zv'
+        - 127.0.0.1
+        - '4512'
+      interval: 5s
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped
+    stop_grace_period: 30s
+volumes:
+  data: {}

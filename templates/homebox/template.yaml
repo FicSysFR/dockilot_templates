@@ -1,0 +1,29 @@
+apiVersion: dockilot.io/repository/v1
+id: homebox
+name: Homebox
+description: Homebox is the inventory and organization system built for the Home User.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/homebox.svg
+tags:
+  - productivity
+  - inventory
+  - home
+  - organize
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: homebox (port 7745).
+      Documentation: https://github.com/sysadminsmedia/homebox
+    variables:
+      - name: HBOX_MAILER_HOST
+        required: false
+      - name: HBOX_MAILER_USERNAME
+        required: false
+      - name: HBOX_MAILER_PASSWORD
+        required: false
+        secret: true
+        generate: none
+      - name: HBOX_MAILER_FROM
+        required: false
+    sha256: 8eacbe23a55b8fe4dd5580263972d3f839a30d10129493bf4d4a78f538a2edae

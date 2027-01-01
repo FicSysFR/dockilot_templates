@@ -1,0 +1,31 @@
+# Converted from https://github.com/coollabsio/coolify/blob/HEAD/templates/compose/fileflows.yaml
+# Copyright of the authors of Coolify, under the Apache License 2.0. Changed for Dockilot.
+
+services:
+  fileflows:
+    image: revenz/fileflows:26.10
+    environment:
+      - _APP_URL=$SERVICE_URL_FILE_FLOWS
+      - PUID=1000
+      - PGID=1000
+      - TZ=${TZ:-America/Toronto}
+    #devices:
+    #  - "/dev/dri:/dev/dri" # Enable hardware transcoding
+    volumes:
+      - fileflows_temp:/temp
+      - fileflows_configs:/app/Data
+      - fileflows_logs:/app/Logs
+      - fileflows_common:/app/common
+
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://localhost:5000/" ]
+      interval: 2s
+      timeout: 10s
+      retries: 15
+    restart: unless-stopped
+    stop_grace_period: 30s
+volumes:
+  fileflows_temp: {}
+  fileflows_configs: {}
+  fileflows_logs: {}
+  fileflows_common: {}

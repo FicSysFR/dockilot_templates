@@ -1,0 +1,20 @@
+apiVersion: dockilot.io/repository/v1
+id: bento-pdf
+name: Bento PDF
+description: Process PDFs entirely in your browser. No uploads. No servers. Complete privacy.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/bento-pdf.png
+tags:
+  - productivity
+  - pdf
+  - manipulation
+  - web
+  - tool
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: bento-pdf (port 8080).
+      Documentation: https://bentopdf.com/docs
+    variables: []
+    sha256: a040b5599cc3e4522082a7b65ac809d8afb9abc838cf3b262dd921c97575f2e1

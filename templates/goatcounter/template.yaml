@@ -1,0 +1,18 @@
+apiVersion: dockilot.io/repository/v1
+id: goatcounter
+name: Goatcounter
+description: Lightweight web analytics platform.
+tags:
+  - analytics
+  - insights
+  - privacy
+versions:
+  - version: 2026.11.17
+    compose: compose.yaml
+    releasedAt: 2026-11-17
+    notes: |-
+      Once deployed, give a domain to: goatcounter (port 8080).
+      Coolify marks this template as outdated.
+      Documentation: https://www.goatcounter.com/help
+    variables: []
+    sha256: 03d2847f64881caf439446eea618e44f572fa4888f07f7af5c6992fdb41ba550

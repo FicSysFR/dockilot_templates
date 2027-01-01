@@ -1,0 +1,22 @@
+apiVersion: dockilot.io/repository/v1
+id: fileflows
+name: Fileflows
+description: FileFlows can drastically reduce your files, up to 90%, saving you space and money. No need to buy more hard drives, just shrink your files and start saving.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/fileflows.svg
+tags:
+  - media
+  - transcode
+  - convert
+  - h265
+versions:
+  - version: 2026.12.30
+    compose: compose.yaml
+    releasedAt: 2026-12-30
+    notes: |-
+      Once deployed, give a domain to: fileflows (port 5000).
+      Documentation: https://fileflows.com/docs/
+    variables:
+      - name: SERVICE_URL_FILE_FLOWS
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+    sha256: 568036a11309d637a6d49ef92fa5e25b27f6de46b7fd3783a925b4767e73cc95

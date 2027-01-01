@@ -1,0 +1,18 @@
+apiVersion: dockilot.io/repository/v1
+id: privatebin
+name: Privatebin
+description: PrivateBin is a minimalist, open source online pastebin where the server has zero knowledge of pasted data.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/privatebin.svg
+tags:
+  - security
+  - text
+  - sharing
+versions:
+  - version: 2026.11.17
+    compose: compose.yaml
+    releasedAt: 2026-11-17
+    notes: |-
+      Once deployed, give a domain to: privatebin (port 8080).
+      Documentation: https://github.com/PrivateBin/PrivateBin/blob/master/doc/README.md
+    variables: []
+    sha256: 6f62dc0b27f69fd86f71d836279c8b574ec8dc72117a86c2e9dc8ddf98f54af5

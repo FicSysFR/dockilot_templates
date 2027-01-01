@@ -1,0 +1,47 @@
+apiVersion: dockilot.io/repository/v1
+id: zero
+name: Zero
+description: Query-driven sync engine for TypeScript apps backed by Postgres.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/zero.svg
+tags:
+  - backend
+  - sync
+  - realtime
+  - postgres
+  - typescript
+  - local-first
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: zero (port 4848).
+      Documentation: https://zero.rocicorp.dev/docs/deployment
+    variables:
+      - name: SERVICE_USER_POSTGRES
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_64_POSTGRES
+        description: "64 letters and digits, such as the output of: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: alphanumeric:64
+      - name: SERVICE_PASSWORD_64_ADMIN
+        description: "64 letters and digits, such as the output of: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: alphanumeric:64
+      - name: ZERO_QUERY_URL
+        required: true
+      - name: ZERO_MUTATE_URL
+        required: true
+      - name: ZERO_QUERY_API_KEY
+        required: false
+        secret: true
+        generate: none
+      - name: ZERO_MUTATE_API_KEY
+        required: false
+        secret: true
+        generate: none
+    sha256: 36bc18e9735a67353010c03460cdc79ca150732442943dd96ed7119b4604f62b

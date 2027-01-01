@@ -1,0 +1,27 @@
+apiVersion: dockilot.io/repository/v1
+id: wings
+name: Wings
+description: The server control plane for Pterodactyl Panel. Written from the ground-up with security, speed, and stability in mind.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/pterodactyl.png
+tags:
+  - devtools
+  - game
+  - game server
+  - management
+  - panel
+  - minecraft
+versions:
+  - version: 2026.12.19
+    compose: compose.yaml
+    releasedAt: 2026-12-19
+    notes: |-
+      Once deployed, give a domain to: wings (port 8443).
+      Create a node in the panel first, then replace each "ReplaceConfig" and the empty "remote" in the Compose file with the configuration that the panel gives.
+      The policy of the host must allow: the socket /var/run/docker.sock; the host path /run/wings; the host path /var/lib/docker/containers/; the host path /var/lib/pterodactyl/volumes; the host path /tmp/pterodactyl.
+      Documentation: https://pterodactyl.io/
+    variables:
+      - name: SERVICE_USER_WINGS
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+    sha256: 723a7319c1e31a05292f9465d84f33b149c71a5487c64df2c9d0c9f9527dd24b

@@ -1,0 +1,36 @@
+apiVersion: dockilot.io/repository/v1
+id: autobase
+name: Autobase
+description: Autobase for PostgreSQL® is an open-source alternative to cloud-managed databases (self-hosted DBaaS).
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/autobase.svg
+tags:
+  - database
+  - postgres
+  - automation
+  - self-hosted
+  - dbaas
+versions:
+  - version: 2026.12.29
+    compose: compose.yaml
+    releasedAt: 2026-12-29
+    notes: |-
+      Once deployed, give a domain to: autobase (port 80).
+      The policy of the host must allow: the socket /var/run/docker.sock; the host path /tmp/ansible.
+      Documentation: https://autobase.tech/docs
+    variables:
+      - name: SERVICE_PASSWORD_UI
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_PASSWORD_POSTGRES
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_BASE64_ENCRYPTIONKEY
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+    sha256: 498574d11581d5db8ca05b087e7021f560631ba8da96df1cbb7cd6affd05f0e4

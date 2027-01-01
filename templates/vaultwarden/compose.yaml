@@ -1,0 +1,26 @@
+# Converted from https://github.com/coollabsio/coolify/blob/HEAD/templates/compose/vaultwarden.yaml
+# Copyright of the authors of Coolify, under the Apache License 2.0. Changed for Dockilot.
+
+services:
+  vaultwarden:
+    image: vaultwarden/server:1.37.5
+    environment:
+      - DOMAIN=${SERVICE_URL_VAULTWARDEN}
+      - DATABASE_URL=${VAULTWARDEN_DB_URL:-sqlite:///data/db.sqlite3}
+      - SIGNUPS_ALLOWED=${SIGNUP_ALLOWED:-true}
+      - ADMIN_TOKEN=${SERVICE_PASSWORD_64_ADMIN}
+      - IP_HEADER=X-Forwarded-For
+      - PUSH_ENABLED=${PUSH_ENABLED:-false}
+      - PUSH_INSTALLATION_ID=${PUSH_SERVICE_ID}
+      - PUSH_INSTALLATION_KEY=${PUSH_SERVICE_KEY}
+    volumes:
+      - vaultwarden-data:/data
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://127.0.0.1:80" ]
+      interval: 2s
+      timeout: 10s
+      retries: 15
+    restart: unless-stopped
+    stop_grace_period: 30s
+volumes:
+  vaultwarden-data: {}

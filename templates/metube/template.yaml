@@ -1,0 +1,19 @@
+apiVersion: dockilot.io/repository/v1
+id: metube
+name: Metube
+description: A web GUI for youtube-dl with playlist support. It enables you to effortlessly download videos from YouTube and dozens of other sites.
+tags:
+  - media
+  - youtube
+  - download
+  - videos
+  - playlist
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: metube (port 8081).
+      Documentation: https://github.com/alexta69/metube
+    variables: []
+    sha256: a759c6d027399323d3d6fc769228e9fded477091db5a381c6f92b74c616f7e80

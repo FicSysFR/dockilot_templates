@@ -1,0 +1,28 @@
+apiVersion: dockilot.io/repository/v1
+id: checkmate
+name: Checkmate
+description: An open source server and websites monitoring application
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/checkmate.png
+tags:
+  - monitoring
+  - server
+  - uptime
+  - healthcheck
+versions:
+  - version: 2026.11.17
+    compose: compose.yaml
+    releasedAt: 2026-11-17
+    notes: |-
+      Once deployed, give a domain to: checkmate (port 52345).
+      Coolify marks this template as outdated.
+      Documentation: https://docs.checkmate.so/
+    variables:
+      - name: SERVICE_URL_CHECKMATE
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: SERVICE_PASSWORD_64_JWT
+        description: "64 letters and digits, such as the output of: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: alphanumeric:64
+    sha256: ca31fa0f2624190cd525f61b094c1608d89e3b38abb19cfbbad8b0e3c3b3b6b5

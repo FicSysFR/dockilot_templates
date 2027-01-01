@@ -1,0 +1,45 @@
+apiVersion: dockilot.io/repository/v1
+id: superset-with-postgresql
+name: Superset with PostgreSQL
+description: Modern data exploration and visualization platform (unofficial community docker image)
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/superset.svg
+tags:
+  - analytics
+  - bi
+  - dashboard
+  - database
+  - sql
+  - unofficial
+versions:
+  - version: 2026.11.17
+    compose: compose.yaml
+    releasedAt: 2026-11-17
+    notes: |-
+      Once deployed, give a domain to: superset (port 8088).
+      Coolify marks this template as outdated.
+      Documentation: https://github.com/amancevice/docker-superset
+    variables:
+      - name: SERVICE_BASE64_64_SUPERSETSECRETKEY
+        description: "64 letters and digits, such as the output of: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: alphanumeric:64
+      - name: MAPBOX_API_KEY
+        required: false
+        secret: true
+        generate: none
+      - name: SERVICE_USER_POSTGRES
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_POSTGRES
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_PASSWORD_REDIS
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+    sha256: 7876856f5941e73e6d5c2ea6ab07d5de080a1fab447bc1a0b88f56d5db26f6fd

@@ -1,0 +1,36 @@
+apiVersion: dockilot.io/repository/v1
+id: glitchtip
+name: Glitchtip
+description: GlitchTip is a error tracking system.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/glitchtip.png
+tags:
+  - monitoring
+  - error
+  - tracking
+  - sentry
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: web (port 8000).
+      Documentation: https://glitchtip.com
+    variables:
+      - name: SERVICE_USER_POSTGRESQL
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_POSTGRESQL
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_BASE64_64_ENCRYPTION
+        description: "64 letters and digits, such as the output of: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: alphanumeric:64
+      - name: SERVICE_URL_GLITCHTIP
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+    sha256: 98540f97a3f74951edb5c27d39aecc432d8feea7107da38db7b5f985a0578e77

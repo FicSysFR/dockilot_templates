@@ -1,0 +1,53 @@
+apiVersion: dockilot.io/repository/v1
+id: evolution-api
+name: Evolution API
+description: Multi-platform messaging (whatsapp and more) integration API
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/evolution-api.svg
+tags:
+  - backend
+  - evolution-api
+  - evo-api
+  - evolution
+  - whatsapp
+  - api
+  - postgres
+  - redis
+versions:
+  - version: 2026.12.29
+    compose: compose.yaml
+    releasedAt: 2026-12-29
+    notes: |-
+      Once deployed, give a domain to: api (port 8080).
+      Coolify marks this template as outdated.
+      Documentation: https://docs.evolutionfoundation.com.br/evolution-api
+    variables:
+      - name: SERVICE_URL_EVO
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: SERVICE_USER_POSTGRES
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_POSTGRES
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SQS_SECRET_ACCESS_KEY
+        required: false
+        secret: true
+        generate: none
+      - name: S3_ACCESS_KEY
+        required: false
+        secret: true
+        generate: none
+      - name: S3_SECRET_KEY
+        required: false
+        secret: true
+        generate: none
+      - name: SERVICE_PASSWORD_AUTHENTICATIONAPIKEY
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+    sha256: 568d63717a3a507bdeb0dc872dae95ab9e42cf10d19de1eda55a6280d770c1df

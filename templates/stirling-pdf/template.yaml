@@ -1,0 +1,20 @@
+apiVersion: dockilot.io/repository/v1
+id: stirling-pdf
+name: Stirling PDF
+description: Stirling is a powerful web based PDF manipulation tool
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/stirling.png
+tags:
+  - productivity
+  - pdf
+  - manipulation
+  - web
+  - tool
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: stirling-pdf (port 8080).
+      Documentation: https://github.com/Stirling-Tools/Stirling-PDF
+    variables: []
+    sha256: 194b4192354f32dac79ef991ba097ac970360cedf0a08b37df12a5145b81b240

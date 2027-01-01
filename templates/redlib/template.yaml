@@ -1,0 +1,18 @@
+apiVersion: dockilot.io/repository/v1
+id: redlib
+name: Redlib
+description: An alternative private front-end to Reddit, with its origins in Libreddit.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/redlib.svg
+tags:
+  - productivity
+  - frontend
+  - feed
+versions:
+  - version: 2025.8.17
+    compose: compose.yaml
+    releasedAt: 2025-08-17
+    notes: |-
+      Once deployed, give a domain to: redlib (port 8080).
+      Documentation: https://github.com/redlib-org/redlib
+    variables: []
+    sha256: fbfaf753ee63bb5ad6a44c15c3c2d5df6198382e60f7484cf085057990e4e085

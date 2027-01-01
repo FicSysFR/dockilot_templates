@@ -1,0 +1,115 @@
+apiVersion: dockilot.io/repository/v1
+id: trigger
+name: Trigger
+description: The open source background jobs platform for developers
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/trigger.png
+tags:
+  - automation
+  - background-jobs
+  - typescript
+  - javascript
+  - scheduling
+  - workflows
+  - tasks
+  - queues
+versions:
+  - version: 2026.11.19
+    compose: compose.yaml
+    releasedAt: 2026-11-19
+    notes: |-
+      Once deployed, give a domain to: trigger (port 3000).
+      The policy of the host must allow: the socket /var/run/docker.sock.
+      Documentation: https://trigger.dev/docs/self-hosting/overview
+    variables:
+      - name: SERVICE_URL_TRIGGER
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: SERVICE_PASSWORD_64_SESSION
+        description: "64 letters and digits, such as the output of: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: alphanumeric:64
+      - name: SERVICE_PASSWORD_64_MAGICLINK
+        description: "64 letters and digits, such as the output of: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: alphanumeric:64
+      - name: SERVICE_PASSWORD_ENCRYPTIONKEY
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_PASSWORD_64_WORKERSECRET
+        description: "64 letters and digits, such as the output of: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: alphanumeric:64
+      - name: TRIGGER_WORKER_TOKEN
+        required: false
+        secret: true
+        generate: none
+      - name: SERVICE_USER_POSTGRES
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_POSTGRES
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: OBJECT_STORE_BASE_URL
+        required: false
+      - name: OBJECT_STORE_ACCESS_KEY_ID
+        required: false
+      - name: OBJECT_STORE_SECRET_ACCESS_KEY
+        required: false
+        secret: true
+        generate: none
+      - name: SERVICE_USER_CLICKHOUSE
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_64_CLICKHOUSE
+        description: "64 letters and digits, such as the output of: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: alphanumeric:64
+      - name: AUTH_GITHUB_CLIENT_SECRET
+        required: false
+        secret: true
+        generate: none
+      - name: RESEND_API_KEY
+        required: false
+        secret: true
+        generate: none
+      - name: SMTP_HOST
+        required: false
+      - name: SMTP_PORT
+        required: false
+      - name: SMTP_USER
+        required: false
+      - name: SMTP_PASSWORD
+        required: false
+        secret: true
+        generate: none
+      - name: SMTP_SECURE
+        required: false
+      - name: FROM_EMAIL
+        required: false
+      - name: REPLY_TO_EMAIL
+        required: false
+      - name: WHITELISTED_EMAILS
+        required: false
+      - name: ADMIN_EMAILS
+        required: false
+      - name: TRIGGER_WORKLOAD_API_DOMAIN
+        required: false
+      - name: DOCKER_RUNNER_NETWORKS
+        required: false
+      - name: DEPLOY_REGISTRY_USERNAME
+        required: false
+      - name: DEPLOY_REGISTRY_PASSWORD
+        required: false
+        secret: true
+        generate: none
+    sha256: d13a31aded449aaf6efefbefbbe57ce31bf53aef98f9b1edd5d46a98dec1f5c3

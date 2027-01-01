@@ -1,0 +1,52 @@
+apiVersion: dockilot.io/repository/v1
+id: penpot
+name: Penpot
+description: Penpot is the first Open Source design and prototyping platform for product teams.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/penpot.svg
+tags:
+  - productivity
+  - penpot
+  - design
+  - prototyping
+  - figma
+  - open
+  - source
+versions:
+  - version: 2026.12.27
+    compose: compose.yaml
+    releasedAt: 2026-12-27
+    notes: |-
+      Once deployed, give a domain to: frontend (port 8080, the address of SERVICE_URL_FRONTEND); mailpit (port 8025).
+      Documentation: https://help.penpot.app/technical-guide/getting-started/#install-with-docker
+    variables:
+      - name: SERVICE_REALBASE64_64_PENPOT
+        description: '64 random bytes in Base64: openssl rand -base64 64 | tr -d "\n"'
+        required: true
+        secret: true
+        generate: base64:64
+      - name: SERVICE_URL_FRONTEND
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: SERVICE_USER_POSTGRES
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_POSTGRES
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: PENPOT_SMTP_PASSWORD
+        required: false
+        secret: true
+        generate: none
+      - name: SERVICE_USER_MAILPIT
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_MAILPIT
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+    sha256: 026493547d1260eb7d39e8eb249e32c3721c6119b57cf4a71ecb678dfe36194c

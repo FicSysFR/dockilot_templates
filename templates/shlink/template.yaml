@@ -1,0 +1,32 @@
+apiVersion: dockilot.io/repository/v1
+id: shlink
+name: Shlink
+description: The definitive self-hosted URL shortener
+tags:
+  - productivity
+  - links
+  - shortener
+  - sharing
+  - url
+  - short
+  - link
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: shlink (port 8080, the address of SERVICE_FQDN_SHLINK and SERVICE_URL_SHLINK); shlink-web (port 8080).
+      Documentation: https://shlink.io/
+    variables:
+      - name: SERVICE_FQDN_SHLINK
+        description: Public domain alone, such as app.example.com
+        required: true
+      - name: SERVICE_BASE64_SHLINKAPIKEY
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_URL_SHLINK
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+    sha256: 42ccd1a0595e85cfa152c31dd80137164c59e060909909a00018bddf294248f2

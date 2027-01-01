@@ -1,0 +1,19 @@
+# Converted from https://github.com/coollabsio/coolify/blob/HEAD/templates/compose/unstructured.yaml
+# Copyright of the authors of Coolify, under the Apache License 2.0. Changed for Dockilot.
+
+services:
+  unstructured:
+    image: "downloads.unstructured.io/unstructured-io/unstructured-api:0.1.16"
+    environment:
+      - "UNSTRUCTURED_API_KEY=${SERVICE_PASSWORD_APIKEY}"
+    healthcheck:
+      test:
+        - CMD
+        - wget
+        - "-qO-"
+        - "http://0.0.0.0:8000/healthcheck"
+      interval: 5s
+      timeout: 30s
+      retries: 10
+    restart: unless-stopped
+    stop_grace_period: 30s

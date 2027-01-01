@@ -1,0 +1,33 @@
+apiVersion: dockilot.io/repository/v1
+id: searxng
+name: Searxng
+description: SearXNG is a free internet metasearch engine which aggregates results from more than 70 search services.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/searxng.svg
+tags:
+  - search
+  - google
+  - engine
+  - images
+  - documents
+  - rss
+  - proxy
+  - news
+  - web
+  - api
+versions:
+  - version: 2026.11.17
+    compose: compose.yaml
+    releasedAt: 2026-11-17
+    notes: |-
+      Once deployed, give a domain to: searxng (port 8080).
+      Documentation: https://docs.searxng.org
+    variables:
+      - name: SERVICE_URL_SEARXNG
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: SERVICE_PASSWORD_SEARXNGSECRET
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+    sha256: 77b52349235e66f5290aca7ac2a56eb55e3c4b5cfddd67ce5a141d9338dfad0b

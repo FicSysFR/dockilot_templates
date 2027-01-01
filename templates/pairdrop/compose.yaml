@@ -1,0 +1,18 @@
+# Converted from https://github.com/coollabsio/coolify/blob/HEAD/templates/compose/pairdrop.yaml
+# Copyright of the authors of Coolify, under the Apache License 2.0. Changed for Dockilot.
+
+services:
+  pairdrop:
+    image: lscr.io/linuxserver/pairdrop:1.11.2
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Europe/Madrid
+      - DEBUG_MODE=false
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://127.0.0.1:3000" ]
+      interval: 2s
+      timeout: 10s
+      retries: 15
+    restart: unless-stopped
+    stop_grace_period: 30s

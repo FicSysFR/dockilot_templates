@@ -1,0 +1,21 @@
+apiVersion: dockilot.io/repository/v1
+id: next-image-transformation
+name: Next Image Transformation
+description: Drop-in replacement for Vercel's Nextjs image optimization service.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/coolify-logo.svg
+tags:
+  - media
+  - nextjs
+  - image
+  - transformation
+  - service
+versions:
+  - version: 2026.11.17
+    compose: compose.yaml
+    releasedAt: 2026-11-17
+    notes: |-
+      Once deployed, give a domain to: next-image-transformation (port 3000).
+      Coolify marks this template as outdated.
+      Documentation: https://github.com/coollabsio/next-image-transformation
+    variables: []
+    sha256: 71e915f39aa457704b8349315c948913aae0e8f1b5e3c3ba5ac52ced90b6ead2

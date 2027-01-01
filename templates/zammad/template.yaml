@@ -1,0 +1,31 @@
+apiVersion: dockilot.io/repository/v1
+id: zammad
+name: Zammad
+description: A web-based, open-source helpdesk and customer support platform.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/zammad.svg
+tags:
+  - helpdesk
+  - zammad
+  - ticketing
+  - customer-support
+  - customer-service
+  - support
+versions:
+  - version: 2026.11.25
+    compose: compose.yaml
+    releasedAt: 2026-11-25
+    notes: |-
+      Once deployed, give a domain to: zammad (port 8080).
+      Documentation: https://docs.zammad.org/en/latest/install/docker-compose.html
+    variables:
+      - name: SERVICE_PASSWORD_POSTGRES
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_FQDN_ZAMMAD
+        description: Public domain alone, such as app.example.com
+        required: true
+      - name: S3_URL
+        required: false
+    sha256: 766c038dc65820eca64e8c2e45b82d1086ae64222367ca38b190edb2c9d42c53

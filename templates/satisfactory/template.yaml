@@ -1,0 +1,31 @@
+apiVersion: dockilot.io/repository/v1
+id: satisfactory
+name: Satisfactory
+description: Satisfactory Dedicated Server for hosting your own Satisfactory game sessions.
+tags:
+  - games
+  - satisfactory
+  - game-server
+  - dedicated-server
+  - steam
+  - self-hosted
+  - gaming
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: "Documentation: https://github.com/wolveix/satisfactory-server"
+    variables:
+      - name: MAX_OBJECTS
+        default: "2162688"
+        required: true
+      - name: MAX_PLAYERS
+        default: "4"
+        required: true
+      - name: PGID
+        default: "1000"
+        required: true
+      - name: PUID
+        default: "1000"
+        required: true
+    sha256: 46fe1796e1038f228fe8610e4bd0740b574f3819637d51539974b2590cb1154e

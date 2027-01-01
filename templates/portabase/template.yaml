@@ -1,0 +1,47 @@
+apiVersion: dockilot.io/repository/v1
+id: portabase
+name: Portabase
+description: Self-hosted database backup & monitoring platform
+tags:
+  - backup
+  - database
+  - monitoring
+  - open-source
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: portabase (port 80).
+      Documentation: https://portabase.io/docs
+    variables:
+      - name: SERVICE_URL_PORTABASE
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: SERVICE_PASSWORD_64_PORTABASE
+        description: "64 letters and digits, such as the output of: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: alphanumeric:64
+      - name: SERVICE_USER_POSTGRES
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_POSTGRES
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SMTP_HOST
+        required: false
+      - name: SMTP_PORT
+        required: false
+      - name: SMTP_USER
+        required: false
+      - name: SMTP_PASSWORD
+        required: false
+        secret: true
+        generate: none
+      - name: SMTP_FROM
+        required: false
+    sha256: e13207f62994995794cb7a371b764bb44e43167e061169a935380d9a4da8bc67

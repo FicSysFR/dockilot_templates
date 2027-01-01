@@ -1,0 +1,28 @@
+apiVersion: dockilot.io/repository/v1
+id: docker-registry
+name: Docker Registry
+description: The Docker Registry lets you distribute Docker images.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/docker-registry.png
+tags:
+  - devtools
+  - registry
+  - images
+  - docker
+versions:
+  - version: 2026.1.5
+    compose: compose.yaml
+    releasedAt: 2026-01-05
+    notes: |-
+      Once deployed, give a domain to: registry (port 5000).
+      Documentation: https://distribution.github.io/distribution/
+    variables:
+      - name: SERVICE_USER_REGISTRY
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_REGISTRY
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+    sha256: 69662a8da3ce910fa96643cdce9eabee795dea2854a3864427f05845bf754756

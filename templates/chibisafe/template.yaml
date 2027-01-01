@@ -1,0 +1,19 @@
+apiVersion: dockilot.io/repository/v1
+id: chibisafe
+name: Chibisafe
+description: A beautiful and performant vault to save all your files in the cloud.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/chibisafe.svg
+tags:
+  - storage
+  - file-sharing
+  - upload
+  - sharing
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: caddy (port 80).
+      Documentation: https://chibisafe.app/docs/intro
+    variables: []
+    sha256: 6fc60ae572edb2e7821243043ebbebb31cbd61c3df7ec2b5f018c5de904372f5

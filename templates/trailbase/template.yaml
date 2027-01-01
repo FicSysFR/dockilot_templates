@@ -1,0 +1,20 @@
+apiVersion: dockilot.io/repository/v1
+id: trailbase
+name: Trailbase
+description: A blazingly fast Rust/SQLite/Wasmtime app server with type-safe APIs
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/trailbase.svg
+tags:
+  - backend
+  - trailbase
+  - saas
+  - mobile
+  - api
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: trailbase (port 4000).
+      Documentation: https://trailbase.io/
+    variables: []
+    sha256: 66ea1b07ad55242774d81abb60689b906662e82683b0082922e428dcd2072baf

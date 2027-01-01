@@ -1,0 +1,47 @@
+apiVersion: dockilot.io/repository/v1
+id: espocrm
+name: Espocrm
+description: EspoCRM is a free and open-source CRM platform.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/espocrm.svg
+tags:
+  - productivity
+  - crm
+  - self-hosted
+  - open-source
+  - workflow
+  - automation
+  - project management
+versions:
+  - version: 2026.10.22
+    compose: compose.yaml
+    releasedAt: 2026-10-22
+    notes: |-
+      Once deployed, give a domain to: espocrm (port 80, the address of SERVICE_URL_ESPOCRM); espocrm-websocket (port 8080, the address of SERVICE_URL_ESPOCRM_WEBSOCKET).
+      Documentation: https://docs.espocrm.com
+    variables:
+      - name: SERVICE_PASSWORD_ADMIN
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_USER_MARIADB
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_MARIADB
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_URL_ESPOCRM
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: SERVICE_URL_ESPOCRM_WEBSOCKET
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: SERVICE_PASSWORD_ROOT
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+    sha256: 1d0e754bf1982cef4413053ec69b1bb9c456d687f8cfaf335ec87e82a7dc46b4

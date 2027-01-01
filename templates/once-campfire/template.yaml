@@ -1,0 +1,48 @@
+apiVersion: dockilot.io/repository/v1
+id: once-campfire
+name: Once Campfire
+description: Super simple group chat, without a subscription.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/once-campfire.png
+tags:
+  - messaging
+  - campfire
+  - chat
+  - communication
+  - rails
+  - once
+  - basecamp
+  - 37signals
+versions:
+  - version: 2026.11.17
+    compose: compose.yaml
+    releasedAt: 2026-11-17
+    notes: |-
+      Once deployed, give a domain to: campfire (port 80).
+      Documentation: https://github.com/basecamp/once-campfire
+    variables:
+      - name: SERVICE_BASE64_64_CAMPFIRE
+        description: "64 letters and digits, such as the output of: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: alphanumeric:64
+      - name: VAPID_PUBLIC_KEY
+        description: optional, for notifications
+        required: false
+      - name: VAPID_PRIVATE_KEY
+        description: optional, for notifications
+        required: false
+        secret: true
+        generate: none
+      - name: DISABLE_SSL
+        description: optional, disable SSL
+        required: false
+      - name: SSL_DOMAIN
+        description: optional, for SSL
+        required: false
+      - name: SKIP_TELEMETRY
+        description: optional, set to disable telemetry
+        required: false
+      - name: SENTRY_DSN
+        description: optional, for error reporting
+        required: false
+    sha256: 30f0f719e56e9f099e2218dd8c155d0fd9f678f1213661ab0afd433bde8e8d71

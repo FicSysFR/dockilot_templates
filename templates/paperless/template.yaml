@@ -1,0 +1,33 @@
+apiVersion: dockilot.io/repository/v1
+id: paperless
+name: Paperless
+description: Paperless-ngx is a community-supported open-source document management system that transforms your physical documents into a searchable online archive so you can keep, well, less paper.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/paperless.svg
+tags:
+  - productivity
+versions:
+  - version: 2026.11.17
+    compose: compose.yaml
+    releasedAt: 2026-11-17
+    notes: |-
+      Once deployed, give a domain to: paperless (port 8000).
+      Documentation: https://docs.paperless-ngx.com/configuration/
+    variables:
+      - name: SERVICE_URL_PAPERLESS
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: SERVICE_PASSWORD_PAPERLESS
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_USER_PAPERLESS
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_REALBASE64_64_PAPERLESS
+        description: '64 random bytes in Base64: openssl rand -base64 64 | tr -d "\n"'
+        required: true
+        secret: true
+        generate: base64:64
+    sha256: 4f402769b76c54141c791e63bc4a84043d0d7bc5db5e47919fb118f778209c42

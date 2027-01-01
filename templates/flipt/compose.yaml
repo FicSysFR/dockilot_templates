@@ -1,0 +1,22 @@
+# Converted from https://github.com/coollabsio/coolify/blob/HEAD/templates/compose/flipt.yaml
+# Copyright of the authors of Coolify, under the Apache License 2.0. Changed for Dockilot.
+
+services:
+  flipt:
+    image: 'docker.flipt.io/flipt/flipt:v1.62.0'
+    volumes:
+      - 'flipt-data:/var/opt/flipt'
+    healthcheck:
+      test:
+        - CMD
+        - wget
+        - '--spider'
+        - '--quiet'
+        - 'http://127.0.0.1:8080'
+      interval: 2s
+      timeout: 10s
+      retries: 15
+    restart: unless-stopped
+    stop_grace_period: 30s
+volumes:
+  flipt-data: {}

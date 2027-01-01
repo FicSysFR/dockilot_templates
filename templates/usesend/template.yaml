@@ -1,0 +1,55 @@
+apiVersion: dockilot.io/repository/v1
+id: usesend
+name: Usesend
+description: Usesend is an open-source alternative to Resend, Sendgrid, Mailgun and Postmark etc.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/usesend.svg
+tags:
+  - email
+  - resend
+  - mailer
+  - marketing emails
+  - transaction emails
+  - self-hosting
+  - postmark
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: usesend (port 3000).
+      Documentation: https://docs.usesend.com/self-hosting/overview
+    variables:
+      - name: SERVICE_USER_POSTGRES
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_POSTGRES
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_URL_USESEND
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: SERVICE_BASE64_64_NEXTAUTHSECRET
+        description: "64 letters and digits, such as the output of: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: alphanumeric:64
+      - name: AWS_ACCESS_KEY
+        required: true
+        secret: true
+        generate: none
+      - name: AWS_SECRET_KEY
+        required: true
+        secret: true
+        generate: none
+      - name: AWS_DEFAULT_REGION
+        required: true
+      - name: GITHUB_ID
+        required: true
+      - name: GITHUB_SECRET
+        required: true
+        secret: true
+        generate: none
+    sha256: c87f5828e673d87fc2e2f4353f45ab576daafd78e8e2526da2aef11788f75a4a

@@ -1,0 +1,18 @@
+# Converted from https://github.com/coollabsio/coolify/blob/HEAD/templates/compose/librespeed.yaml
+# Copyright of the authors of Coolify, under the Apache License 2.0. Changed for Dockilot.
+
+services:
+  librespeed:
+    image: 'ghcr.io/librespeed/speedtest:6.3.1'
+    environment:
+      - MODE=standalone
+      - TELEMETRY=false
+      - DISTANCE=km
+      - WEBPORT=82
+    healthcheck:
+      test: 'curl 127.0.0.1:82 || exit 1'
+      timeout: 1s
+      interval: 1m0s
+      retries: 1
+    restart: unless-stopped
+    stop_grace_period: 30s

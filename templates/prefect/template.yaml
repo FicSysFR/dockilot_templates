@@ -1,0 +1,40 @@
+apiVersion: dockilot.io/repository/v1
+id: prefect
+name: Prefect
+description: Prefect is an orchestration and observability platform that empowers developers to build and scale workflows quickly.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/prefect.png
+tags:
+  - automation
+  - workflow
+  - orchestration
+  - data-pipeline
+  - python
+  - data-processing
+  - data-integration
+  - etl
+versions:
+  - version: 2025.8.17
+    compose: compose.yaml
+    releasedAt: 2025-08-17
+    notes: |-
+      Once deployed, give a domain to: prefect (port 4200).
+      Documentation: https://www.prefect.io/
+    variables:
+      - name: SERVICE_URL_PREFECT
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: SERVICE_USER_POSTGRES
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_POSTGRES
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_PASSWORD_APIKEY
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+    sha256: 51014a47068cef606a16234684c1b55bbd75f1a1e6cfba7aeb1ea09f3028703d

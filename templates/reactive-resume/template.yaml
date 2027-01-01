@@ -1,0 +1,42 @@
+apiVersion: dockilot.io/repository/v1
+id: reactive-resume
+name: Reactive Resume
+description: A one-of-a-kind resume builder that keeps your privacy in mind.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/rxresume.svg
+tags:
+  - productivity
+  - reactive-resume
+  - resume-builder
+  - open-source
+  - 2fa
+versions:
+  - version: 2026.10.23
+    compose: compose.yaml
+    releasedAt: 2026-10-23
+    notes: |-
+      Once deployed, give a domain to: reactive-resume (port 3000).
+      Documentation: https://docs.rxresu.me/self-hosting/docker
+    variables:
+      - name: SERVICE_URL_REACTIVERESUME
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: SERVICE_USER_POSTGRES
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_POSTGRES
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_PASSWORD_64_AUTHSECRET
+        description: "64 letters and digits, such as the output of: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: alphanumeric:64
+      - name: SERVICE_PASSWORD_64_ENCRYPTIONSECRET
+        description: "64 letters and digits, such as the output of: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: alphanumeric:64
+    sha256: 2a50ee98f1b703e258fd20e4a67c27d8ef53bd1b2c58683e7619f86bfaf78862

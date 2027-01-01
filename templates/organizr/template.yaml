@@ -1,0 +1,17 @@
+apiVersion: dockilot.io/repository/v1
+id: organizr
+name: Organizr
+description: Homelab Services Organizer
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/organizr.png
+tags:
+  - productivity
+  - tool
+versions:
+  - version: 2026.10.22
+    compose: compose.yaml
+    releasedAt: 2026-10-22
+    notes: |-
+      Once deployed, give a domain to: organizr (port 80).
+      Documentation: https://docs.organizr.app/
+    variables: []
+    sha256: b527f83011bdd618546b75ae1e80412b81984adc4dfa56b29d1a9c3f5d78f0a9

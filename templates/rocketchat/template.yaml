@@ -1,0 +1,30 @@
+apiVersion: dockilot.io/repository/v1
+id: rocketchat
+name: Rocketchat
+description: Self-hosted, secure and highly customizable open-source communication platform for organizations with sophisticated security and privacy concerns.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/rocketchat.svg
+tags:
+  - messaging
+  - rocketchat
+  - chat
+  - communication
+  - privacy
+  - mongodb
+  - open
+  - source
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: rocketchat (port 3000).
+      Documentation: https://github.com/RocketChat/Rocket.Chat
+    variables:
+      - name: SERVICE_URL_ROCKETCHAT
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: REG_TOKEN
+        required: false
+        secret: true
+        generate: none
+    sha256: 4eee88adc56adbbbb5e8e59976d150bdec9149472bd05aa34d6a2ada8e3387c2

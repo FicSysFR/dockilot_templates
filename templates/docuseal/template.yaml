@@ -1,0 +1,20 @@
+apiVersion: dockilot.io/repository/v1
+id: docuseal
+name: Docuseal
+description: Document Signing for Everyone free forever for individuals, extensible for businesses and developers. Open Source Alternative to DocuSign, PandaDoc and more.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/docuseal.png
+tags:
+  - productivity
+  - documentation
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: docuseal (port 3000).
+      Documentation: https://www.docuseal.co/
+    variables:
+      - name: SERVICE_URL_DOCUSEAL
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+    sha256: 283449ddf2cb0dc6c84f97c05be13fb1fd1f2dbbfe7998cd536861ac38f6e5ca

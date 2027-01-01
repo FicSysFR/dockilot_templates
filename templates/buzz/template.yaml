@@ -1,0 +1,69 @@
+apiVersion: dockilot.io/repository/v1
+id: buzz
+name: Buzz
+description: Self-hostable workspace where humans and AI agents collaborate on a Nostr relay you own.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/buzz.svg
+tags:
+  - messaging
+  - buzz
+  - chat
+  - nostr
+  - agents
+  - ai
+  - collaboration
+  - relay
+  - block
+versions:
+  - version: 2026.11.17
+    compose: compose.yaml
+    releasedAt: 2026-11-17
+    notes: |-
+      Once deployed, give a domain to: buzz (port 3000).
+      Documentation: https://github.com/block/buzz
+    variables:
+      - name: SERVICE_FQDN_BUZZ
+        description: Public domain alone, such as app.example.com
+        required: true
+      - name: SERVICE_URL_BUZZ
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: SERVICE_USER_POSTGRES
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_POSTGRES
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_PASSWORD_REDIS
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_USER_MINIO
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_MINIO
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_HEX_64_RELAYKEY
+        description: "64 hexadecimal digits: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: hex:64
+      - name: SERVICE_HEX_64_GITHMAC
+        description: "64 hexadecimal digits: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: hex:64
+      - name: BUZZ_REQUIRE_AUTH_TOKEN
+        required: false
+        secret: true
+        generate: none
+      - name: RELAY_OWNER_PUBKEY
+        required: false
+    sha256: fa305e6c077f743d6a3927d0b8acbab39339b05e7ac01b74e0b3448d14920ff5

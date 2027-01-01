@@ -1,0 +1,55 @@
+apiVersion: dockilot.io/repository/v1
+id: fider
+name: Fider
+description: Fider is a feedback platform for collecting and managing user feedback.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/fider.svg
+tags:
+  - productivity
+  - feedback
+  - user-feedback
+versions:
+  - version: 2026.11.17
+    compose: compose.yaml
+    releasedAt: 2026-11-17
+    notes: |-
+      Once deployed, give a domain to: fider (port 3000).
+      Documentation: https://fider.io
+    variables:
+      - name: SERVICE_URL_FIDER
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: SERVICE_USER_POSTGRES
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_POSTGRES
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_PASSWORD_64_FIDER
+        description: "64 letters and digits, such as the output of: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: alphanumeric:64
+      - name: EMAIL_MAILGUN_API
+        required: false
+      - name: EMAIL_MAILGUN_DOMAIN
+        required: false
+      - name: EMAIL_MAILGUN_REGION
+        required: false
+      - name: EMAIL_SMTP_PASSWORD
+        required: false
+        secret: true
+        generate: none
+      - name: EMAIL_SMTP_ENABLE_STARTTLS
+        required: false
+      - name: EMAIL_AWSSES_REGION
+        required: false
+      - name: EMAIL_AWSSES_ACCESS_KEY_ID
+        required: false
+      - name: EMAIL_AWSSES_SECRET_ACCESS_KEY
+        required: false
+        secret: true
+        generate: none
+    sha256: e08156a76ccfe689eabd8b1bb9fa8394a4153197c74b27cc9a6792508d544216

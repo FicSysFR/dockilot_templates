@@ -1,0 +1,80 @@
+apiVersion: dockilot.io/repository/v1
+id: infisical
+name: Infisical
+description: Infisical is the open source secret management platform that developers use to centralize their application configuration and secrets like API keys and database credentials.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/infisical.png
+tags:
+  - security
+  - environment
+  - secrets
+  - infisical
+  - database
+  - configuration
+  - secret
+  - api
+  - keys
+  - auth
+  - encryption
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: backend (port 8080).
+      Documentation: https://infisical.com/docs/documentation/getting-started/introduction
+    variables:
+      - name: SERVICE_URL_BACKEND
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: SERVICE_PASSWORD_ENCRYPTIONKEY
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_REALBASE64_64_AUTHSECRET
+        description: '64 random bytes in Base64: openssl rand -base64 64 | tr -d "\n"'
+        required: true
+        secret: true
+        generate: base64:64
+      - name: SMTP_HOST
+        required: false
+      - name: SMTP_USERNAME
+        required: false
+      - name: SMTP_PASSWORD
+        required: false
+        secret: true
+        generate: none
+      - name: SMTP_PORT
+        required: false
+      - name: SMTP_FROM_ADDRESS
+        required: false
+      - name: SMTP_FROM_NAME
+        required: false
+      - name: INF_APP_CONNECTION_GITHUB_APP_CLIENT_ID
+        required: false
+      - name: INF_APP_CONNECTION_GITHUB_APP_CLIENT_SECRET
+        required: false
+        secret: true
+        generate: none
+      - name: INF_APP_CONNECTION_GITHUB_APP_SLUG
+        required: false
+      - name: INF_APP_CONNECTION_GITHUB_APP_ID
+        required: false
+      - name: INF_APP_CONNECTION_GITHUB_APP_PRIVATE_KEY
+        required: false
+        secret: true
+        generate: none
+      - name: SERVICE_USER_POSTGRES
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_POSTGRES
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: ALLOW_EMPTY_PASSWORD
+        required: false
+        secret: true
+        generate: none
+    sha256: 58cb1cca1ccc5ca39b594b0a219abb1efa4130faba5afcd3a7facf738b8f1f3c

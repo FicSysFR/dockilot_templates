@@ -1,0 +1,26 @@
+# Converted from https://github.com/coollabsio/coolify/blob/HEAD/templates/compose/transmission.yaml
+# Copyright of the authors of Coolify, under the Apache License 2.0. Changed for Dockilot.
+
+services:
+  transmission:
+    image: lscr.io/linuxserver/transmission:4.1.4
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - USER=${SERVICE_USER_ADMIN}
+      - PASS=${SERVICE_PASSWORD_ADMIN}
+    volumes:
+      - transmission-config:/config
+      - transmission-downloads:/downloads
+      - transmission-watch:/watch
+    healthcheck:
+      test: [ "CMD", "curl", "-sSfL", "-u", "${SERVICE_USER_ADMIN}:${SERVICE_PASSWORD_ADMIN}", "http://localhost:9091/" ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    restart: unless-stopped
+    stop_grace_period: 30s
+volumes:
+  transmission-config: {}
+  transmission-downloads: {}
+  transmission-watch: {}

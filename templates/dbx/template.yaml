@@ -1,0 +1,25 @@
+apiVersion: dockilot.io/repository/v1
+id: dbx
+name: Dbx
+description: Lightweight database client supporting more than 90 databases.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/dbx.png
+tags:
+  - database
+  - sql
+  - client
+  - management
+  - development
+versions:
+  - version: 2026.11.26
+    compose: compose.yaml
+    releasedAt: 2026-11-26
+    notes: |-
+      Once deployed, give a domain to: dbx (port 4224).
+      Documentation: https://dbxio.com/en/docs/getting-started
+    variables:
+      - name: SERVICE_PASSWORD_DBX
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+    sha256: 8765a9d71d744ac450d134dc6870ebdb0136020104920532428699279f9c1bdd

@@ -1,0 +1,36 @@
+apiVersion: dockilot.io/repository/v1
+id: uptime-kuma-with-mysql
+name: Uptime Kuma with MySQL
+description: Uptime Kuma is a monitoring tool for tracking the status and performance of your applications in real-time.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/uptime-kuma.svg
+tags:
+  - monitoring
+  - status
+  - performance
+  - web
+  - services
+  - applications
+  - real-time
+versions:
+  - version: 2026.1.8
+    compose: compose.yaml
+    releasedAt: 2026-01-08
+    notes: |-
+      Once deployed, give a domain to: uptime-kuma (port 3001).
+      Documentation: https://github.com/louislam/uptime-kuma?tab=readme-ov-file
+    variables:
+      - name: SERVICE_USER_MYSQL
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_MYSQL
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_PASSWORD_ROOT
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+    sha256: 40b0acff74c0638add53aec798b8122b32e25756b22cc8170dfa6755068bfd96

@@ -1,0 +1,39 @@
+apiVersion: dockilot.io/repository/v1
+id: fizzy
+name: Fizzy
+description: Kanban tracking tool for issues and ideas by 37signals
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/fizzy.png
+tags:
+  - productivity
+  - kanban
+  - project management
+  - issues
+  - rails
+  - ruby
+  - basecamp
+  - 37signals
+versions:
+  - version: 2025.12.3
+    compose: compose.yaml
+    releasedAt: 2025-12-03
+    notes: |-
+      Once deployed, give a domain to: fizzy (port 80).
+      Documentation: https://github.com/basecamp/fizzy
+    variables:
+      - name: SERVICE_PASSWORD_FIZZY
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_PASSWORD_64_MASTERKEY
+        description: "64 letters and digits, such as the output of: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: alphanumeric:64
+      - name: VAPID_PRIVATE_KEY
+        required: false
+        secret: true
+        generate: none
+      - name: VAPID_PUBLIC_KEY
+        required: false
+    sha256: 27483d3af042c3dc442384e926ccf2cfc2478494e7bbf77f4d982a8e3215e60d

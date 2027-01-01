@@ -1,0 +1,21 @@
+apiVersion: dockilot.io/repository/v1
+id: gitea
+name: Gitea
+description: Gitea is a self-hosted, lightweight Git service, offering version control, collaboration, and code hosting.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/gitea.svg
+tags:
+  - git
+  - version control
+  - collaboration
+  - code
+  - hosting
+  - lightweight
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: gitea (port 3000).
+      Documentation: https://docs.gitea.com
+    variables: []
+    sha256: 251d5c6dc29dd2dd24dfb68bec60512a98bc2212e1918d2470540391edb5956d

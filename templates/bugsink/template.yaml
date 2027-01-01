@@ -1,0 +1,54 @@
+apiVersion: dockilot.io/repository/v1
+id: bugsink
+name: Bugsink
+description: Self-hosted Error Tracking.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/bugsink.svg
+tags:
+  - monitoring
+  - python
+  - error-tracking
+  - django
+  - postgresql
+versions:
+  - version: 2026.11.3
+    compose: compose.yaml
+    releasedAt: 2026-11-03
+    notes: |-
+      Once deployed, give a domain to: web (port 8000).
+      Documentation: https://www.bugsink.com/docs/
+    variables:
+      - name: SERVICE_USER_POSTGRES
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_POSTGRES
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_PASSWORD_64_BUGSINK
+        description: "64 letters and digits, such as the output of: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: alphanumeric:64
+      - name: BUGSINK_ADMIN_EMAIL
+        required: true
+      - name: SERVICE_PASSWORD_BUGSINK
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_URL_BUGSINK
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: EMAIL_HOST
+        required: false
+      - name: EMAIL_HOST_USER
+        required: false
+      - name: EMAIL_HOST_PASSWORD
+        required: false
+        secret: true
+        generate: none
+      - name: DEFAULT_FROM_EMAIL
+        required: false
+    sha256: bd1027ce002007f6e4c47af6e2cc165e13ea4966579c2593234e0114635c88a0

@@ -1,0 +1,158 @@
+apiVersion: dockilot.io/repository/v1
+id: formbricks
+name: Formbricks
+description: Open Source Survey Platform
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/formbricks.png
+tags:
+  - productivity
+  - form
+  - builder
+  - forms
+  - survey
+versions:
+  - version: 2026.11.17
+    compose: compose.yaml
+    releasedAt: 2026-11-17
+    notes: |-
+      Once deployed, give a domain to: formbricks (port 3000, the address of SERVICE_URL_FORMBRICKS); minio (port 9000, the address of MINIO_SERVER_URL); minio (port 9001, the address of MINIO_BROWSER_REDIRECT_URL).
+      Documentation: https://formbricks.com/docs/self-hosting/setup/docker
+    variables:
+      - name: SERVICE_URL_FORMBRICKS
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: SERVICE_USER_POSTGRESQL
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_POSTGRESQL
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_BASE64_NEXTAUTH
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_BASE64_ENCRYPTION
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_BASE64_CRON
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_PASSWORD_64_HUBAPIKEY
+        description: "64 letters and digits, such as the output of: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: alphanumeric:64
+      - name: SERVICE_PASSWORD_64_CUBEJS
+        description: "64 letters and digits, such as the output of: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: alphanumeric:64
+      - name: SERVICE_PASSWORD_64_AUTHZEDTOKEN
+        description: "64 letters and digits, such as the output of: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: alphanumeric:64
+      - name: ENTERPRISE_LICENSE_KEY
+        required: false
+        secret: true
+        generate: none
+      - name: SMTP_PASSWORD
+        required: false
+        secret: true
+        generate: none
+      - name: ASSET_PREFIX_URL
+        required: false
+      - name: UNSPLASH_ACCESS_KEY
+        required: false
+        secret: true
+        generate: none
+      - name: GITHUB_ID
+        required: false
+      - name: GITHUB_SECRET
+        required: false
+        secret: true
+        generate: none
+      - name: GOOGLE_CLIENT_ID
+        required: false
+      - name: GOOGLE_CLIENT_SECRET
+        required: false
+        secret: true
+        generate: none
+      - name: AZUREAD_CLIENT_ID
+        required: false
+      - name: AZUREAD_CLIENT_SECRET
+        required: false
+        secret: true
+        generate: none
+      - name: AZUREAD_TENANT_ID
+        required: false
+      - name: OIDC_CLIENT_ID
+        required: false
+      - name: OIDC_CLIENT_SECRET
+        required: false
+        secret: true
+        generate: none
+      - name: OIDC_ISSUER
+        required: false
+      - name: OIDC_DISPLAY_NAME
+        required: false
+      - name: OIDC_SIGNING_ALGORITHM
+        required: false
+      - name: NOTION_OAUTH_CLIENT_ID
+        required: false
+      - name: NOTION_OAUTH_CLIENT_SECRET
+        required: false
+        secret: true
+        generate: none
+      - name: GOOGLE_SHEETS_CLIENT_ID
+        required: false
+      - name: GOOGLE_SHEETS_CLIENT_SECRET
+        required: false
+        secret: true
+        generate: none
+      - name: GOOGLE_SHEETS_REDIRECT_URL
+        required: false
+      - name: AIRTABLE_CLIENT_ID
+        required: false
+      - name: SLACK_CLIENT_ID
+        required: false
+      - name: SLACK_CLIENT_SECRET
+        required: false
+        secret: true
+        generate: none
+      - name: PRIVACY_URL
+        required: false
+      - name: TERMS_URL
+        required: false
+      - name: IMPRINT_URL
+        required: false
+      - name: OTEL_EXPORTER_OTLP_ENDPOINT
+        required: false
+      - name: SERVICE_USER_MINIO
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_MINIO
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: MINIO_SERVER_URL
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: SERVICE_PASSWORD_SPICEDB
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: MINIO_BROWSER_REDIRECT_URL
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+    sha256: 40069445c58a50418383cfa9736b8446d665bacf20decc20859e3ea19883252d

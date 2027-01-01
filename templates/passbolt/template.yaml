@@ -1,0 +1,37 @@
+apiVersion: dockilot.io/repository/v1
+id: passbolt
+name: Passbolt
+description: Passbolt Community Edition (CE) API. The JSON API for the open source password manager for teams!
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/passbolt.svg
+tags:
+  - auth
+  - security
+  - credentials
+  - password-manager
+  - open source
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: passbolt (port 80).
+      Documentation: https://www.passbolt.com/ce/docker
+    variables:
+      - name: SERVICE_URL_PASSBOLT
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: SERVICE_USER_PASSBOLT
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_PASSBOLT
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_PASSWORD_ROOTMARIADB
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+    sha256: 1e30ee807eecf7972bc2f9515dd6b8493dc19892fa0259ba268b4aaa17fe1358

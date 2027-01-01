@@ -1,0 +1,25 @@
+# Converted from https://github.com/coollabsio/coolify/blob/HEAD/templates/compose/overseerr.yaml
+# Copyright of the authors of Coolify, under the Apache License 2.0. Changed for Dockilot.
+
+services:
+  overseerr:
+    image: ghcr.io/seerr-team/seerr:v3.5.2
+    init: true
+    environment:
+      - LOG_LEVEL=${LOG_LEVEL:-info}
+      - TZ=${TZ:-America/Toronto}
+      - PORT=5055
+    volumes:
+      - overseerr-config:/app/config
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - "wget --no-verbose --tries=1 --spider http://localhost:5055/api/v1/settings/public || exit 1"
+      interval: 10s
+      timeout: 5s
+      retries: 15
+      start_period: 20s
+    restart: unless-stopped
+    stop_grace_period: 30s
+volumes:
+  overseerr-config: {}

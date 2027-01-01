@@ -1,0 +1,19 @@
+apiVersion: dockilot.io/repository/v1
+id: qbittorrent
+name: Qbittorrent
+description: The qBittorrent project aims to provide an open-source software alternative to μTorrent.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/qbittorrent.svg
+tags:
+  - media
+  - torrent
+  - streaming
+  - webui
+versions:
+  - version: 2026.11.22
+    compose: compose.yaml
+    releasedAt: 2026-11-22
+    notes: |-
+      Once deployed, give a domain to: vuetorrent-backend (port 8080).
+      Documentation: https://docs.linuxserver.io/images/docker-qbittorrent/
+    variables: []
+    sha256: ee93897ed6d03cdc6bb44e90cfbad46149519a4a8a1d92cec93a1bd161f4a252

@@ -1,0 +1,20 @@
+apiVersion: dockilot.io/repository/v1
+id: memos
+name: Memos
+description: An open-source, lightweight note-taking solution. The pain-less way to create your meaningful notes. Your Notes, Your Way.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/memos.png
+tags:
+  - productivity
+  - note-taking
+  - microblog
+  - social-network
+  - markdown
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: memos (port 5230).
+      Documentation: https://github.com/usememos/memos
+    variables: []
+    sha256: 3d2790d6b55b9d9469c6eaf2f740b02ff21782cb63e2a29b83cd8d853d40e40a

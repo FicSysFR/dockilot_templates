@@ -1,0 +1,36 @@
+# Converted from https://github.com/coollabsio/coolify/blob/HEAD/templates/compose/pydio-cells.yml
+# Copyright of the authors of Coolify, under the Apache License 2.0. Changed for Dockilot.
+
+services:
+  cells:
+    image: pydio/cells:5.1
+    environment:
+      - CELLS_SITE_EXTERNAL=${SERVICE_URL_CELLS}
+      - CELLS_SITE_NO_TLS=1
+    volumes:
+      - cells_data:/var/cells
+    restart: unless-stopped
+    stop_grace_period: 30s
+  mariadb:
+    image: 'mariadb:11'
+    volumes:
+      - mysql_data:/var/lib/mysql
+    environment:
+      - MYSQL_ROOT_PASSWORD=${SERVICE_PASSWORD_MYSQLROOT}
+      - MYSQL_DATABASE=${MYSQL_DATABASE:-cells}
+      - MYSQL_USER=${SERVICE_USER_MYSQL}
+      - MYSQL_PASSWORD=${SERVICE_PASSWORD_MYSQL}
+    healthcheck:
+      test:
+        - CMD
+        - healthcheck.sh
+        - '--connect'
+        - '--innodb_initialized'
+      interval: 10s
+      timeout: 20s
+      retries: 5
+    restart: unless-stopped
+    stop_grace_period: 30s
+volumes:
+  cells_data: {}
+  mysql_data: {}

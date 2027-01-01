@@ -1,0 +1,15 @@
+# Converted from https://github.com/coollabsio/coolify/blob/HEAD/templates/compose/drizzle-gateway.yaml
+# Copyright of the authors of Coolify, under the Apache License 2.0. Changed for Dockilot.
+
+services:
+  drizzle-gateway:
+    image: ghcr.io/drizzle-team/gateway:1.7.0
+    environment:
+      - STORE_PATH=/app
+      - MASTERPASS=$SERVICE_PASSWORD_DRIZZLE
+    volumes:
+      - drizzle-gateway-data:/app
+    restart: unless-stopped
+    stop_grace_period: 30s
+volumes:
+  drizzle-gateway-data: {}

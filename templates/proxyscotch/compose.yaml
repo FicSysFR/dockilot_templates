@@ -1,0 +1,13 @@
+# Converted from https://github.com/coollabsio/coolify/blob/HEAD/templates/compose/proxyscotch.yaml
+# Copyright of the authors of Coolify, under the Apache License 2.0. Changed for Dockilot.
+
+services:
+  proxyscotch:
+    image: hoppscotch/proxyscotch:v0.1.4
+    environment:
+      - PROXYSCOTCH_TOKEN=${SERVICE_PASSWORD_TOKEN}
+      - PROXYSCOTCH_ALLOWED_ORIGINS=${ALLOWED_ORIGINS:-*}
+      - PROXYSCOTCH_BANNED_OUTPUTS=${BANNED_OUTPUTS}
+      - PROXYSCOTCH_BANNED_DESTS=${BANNED_DESTS}
+    restart: unless-stopped
+    stop_grace_period: 30s

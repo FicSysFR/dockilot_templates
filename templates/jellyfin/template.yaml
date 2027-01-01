@@ -1,0 +1,23 @@
+apiVersion: dockilot.io/repository/v1
+id: jellyfin
+name: Jellyfin
+description: Jellyfin is a media server for hosting and streaming your media collection.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/jellyfin.svg
+tags:
+  - media
+  - server
+  - movies
+  - tv
+  - music
+versions:
+  - version: 2026.5.12
+    compose: compose.yaml
+    releasedAt: 2026-05-12
+    notes: |-
+      Once deployed, give a domain to: jellyfin (port 8096).
+      Documentation: https://jellyfin.org
+    variables:
+      - name: SERVICE_URL_JELLYFIN
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+    sha256: f2ea325ab7c532fe49566bed0259b5b37a22638b39a4455196f87346d1b25ad4

@@ -1,0 +1,23 @@
+apiVersion: dockilot.io/repository/v1
+id: stalwart
+name: Stalwart
+description: Modern mail server platform
+tags:
+  - mail
+  - smtp
+  - imap
+  - pop3
+  - jmap
+  - email
+  - sieve
+  - messaging
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: stalwart (port 8080).
+      The policy of the host must allow: the host path /etc/localtime.
+      Documentation: https://stalw.art/docs/
+    variables: []
+    sha256: 8e123893f54d318098a0e6468f81d2097129189d1c2ab4054ef8b44d49a0da82

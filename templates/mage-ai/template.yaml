@@ -1,0 +1,20 @@
+apiVersion: dockilot.io/repository/v1
+id: mage-ai
+name: Mage AI
+description: Build, run, and manage data pipelines for integrating and transforming data.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/mage-ai.svg
+tags:
+  - automation
+  - data
+  - dbt
+  - etl
+  - pipelines
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: mage-ai (port 6789).
+      Documentation: https://docs.mage.ai
+    variables: []
+    sha256: 8015ea960fdfb4de7fe727403d17422d5671d6907ef80f9bd00cc13f020ec298

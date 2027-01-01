@@ -1,0 +1,39 @@
+apiVersion: dockilot.io/repository/v1
+id: hatchet
+name: Hatchet
+description: Hatchet allows you to run background tasks at scale with a high-throughput, low-latency computing service built on an open-source, fault-tolerant queue.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/hatchet.svg
+tags:
+  - automation
+  - ai-agents
+  - background-tasks
+  - data-pipelines
+  - scheduling
+versions:
+  - version: 2026.11.17
+    compose: compose.yaml
+    releasedAt: 2026-11-17
+    notes: |-
+      Once deployed, give a domain to: hatchet-dashboard (port 80); rabbitmq (port 15672).
+      Default credentials are "admin@example.com" and "Admin123!!". Change it at once.
+      Documentation: https://docs.hatchet.run/self-hosting/docker-compose
+    variables:
+      - name: SERVICE_USER_POSTGRES
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_POSTGRES
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_USER_RABBITMQ
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_RABBITMQ
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+    sha256: f235aef107f34912de33e5aaefcefa5b107a45b1d34b8a1f6bfb5ed8ec824887

@@ -1,0 +1,21 @@
+apiVersion: dockilot.io/repository/v1
+id: audiobookshelf
+name: Audiobookshelf
+description: Self-hosted audiobook, ebook, and podcast server
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/audiobookshelf.svg
+tags:
+  - media
+  - audiobooks
+  - ebooks
+  - podcasts
+  - server
+  - self-hosted
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: audiobookshelf (port 80).
+      Documentation: https://www.audiobookshelf.org/
+    variables: []
+    sha256: 71bf79ed1d2f12359a9010f5cb52429de6c44388868bcc387f959c5a91a5b131

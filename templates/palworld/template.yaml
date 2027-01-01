@@ -1,0 +1,343 @@
+apiVersion: dockilot.io/repository/v1
+id: palworld
+name: Palworld
+tags:
+  - games
+versions:
+  - version: 2026.12.29
+    compose: compose.yaml
+    releasedAt: 2026-12-29
+    notes: "Documentation: https://github.com/thijsvanloef/palworld-server-docker"
+    variables:
+      - name: TZ
+        default: UTC
+        required: true
+      - name: PUID
+        default: "1000"
+        required: true
+      - name: PGID
+        default: "1000"
+        required: true
+      - name: MULTITHREADING
+        default: "false"
+        required: true
+      - name: PLAYERS
+        default: "16"
+        required: true
+      - name: SERVER_NAME
+        default: palworld-server-docker by Thijs van Loef via Coolify
+        required: true
+      - name: SERVER_DESCRIPTION
+        default: palworld-server-docker by Thijs van Loef via Coolify
+        required: true
+      - name: SERVICE_PASSWORD_PALWORLD
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_PASSWORD_PALWORLDADMIN
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: COMMUNITY
+        default: "false"
+        required: true
+      - name: PUBLIC_PORT
+        default: "8211"
+        required: true
+      - name: PORT
+        default: "8211"
+        required: true
+      - name: QUERY_PORT
+        default: "27015"
+        required: true
+      - name: UPDATE_ON_BOOT
+        default: "true"
+        required: true
+      - name: RCON_ENABLED
+        default: "false"
+        required: true
+      - name: RCON_PORT
+        default: "25575"
+        required: true
+      - name: BACKUP_ENABLED
+        default: "true"
+        required: true
+      - name: DELETE_OLD_BACKUPS
+        default: "false"
+        required: true
+      - name: OLD_BACKUP_DAYS
+        default: "30"
+        required: true
+      - name: BACKUP_CRON_EXPRESSION
+        default: 0 0 * * *
+        required: true
+      - name: AUTO_UPDATE_ENABLED
+        default: "false"
+        required: true
+      - name: AUTO_UPDATE_CRON_EXPRESSION
+        default: 0 * * * *
+        required: true
+      - name: AUTO_UPDATE_WARN_MINUTES
+        default: "30"
+        required: true
+      - name: AUTO_REBOOT_ENABLED
+        default: "false"
+        required: true
+      - name: AUTO_REBOOT_EVEN_IF_PLAYERS_ONLINE
+        default: "false"
+        required: true
+      - name: AUTO_REBOOT_WARN_MINUTES
+        default: "5"
+        required: true
+      - name: AUTO_REBOOT_CRON_EXPRESSION
+        default: 0 0 * * *
+        required: true
+      - name: AUTO_PAUSE_ENABLED
+        default: "false"
+        required: true
+      - name: AUTO_PAUSE_TIMEOUT_EST
+        default: "180"
+        required: true
+      - name: AUTO_PAUSE_LOG
+        default: "true"
+        required: true
+      - name: AUTO_PAUSE_DEBUG
+        default: "false"
+        required: true
+      - name: ENABLE_PLAYER_LOGGING
+        default: "true"
+        required: true
+      - name: PLAYER_LOGGING_POLL_PERIOD
+        default: "5"
+        required: true
+      - name: DIFFICULTY
+        default: None
+        required: true
+      - name: RANDOMIZER_SEED
+        default: none
+        required: true
+      - name: DAYTIME_SPEEDRATE
+        default: "1.000000"
+        required: true
+      - name: NIGHTTIME_SPEEDRATE
+        default: "1.000000"
+        required: true
+      - name: EXP_RATE
+        default: "1.000000"
+        required: true
+      - name: PAL_CAPTURE_RATE
+        default: "1.000000"
+        required: true
+      - name: PAL_SPAWN_NUM_RATE
+        default: "1.000000"
+        required: true
+      - name: PAL_DAMAGE_RATE_ATTACK
+        default: "1.000000"
+        required: true
+      - name: PAL_DAMAGE_RATE_DEFENSE
+        default: "1.000000"
+        required: true
+      - name: PLAYER_DAMAGE_RATE_ATTACK
+        default: "1.000000"
+        required: true
+      - name: PLAYER_DAMAGE_RATE_DEFENSE
+        default: "1.000000"
+        required: true
+      - name: PLAYER_STOMACH_DECREASE_RATE
+        default: "1.000000"
+        required: true
+      - name: PLAYER_STAMINA_DECREASE_RATE
+        default: "1.000000"
+        required: true
+      - name: PLAYER_AUTO_HP_REGEN_RATE
+        default: "1.000000"
+        required: true
+      - name: PLAYER_AUTO_HP_REGEN_RATE_IN_SLEEP
+        default: "1.000000"
+        required: true
+      - name: PAL_STOMACH_DECREASE_RATE
+        default: "1.000000"
+        required: true
+      - name: PAL_STAMINA_DECREASE_RATE
+        default: "1.000000"
+        required: true
+      - name: PAL_AUTO_HP_REGEN_RATE
+        default: "1.000000"
+        required: true
+      - name: PAL_AUTO_HP_REGEN_RATE_IN_SLEEP
+        default: "1.000000"
+        required: true
+      - name: BUILD_OBJECT_HP_RATE
+        default: "1.000000"
+        required: true
+      - name: BUILD_OBJECT_DAMAGE_RATE
+        default: "1.000000"
+        required: true
+      - name: BUILD_OBJECT_DETERIORATION_DAMAGE_RATE
+        default: "1.000000"
+        required: true
+      - name: COLLECTION_DROP_RATE
+        default: "1.000000"
+        required: true
+      - name: COLLECTION_OBJECT_HP_RATE
+        default: "1.000000"
+        required: true
+      - name: COLLECTION_OBJECT_RESPAWN_SPEED_RATE
+        default: "1.000000"
+        required: true
+      - name: ENEMY_DROP_ITEM_RATE
+        default: "1.000000"
+        required: true
+      - name: DEATH_PENALTY
+        default: All
+        required: true
+      - name: ENABLE_PLAYER_TO_PLAYER_DAMAGE
+        default: "False"
+        required: true
+      - name: ENABLE_FRIENDLY_FIRE
+        default: "False"
+        required: true
+      - name: ENABLE_INVADER_ENEMY
+        default: "True"
+        required: true
+      - name: ACTIVE_UNKO
+        default: "False"
+        required: true
+      - name: ENABLE_AIM_ASSIST_PAD
+        default: "True"
+        required: true
+      - name: ENABLE_AIM_ASSIST_KEYBOARD
+        default: "False"
+        required: true
+      - name: DROP_ITEM_MAX_NUM
+        default: "3000"
+        required: true
+      - name: DROP_ITEM_MAX_NUM_UNKO
+        default: "100"
+        required: true
+      - name: BASE_CAMP_MAX_NUM
+        default: "128"
+        required: true
+      - name: BASE_CAMP_WORKER_MAX_NUM
+        default: "15"
+        required: true
+      - name: DROP_ITEM_ALIVE_MAX_HOURS
+        default: "1.000000"
+        required: true
+      - name: AUTO_RESET_GUILD_NO_ONLINE_PLAYERS
+        default: "False"
+        required: true
+      - name: AUTO_RESET_GUILD_TIME_NO_ONLINE_PLAYERS
+        default: "72.000000"
+        required: true
+      - name: GUILD_PLAYER_MAX_NUM
+        default: "20"
+        required: true
+      - name: BASE_CAMP_MAX_NUM_IN_GUILD
+        default: "4"
+        required: true
+      - name: PAL_EGG_DEFAULT_HATCHING_TIME
+        default: "72.000000"
+        required: true
+      - name: WORK_SPEED_RATE
+        default: "1.000000"
+        required: true
+      - name: AUTO_SAVE_SPAN
+        default: "30.000000"
+        required: true
+      - name: IS_MULTIPLAY
+        default: "False"
+        required: true
+      - name: IS_PVP
+        default: "False"
+        required: true
+      - name: HARDCORE
+        default: "False"
+        required: true
+      - name: PAL_LOST
+        default: "False"
+        required: true
+      - name: CAN_PICKUP_OTHER_GUILD_DEATH_PENALTY_DROP
+        default: "False"
+        required: true
+      - name: ENABLE_NON_LOGIN_PENALTY
+        default: "True"
+        required: true
+      - name: ENABLE_FAST_TRAVEL
+        default: "True"
+        required: true
+      - name: IS_START_LOCATION_SELECT_BY_MAP
+        default: "True"
+        required: true
+      - name: EXIST_PLAYER_AFTER_LOGOUT
+        default: "False"
+        required: true
+      - name: ENABLE_DEFENSE_OTHER_GUILD_PLAYER
+        default: "False"
+        required: true
+      - name: INVISIBLE_OTHER_GUILD_BASE_CAMP_AREA_FX
+        default: "False"
+        required: true
+      - name: BUILD_AREA_LIMIT
+        default: "False"
+        required: true
+      - name: ITEM_WEIGHT_RATE
+        default: "1.000000"
+        required: true
+      - name: COOP_PLAYER_MAX_NUM
+        default: "4"
+        required: true
+      - name: USEAUTH
+        default: "True"
+        required: true
+      - name: BAN_LIST_URL
+        default: https://api.palworldgame.com/api/banlist.txt
+        required: true
+      - name: REST_API_ENABLED
+        default: "true"
+        required: true
+      - name: REST_API_PORT
+        default: "8212"
+        required: true
+      - name: SHOW_PLAYER_LIST
+        default: "True"
+        required: true
+      - name: ENABLE_PREDATOR_BOSS_PAL
+        default: "True"
+        required: true
+      - name: MAX_BUILDING_LIMIT_NUM
+        default: "0"
+        required: true
+      - name: SERVER_REPLICATE_PAWN_CULL_DISTANCE
+        default: "15000.000000"
+        required: true
+      - name: SERVER_REPLICATE_PAWN_CULL_DISTANCE_IN_BASE_CAMP
+        default: "5000.000000"
+        required: true
+      - name: CROSSPLAY_PLATFORMS
+        default: (Steam,Xbox,PS5,Mac)
+        required: true
+      - name: USE_BACKUP_SAVE_DATA
+        default: "True"
+        required: true
+      - name: USE_DEPOT_DOWNLOADER
+        default: "False"
+        required: true
+      - name: INSTALL_BETA_INSIDER
+        default: "False"
+        required: true
+      - name: ALLOW_GLOBAL_PALBOX_EXPORT
+        default: "True"
+        required: true
+      - name: ALLOW_GLOBAL_PALBOX_IMPORT
+        default: "False"
+        required: true
+      - name: EQUIPMENT_DURABILITY_DAMAGE_RATE
+        default: "1.000000"
+        required: true
+      - name: ITEM_CONTAINER_FORCE_MARK_DIRTY_INTERVAL
+        default: "1.000000"
+        required: true
+    sha256: e1438bffe33aa5dd68be30ae3db283de01f67ea609a5ec1f4e31d8041d6f7734

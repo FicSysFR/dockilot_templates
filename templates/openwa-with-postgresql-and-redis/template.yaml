@@ -1,0 +1,41 @@
+apiVersion: dockilot.io/repository/v1
+id: openwa-with-postgresql-and-redis
+name: Openwa with PostgreSQL and Redis
+description: Production OpenWA with PostgreSQL, Redis, and bundled dashboard.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/openwa.png
+tags:
+  - messaging
+  - whatsapp
+  - api
+  - gateway
+  - automation
+  - webhooks
+  - postgresql
+  - redis
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: openwa (port 2785).
+      The policy of the host must allow: the capability CHOWN; the capability DAC_OVERRIDE; the capability FOWNER; the capability KILL; the capability SETGID; the capability SETUID.
+      Documentation: https://github.com/rmyndharis/OpenWA
+    variables:
+      - name: SERVICE_URL_OPENWA
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: SERVICE_PASSWORD_OPENWA
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_USER_POSTGRES
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_POSTGRES
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+    sha256: 922c1fcf07db2f57e1a9e3b4025345443f16a01bc4aa41f40cc3f3bd60567ab7

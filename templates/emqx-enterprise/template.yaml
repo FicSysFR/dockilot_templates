@@ -1,0 +1,27 @@
+apiVersion: dockilot.io/repository/v1
+id: emqx-enterprise
+name: Emqx Enterprise
+description: Open-source MQTT broker for IoT, IIoT, and connected vehicles.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/emqx-enterprise.svg
+tags:
+  - networking
+  - mqtt
+  - broker
+  - iot
+  - messaging
+  - emqx
+  - iiot
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: emqx (port 18083).
+      Documentation: https://www.emqx.io/docs/en/latest/deploy/install-docker.html
+    variables:
+      - name: SERVICE_PASSWORD_EMQX
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+    sha256: 763d193f83be26e6e2336c8bdc676db2854872fc2c86d2545d33c5ff8233cb68

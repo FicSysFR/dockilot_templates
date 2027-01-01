@@ -1,0 +1,24 @@
+# Converted from https://github.com/coollabsio/coolify/blob/HEAD/templates/compose/silverbullet.yaml
+# Copyright of the authors of Coolify, under the Apache License 2.0. Changed for Dockilot.
+
+services:
+  silverbullet:
+    image: ghcr.io/silverbulletmd/silverbullet:v2
+    environment:
+      - SB_USER=${SERVICE_USER_SILVERBULLET}:${SERVICE_PASSWORD_SILVERBULLET}
+    volumes:
+      - silverbullet-space:/space
+    healthcheck:
+      test:
+        - CMD
+        - wget
+        - '--spider'
+        - '--quiet'
+        - 'http://127.0.0.1:3000'
+      interval: 2s
+      timeout: 10s
+      retries: 5
+    restart: unless-stopped
+    stop_grace_period: 30s
+volumes:
+  silverbullet-space: {}

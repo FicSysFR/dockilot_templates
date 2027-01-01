@@ -1,0 +1,25 @@
+apiVersion: dockilot.io/repository/v1
+id: browserless
+name: Browserless
+description: A headless Chrome browser as a service.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/browserless.svg
+tags:
+  - devtools
+  - chrome
+  - headless
+  - browser
+  - service
+versions:
+  - version: 2026.11.17
+    compose: compose.yaml
+    releasedAt: 2026-11-17
+    notes: |-
+      Once deployed, give a domain to: browserless (port 3000).
+      Documentation: https://docs.browserless.io/
+    variables:
+      - name: SERVICE_PASSWORD_BROWSERLESS
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+    sha256: be0ab519a3c85736972d1f443ee3c15fca5d82b14e9a4ff73c4d5867db51c952

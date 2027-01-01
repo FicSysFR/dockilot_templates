@@ -1,0 +1,74 @@
+apiVersion: dockilot.io/repository/v1
+id: shoutrrr
+name: Shoutrrr
+description: Self-hosted social media scheduler. Write once and publish to X, Bluesky, LinkedIn, Facebook, Instagram, Threads, and Discord.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/shoutrrr.svg
+tags:
+  - marketing
+  - shoutrrr
+  - social-media
+  - scheduler
+  - buffer
+  - typefully
+  - hootsuite
+  - x
+  - twitter
+  - bluesky
+  - linkedin
+  - coollabs
+versions:
+  - version: 2026.12.18
+    compose: compose.yaml
+    releasedAt: 2026-12-18
+    notes: |-
+      Once deployed, give a domain to: shoutrrr (port 8080).
+      Documentation: https://github.com/coollabsio/shoutrrr
+    variables:
+      - name: SERVICE_URL_SHOUTRRR
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: SERVICE_REALBASE64_32_APPKEY
+        description: "32 random bytes in Base64: openssl rand -base64 32"
+        required: true
+        secret: true
+        generate: base64:32
+      - name: TRUSTED_PROXIES
+        description: The proxy is on a Docker network. Loopback is for the healthcheck.
+        required: false
+      - name: MAIL_MAILER
+        description: New accounts must verify their email address. Set SMTP values to send the verification email.
+        required: false
+      - name: MAIL_HOST
+        required: false
+      - name: MAIL_USERNAME
+        required: false
+      - name: MAIL_PASSWORD
+        required: false
+        secret: true
+        generate: none
+      - name: X_CLIENT_ID
+        description: Developer app credentials. Register the callbacks <APP_URL>/accounts/callback/{x,linkedin,meta,threads}.
+        required: false
+      - name: X_CLIENT_SECRET
+        required: false
+        secret: true
+        generate: none
+      - name: LINKEDIN_CLIENT_ID
+        required: false
+      - name: LINKEDIN_CLIENT_SECRET
+        required: false
+        secret: true
+        generate: none
+      - name: FACEBOOK_CLIENT_ID
+        required: false
+      - name: FACEBOOK_CLIENT_SECRET
+        required: false
+        secret: true
+        generate: none
+      - name: THREADS_CLIENT_ID
+        required: false
+      - name: THREADS_CLIENT_SECRET
+        required: false
+        secret: true
+        generate: none
+    sha256: ecb74621136fd9c0fff0d8f10f691a59435c45f7021b8315148acc41ae85fd32

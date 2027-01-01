@@ -1,0 +1,44 @@
+apiVersion: dockilot.io/repository/v1
+id: strapi
+name: Strapi
+description: Open-source headless CMS to build powerful APIs with built-in content management.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/strapi.svg
+tags:
+  - backend
+  - cms
+  - headless
+  - mysql
+  - api
+versions:
+  - version: 2026.11.17
+    compose: compose.yaml
+    releasedAt: 2026-11-17
+    notes: |-
+      Once deployed, give a domain to: strapi (port 1337).
+      Documentation: https://docs.strapi.io/
+    variables:
+      - name: SERVICE_FQDN_STRAPI
+        description: Public domain alone, such as app.example.com
+        required: true
+      - name: SERVICE_USER_POSTGRESQL
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_POSTGRESQL
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_BASE64_64_SECRET
+        description: "64 letters and digits, such as the output of: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: alphanumeric:64
+      - name: SERVICE_BASE64_64_KEY
+        description: "64 letters and digits, such as the output of: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: alphanumeric:64
+      - name: STRAPI_LICENSE
+        required: false
+    sha256: c99295164fe5096a6921b666311ab25c8f59378489b74dbb4534bd45385fd8b3

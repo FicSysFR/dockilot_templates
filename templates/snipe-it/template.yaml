@@ -1,0 +1,44 @@
+apiVersion: dockilot.io/repository/v1
+id: snipe-it
+name: Snipe IT
+description: Snipe-IT is an open-source asset management platform built for IT departments.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/snipe-it.webp
+tags:
+  - productivity
+  - inventory
+  - open-source
+versions:
+  - version: 2026.10.22
+    compose: compose.yaml
+    releasedAt: 2026-10-22
+    notes: |-
+      Once deployed, give a domain to: app (port 80).
+      Documentation: https://snipe-it.readme.io/docs/introduction
+    variables:
+      - name: SERVICE_REALBASE64_32_APPKEY
+        description: "32 random bytes in Base64: openssl rand -base64 32"
+        required: true
+        secret: true
+        generate: base64:32
+      - name: SERVICE_URL_SNIPEIT
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: SERVICE_USER_MARIADB
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_MARIADB
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: MAIL_PASSWORD
+        required: false
+        secret: true
+        generate: none
+      - name: SERVICE_PASSWORD_ROOT
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+    sha256: f067f60efc2104d919fe625ca522ca5629d54754abc868e351e224198213c032

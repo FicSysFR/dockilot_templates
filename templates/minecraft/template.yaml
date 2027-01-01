@@ -1,0 +1,20 @@
+apiVersion: dockilot.io/repository/v1
+id: minecraft
+name: Minecraft
+description: Minecraft Server that will automatically download selected version at startup.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/minecraft.svg
+tags:
+  - games
+  - minecraft
+versions:
+  - version: 2026.11.17
+    compose: compose.yaml
+    releasedAt: 2026-11-17
+    notes: "Documentation: https://github.com/itzg/docker-minecraft-server"
+    variables:
+      - name: SERVICE_PASSWORD_RCON
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+    sha256: 8f2221a3a992f4cfaaea5d715edf18254513c61feb1fb352c4fa4fd8f18a4db1

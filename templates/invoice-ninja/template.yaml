@@ -1,0 +1,94 @@
+apiVersion: dockilot.io/repository/v1
+id: invoice-ninja
+name: Invoice Ninja
+description: The leading open-source invoicing platform
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/invoiceninja.png
+tags:
+  - finance
+  - invoicing
+  - billing
+  - accounting
+  - self-hosted
+versions:
+  - version: 2026.10.22
+    compose: compose.yaml
+    releasedAt: 2026-10-22
+    notes: |-
+      Once deployed, give a domain to: invoice-ninja (port 9000).
+      Documentation: https://invoiceninja.github.io/selfhost.html
+    variables:
+      - name: SERVICE_URL_INVOICENINJA
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: SERVICE_REALBASE64_INVOICENINJA
+        description: "32 random bytes in Base64: openssl rand -base64 32"
+        required: true
+        secret: true
+        generate: base64:32
+      - name: SERVICE_PASSWORD_REDIS
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_USER_MARIADB
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_MARIADB
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_PASSWORD_INVOICENINJAUSER
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: MAIL_HOST
+        required: false
+      - name: MAIL_PORT
+        required: false
+      - name: MAIL_USERNAME
+        required: false
+      - name: MAIL_PASSWORD
+        required: false
+        secret: true
+        generate: none
+      - name: MAIL_ENCRYPTION
+        required: false
+      - name: MAIL_FROM_ADDRESS
+        required: false
+      - name: MAIL_FROM_NAME
+        required: false
+      - name: AWS_ACCESS_KEY_ID
+        required: false
+      - name: AWS_SECRET_ACCESS_KEY
+        required: false
+        secret: true
+        generate: none
+      - name: AWS_DEFAULT_REGION
+        required: false
+      - name: AWS_BUCKET
+        required: false
+      - name: AWS_URL
+        required: false
+      - name: AWS_ENDPOINT
+        required: false
+      - name: NORDIGEN_SECRET_ID
+        required: false
+      - name: NORDIGEN_SECRET_KEY
+        required: false
+        secret: true
+        generate: none
+      - name: SCOUT_DRIVER
+        required: false
+      - name: LICENSE_KEY
+        required: false
+        secret: true
+        generate: none
+      - name: SERVICE_PASSWORD_MARIADBROOT
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+    sha256: 1e71470ee8f8057b8ad77322010ba538ebf0e7cc73989a7ca2029926a426dd49

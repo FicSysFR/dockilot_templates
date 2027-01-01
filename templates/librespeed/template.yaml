@@ -1,0 +1,18 @@
+apiVersion: dockilot.io/repository/v1
+id: librespeed
+name: Librespeed
+description: Self-hosted lightweight Speed Test.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/librespeed.png
+tags:
+  - devtools
+  - speedtest
+  - internet-speed
+versions:
+  - version: 2026.11.17
+    compose: compose.yaml
+    releasedAt: 2026-11-17
+    notes: |-
+      Once deployed, give a domain to: librespeed (port 82).
+      Documentation: https://github.com/librespeed/speedtest
+    variables: []
+    sha256: 1aff8f7e622350023b2ed5d595ac09e4f05c8e1e308081799ab0e4f79ae063ad

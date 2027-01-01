@@ -1,0 +1,19 @@
+apiVersion: dockilot.io/repository/v1
+id: syncthing
+name: Syncthing
+description: Syncthing synchronizes files between two or more computers in real time.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/syncthing.svg
+tags:
+  - storage
+  - filestorage
+  - data
+  - synchronization
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: syncthing (port 8384).
+      Documentation: https://syncthing.net/
+    variables: []
+    sha256: 901c288576f6e76e7d4c01cb3408b792f12da9e94d4d6d9d1644672c2bd33575

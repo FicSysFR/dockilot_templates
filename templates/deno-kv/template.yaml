@@ -1,0 +1,25 @@
+apiVersion: dockilot.io/repository/v1
+id: deno-kv
+name: Deno KV
+description: The Denoland key-value database
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/deno-kv.svg
+tags:
+  - database
+  - deno
+  - kv
+  - key-value
+versions:
+  - version: 2026.11.17
+    compose: compose.yaml
+    releasedAt: 2026-11-17
+    notes: |-
+      Once deployed, give a domain to: denokv (port 4512).
+      Coolify marks this template as outdated.
+      Documentation: https://docs.deno.com/deploy/kv/manual/
+    variables:
+      - name: SERVICE_PASSWORD_DENOKV
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+    sha256: 7b8533d4f52e8ba0440ed3020124df11132d82f4a25a9b3d22858154bc8d0273

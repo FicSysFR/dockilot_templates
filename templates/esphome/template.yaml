@@ -1,0 +1,30 @@
+apiVersion: dockilot.io/repository/v1
+id: esphome
+name: Esphome
+description: Smart Home Made Simple.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/esphome.svg
+tags:
+  - automation
+  - home
+  - smart
+  - assistant
+  - microcontroller
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: esphome (port 6052).
+      The policy of the host must allow: privileged containers; the network namespace of the host; the host path /etc/localtime.
+      Documentation: https://esphome.io/guides/getting_started_command_line/
+    variables:
+      - name: SERVICE_USER_ADMIN
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_ADMIN
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+    sha256: bda8f9f1d4a3ce7cf6eb670050c40e37ca9bbd1425f8ae6fb39d58b8430cbb9e

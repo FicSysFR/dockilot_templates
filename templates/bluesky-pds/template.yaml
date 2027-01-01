@@ -1,0 +1,43 @@
+apiVersion: dockilot.io/repository/v1
+id: bluesky-pds
+name: Bluesky PDS
+description: Bluesky PDS (Personal Data Server)
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/bluesky.svg
+tags:
+  - backend
+  - bluesky
+  - pds
+  - platform
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: pds (port 3000).
+      Documentation: https://github.com/bluesky-social/pds
+    variables:
+      - name: SERVICE_FQDN_PDS
+        description: Public domain alone, such as app.example.com
+        required: true
+      - name: SERVICE_HEX_64_JWTSECRET
+        description: "64 hexadecimal digits: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: hex:64
+      - name: SERVICE_PASSWORD_ADMIN
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: PDS_ADMIN_EMAIL
+        required: false
+      - name: SERVICE_HEX_64_ROTATIONKEY
+        description: "64 hexadecimal digits: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: hex:64
+      - name: PDS_EMAIL_FROM_ADDRESS
+        required: false
+      - name: PDS_EMAIL_SMTP_URL
+        required: false
+    sha256: 15dd5f3d0f143b04b4e4fc8933c96f5d05537e356894169e0153cfce465b4da0

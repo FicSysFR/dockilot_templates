@@ -1,0 +1,32 @@
+apiVersion: dockilot.io/repository/v1
+id: unstructured
+name: Unstructured
+description: Unstructured provides a platform and tools to ingest and process unstructured documents for Retrieval Augmented Generation (RAG) and model fine-tuning.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/unstructured.png
+tags:
+  - ai
+  - workflow
+  - orchestration
+  - data-pipeline
+  - python
+  - data
+  - machine-learning
+  - data-science
+  - nlp
+  - unstructured
+  - ocr
+  - data-extraction
+versions:
+  - version: 2026.11.17
+    compose: compose.yaml
+    releasedAt: 2026-11-17
+    notes: |-
+      Once deployed, give a domain to: unstructured (port 8000).
+      Documentation: https://github.com/Unstructured-IO/unstructured-api?tab=readme-ov-file#--general-pre-processing-pipeline-for-documents
+    variables:
+      - name: SERVICE_PASSWORD_APIKEY
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+    sha256: 3eeb122370c9f3cc43a17aa693fb660e785d84923b84f563135313cd8a8a97f2

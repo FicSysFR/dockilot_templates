@@ -1,0 +1,19 @@
+apiVersion: dockilot.io/repository/v1
+id: apprise-api
+name: Apprise API
+description: Push Notifications API
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/apprise.png
+tags:
+  - automation
+  - api
+  - apprise
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: apprise-api (port 8000).
+      The policy of the host must allow: the host path /apprise-api/config.
+      Documentation: https://docs.linuxserver.io/images/docker-apprise-api/
+    variables: []
+    sha256: 80843bd63ff23415d1a080465ba6da9b0d7121081e859a3c5ecdcc742b59a87b

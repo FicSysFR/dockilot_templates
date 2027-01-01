@@ -1,0 +1,28 @@
+apiVersion: dockilot.io/repository/v1
+id: neon-ws-proxy
+name: Neon Ws Proxy
+description: The database you love, on a serverless platform designed to help you build reliable and scalable applications faster.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/neon.svg
+tags:
+  - proxy
+  - neon
+  - postgresql
+versions:
+  - version: 2026.11.17
+    compose: compose.yaml
+    releasedAt: 2026-11-17
+    notes: |-
+      Once deployed, give a domain to: neon-proxy (port 80); neon-proxy (port 2112).
+      Coolify marks this template as outdated.
+      Documentation: https://neon.tech
+    variables:
+      - name: SERVICE_USER_POSTGRESQL
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_POSTGRESQL
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+    sha256: 4daf5b04754e473504d3412c6049dce32896fccf68e4465d072def636366b33c

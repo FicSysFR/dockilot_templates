@@ -1,0 +1,21 @@
+# Converted from https://github.com/coollabsio/coolify/blob/HEAD/templates/compose/sessy.yaml
+# Copyright of the authors of Coolify, under the Apache License 2.0. Changed for Dockilot.
+
+services:
+  sessy:
+    image: ghcr.io/marckohlbrugge/sessy:main
+    environment:
+      - SECRET_KEY_BASE=$SERVICE_HEX_64_SESSYSECRET
+      - HTTP_AUTH_USERNAME=$SERVICE_USER_SESSY
+      - HTTP_AUTH_PASSWORD=$SERVICE_PASSWORD_SESSY
+    volumes:
+      - sessy-data:/rails/storage
+    healthcheck:
+      test: [ "CMD-SHELL", "curl -sf http://127.0.0.1:80 || [ $? -eq 22 ]" ]
+      interval: 5s
+      timeout: 10s
+      retries: 10
+    restart: unless-stopped
+    stop_grace_period: 30s
+volumes:
+  sessy-data: {}

@@ -1,0 +1,28 @@
+apiVersion: dockilot.io/repository/v1
+id: nodebb
+name: Nodebb
+description: A next-generation discussion platform.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/nodebb.svg
+tags:
+  - messaging
+  - communication
+  - forums
+  - discussion
+versions:
+  - version: 2026.11.17
+    compose: compose.yaml
+    releasedAt: 2026-11-17
+    notes: |-
+      Once deployed, give a domain to: nodebb (port 4567).
+      Documentation: https://docs.nodebb.org/
+    variables:
+      - name: SERVICE_USER_POSTGRES
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_POSTGRES
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+    sha256: e6b128611ed1339205df55a8c4d9a2c1125a4f56c98efc5b9bab07b253f9abac

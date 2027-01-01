@@ -1,0 +1,34 @@
+apiVersion: dockilot.io/repository/v1
+id: wordpress-with-mysql
+name: WordPress with MySQL
+description: WordPress is open source software you can use to create a beautiful website, blog, or app.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/wordpress.svg
+tags:
+  - cms
+  - blog
+  - content
+  - management
+  - mysql
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: wordpress (port 80).
+      Documentation: https://wordpress.org
+    variables:
+      - name: SERVICE_USER_WORDPRESS
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_WORDPRESS
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_PASSWORD_ROOT
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+    sha256: a051e7eedd1170ce09db0cb1029ef782ec2a117cd5cede16372b22b7460a115e

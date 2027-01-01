@@ -1,0 +1,63 @@
+apiVersion: dockilot.io/repository/v1
+id: docmost
+name: Docmost
+description: Open-source collaborative wiki and documentation software
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/docmost.png
+tags:
+  - productivity
+  - documentation
+  - opensource
+  - wiki
+  - confluence
+  - knowledge-base
+  - notion
+  - realtime-collaboration
+  - notion-alternative
+versions:
+  - version: 2026.11.17
+    compose: compose.yaml
+    releasedAt: 2026-11-17
+    notes: |-
+      Once deployed, give a domain to: docmost (port 3000).
+      Documentation: https://docmost.com/docs/
+    variables:
+      - name: SERVICE_BASE64_APPKEY
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_URL_DOCMOST
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: SERVICE_USER_POSTGRES
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_POSTGRES
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: MAIL_DRIVER
+        required: true
+      - name: SMTP_HOST
+        required: false
+      - name: SMTP_PORT
+        required: false
+      - name: SMTP_USERNAME
+        required: false
+      - name: SMTP_PASSWORD
+        required: false
+        secret: true
+        generate: none
+      - name: SMTP_SECURE
+        required: false
+      - name: MAIL_FROM_ADDRESS
+        required: false
+      - name: MAIL_FROM_NAME
+        required: false
+      - name: POSTMARK_TOKEN
+        required: false
+        secret: true
+        generate: none
+    sha256: 13cae4c559a9abb4796dc37ebfe83646f336f60f15e63bd2e26b10404118ce75

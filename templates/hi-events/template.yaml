@@ -1,0 +1,73 @@
+apiVersion: dockilot.io/repository/v1
+id: hi-events
+name: Hi Events
+description: Open-source event management and ticketing platform.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/hi-events.svg
+tags:
+  - productivity
+  - events
+  - ticketing
+  - tickets
+  - booking
+  - conferences
+  - concerts
+  - event-management
+  - eventbrite
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: hi-events (port 80).
+      Documentation: https://hi.events/docs
+    variables:
+      - name: SERVICE_URL_HIEVENTS
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: STRIPE_PUBLIC_KEY
+        required: false
+      - name: SERVICE_REALBASE64_APPKEY
+        description: "32 random bytes in Base64: openssl rand -base64 32"
+        required: true
+        secret: true
+        generate: base64:32
+      - name: SERVICE_REALBASE64_JWTSECRET
+        description: "32 random bytes in Base64: openssl rand -base64 32"
+        required: true
+        secret: true
+        generate: base64:32
+      - name: APP_EMAIL_LOGO_URL
+        required: false
+      - name: APP_EMAIL_LOGO_LINK_URL
+        required: false
+      - name: SERVICE_USER_POSTGRES
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_POSTGRES
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_PASSWORD_REDIS
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: MAIL_HOST
+        required: false
+      - name: MAIL_USERNAME
+        required: false
+      - name: MAIL_PASSWORD
+        required: false
+        secret: true
+        generate: none
+      - name: STRIPE_SECRET_KEY
+        required: false
+        secret: true
+        generate: none
+      - name: STRIPE_WEBHOOK_SECRET
+        required: false
+        secret: true
+        generate: none
+    sha256: 0fd8ea346bebee6ff7ac4537a686001ac3b57fe2106f9e022abfac4f76a19305

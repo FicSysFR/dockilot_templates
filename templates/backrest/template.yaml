@@ -1,0 +1,20 @@
+apiVersion: dockilot.io/repository/v1
+id: backrest
+name: Backrest
+description: Backrest is a web UI and orchestrator for restic backup.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/backrest.svg
+tags:
+  - storage
+  - backup
+  - restic
+  - backrest
+  - recovery
+versions:
+  - version: 2026.11.26
+    compose: compose.yaml
+    releasedAt: 2026-11-26
+    notes: |-
+      Once deployed, give a domain to: backrest (port 9898).
+      Documentation: https://garethgeorge.github.io/backrest/
+    variables: []
+    sha256: e0f60eadd9d05550d15b2ffcf035c5284173adfcd80eab2cd87aaf4f0e479e31

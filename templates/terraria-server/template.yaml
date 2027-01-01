@@ -1,0 +1,20 @@
+apiVersion: dockilot.io/repository/v1
+id: terraria-server
+name: Terraria Server
+description: Docker multi-arch Image for Terraria Server.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/terraria.svg
+tags:
+  - games
+  - terraria
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: "Documentation: https://github.com/hexlo/terraria-server-docker"
+    variables:
+      - name: SERVICE_PASSWORD_TERRARIA
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+    sha256: 5704449fb17bc3f7fb10d20a6f034bd4dacf0f1252816514978c5fbc011a4f72

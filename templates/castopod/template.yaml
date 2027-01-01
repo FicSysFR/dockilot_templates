@@ -1,0 +1,45 @@
+apiVersion: dockilot.io/repository/v1
+id: castopod
+name: Castopod
+description: Castopod is a free & open-source hosting platform made for podcasters who want engage and interact with their audience.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/castopod.svg
+tags:
+  - media
+  - podcast
+  - audio
+  - video
+  - streaming
+  - hosting
+  - platform
+  - castopod
+versions:
+  - version: 2026.11.17
+    compose: compose.yaml
+    releasedAt: 2026-11-17
+    notes: |-
+      Once deployed, give a domain to: castopod (port 8080).
+      Documentation: https://docs.castopod.org/main/en/
+    variables:
+      - name: SERVICE_USER_MYSQL
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_MYSQL
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_URL_CASTOPOD
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: SERVICE_REALBASE64_64_SALT
+        description: '64 random bytes in Base64: openssl rand -base64 64 | tr -d "\n"'
+        required: true
+        secret: true
+        generate: base64:64
+      - name: SERVICE_PASSWORD_REDIS
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+    sha256: 2ef97cce1b1f80b14ae169efa604b50b812cd44721da409a31ebf94d42e10dce

@@ -1,0 +1,35 @@
+apiVersion: dockilot.io/repository/v1
+id: zipline
+name: Zipline
+description: A ShareX/file upload server that is easy to use, packed with features, and with an easy setup!
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/zipline.png
+tags:
+  - media
+  - zipline
+  - file-sharing
+  - upload
+  - sharing
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: zipline (port 3000).
+      Default credentials are "administrator" and "password". Change it at once.
+      Documentation: https://zipline.diced.sh/docs/config
+    variables:
+      - name: SERVICE_PASSWORD_64_ZIPLINE
+        description: "64 letters and digits, such as the output of: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: alphanumeric:64
+      - name: SERVICE_USER_POSTGRES
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_POSTGRES
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+    sha256: 7d8938edfe712d146818cffa12496f82ea47c598f5ec1e02b280bf436aed9bd3

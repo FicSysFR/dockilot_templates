@@ -1,0 +1,38 @@
+apiVersion: dockilot.io/repository/v1
+id: logto
+name: Logto
+description: A comprehensive identity solution covering both the front and backend, complete with pre-built infrastructure and enterprise-grade solutions.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/logto_dark.svg
+tags:
+  - auth
+  - logto
+  - identity
+  - login
+  - authentication
+  - oauth
+  - oidc
+  - openid
+versions:
+  - version: 2026.11.17
+    compose: compose.yaml
+    releasedAt: 2026-11-17
+    notes: |-
+      Once deployed, give a domain to: logto (port 3001, the address of LOGTO_ENDPOINT); logto (port 3002, the address of LOGTO_ADMIN_ENDPOINT).
+      Documentation: https://docs.logto.io/docs/tutorials/get-started/#logto-oss-self-hosted
+    variables:
+      - name: SERVICE_USER_POSTGRES
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_POSTGRES
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: LOGTO_ENDPOINT
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: LOGTO_ADMIN_ENDPOINT
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+    sha256: 5bdfa6b8eac0edb8b7e1f744f434de40256b867655a68149162de62892c65b8e

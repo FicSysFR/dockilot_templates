@@ -1,0 +1,29 @@
+# Converted from https://github.com/coollabsio/coolify/blob/HEAD/templates/compose/backrest.yaml
+# Copyright of the authors of Coolify, under the Apache License 2.0. Changed for Dockilot.
+
+services:
+  backrest:
+    image: ghcr.io/garethgeorge/backrest:v1.14.1-alpine
+    environment:
+      - TZ=${TZ:-UTC}
+    volumes:
+      - backrest-data:/data
+      - backrest-config:/config
+      - backrest-cache:/cache
+      - backrest-repos:/repos
+      # To back up host files, add a read-only bind mount, e.g. /path/on/host:/userdata:ro
+    healthcheck:
+      test: [ "CMD", "wget", "-q", "--spider", "http://127.0.0.1:9898/" ]
+      interval: 10s
+      timeout: 10s
+      retries: 10
+      start_period: 15s
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+    stop_grace_period: 30s
+volumes:
+  backrest-data: {}
+  backrest-config: {}
+  backrest-cache: {}
+  backrest-repos: {}

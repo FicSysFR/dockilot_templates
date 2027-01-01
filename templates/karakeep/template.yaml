@@ -1,0 +1,38 @@
+apiVersion: dockilot.io/repository/v1
+id: karakeep
+name: Karakeep
+description: A self-hostable bookmark-everything app (links, notes and images) with AI-based automatic tagging and full text search
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/karakeep.svg
+tags:
+  - productivity
+  - media
+  - read-it-later
+  - pocket-alternative
+  - omnivore-alternative
+  - instapaper-alternative
+versions:
+  - version: 2026.11.17
+    compose: compose.yaml
+    releasedAt: 2026-11-17
+    notes: |-
+      Once deployed, give a domain to: web (port 3000).
+      Documentation: https://docs.karakeep.app/
+    variables:
+      - name: SERVICE_URL_KARAKEEP
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: SERVICE_PASSWORD_KARAKEEPNEXTAUTH
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_PASSWORD_MEILI
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_OPENAI_API_KEY
+        required: false
+        secret: true
+        generate: none
+    sha256: d188e6c08cf1a137e297379a4c635a23488621c7cd1bb1116db32c2a4af26491

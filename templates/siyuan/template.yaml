@@ -1,0 +1,24 @@
+apiVersion: dockilot.io/repository/v1
+id: siyuan
+name: Siyuan
+description: A privacy-first, self-hosted, fully open source personal knowledge management software, written in typescript and golang.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/siyuan.svg
+tags:
+  - documentation
+  - note-taking
+  - markdown
+  - pkm
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: siyuan (port 6806).
+      Documentation: https://github.com/siyuan-note/siyuan
+    variables:
+      - name: SERVICE_PASSWORD_SIYUAN
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+    sha256: 934cca1e296f15b307a985d4fee3969709931cbfe6c9bb88988e0fc3124425e8

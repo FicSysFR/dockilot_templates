@@ -1,0 +1,14 @@
+# Converted from https://github.com/coollabsio/coolify/blob/HEAD/templates/compose/pocketbase.yaml
+# Copyright of the authors of Coolify, under the Apache License 2.0. Changed for Dockilot.
+
+services:
+  pocketbase:
+    image: ghcr.io/coollabsio/pocketbase:0.42.2
+    volumes:
+      - pocketbase-data:/app/pb_data
+      - pocketbase-hooks:/app/pb_hooks
+    restart: unless-stopped
+    stop_grace_period: 30s
+volumes:
+  pocketbase-data: {}
+  pocketbase-hooks: {}

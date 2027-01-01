@@ -1,0 +1,25 @@
+apiVersion: dockilot.io/repository/v1
+id: vikunja
+name: Vikunja
+description: The open-source, self-hostable to-do app. Organize everything, on all platforms.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/vikunja.svg
+tags:
+  - productivity
+  - todo
+versions:
+  - version: 2026.11.20
+    compose: compose.yaml
+    releasedAt: 2026-11-20
+    notes: |-
+      Once deployed, give a domain to: vikunja (port 3456).
+      Documentation: https://vikunja.io
+    variables:
+      - name: SERVICE_URL_VIKUNJA
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: SERVICE_PASSWORD_JWTSECRET
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+    sha256: c4ac00f67553bdb070f32b27bd48653744565c1fd65a97639ac1b6a9da6ee575

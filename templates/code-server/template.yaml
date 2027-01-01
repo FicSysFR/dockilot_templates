@@ -1,0 +1,30 @@
+apiVersion: dockilot.io/repository/v1
+id: code-server
+name: Code Server
+description: Code-Server is a web-based code editor that enables remote coding and collaboration from any device, anywhere.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/code-server.svg
+tags:
+  - devtools
+  - code
+  - editor
+  - remote
+  - collaboration
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: code-server (port 8443).
+      Documentation: https://coder.com/docs/code-server/latest
+    variables:
+      - name: SERVICE_PASSWORD_64_PASSWORDCODESERVER
+        description: "64 letters and digits, such as the output of: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: alphanumeric:64
+      - name: SERVICE_PASSWORD_SUDOCODESERVER
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+    sha256: 78c889f9631819435aac8972d9e2a2e6b18931e2e6a034e8148ecd2bdc92129d

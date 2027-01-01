@@ -1,0 +1,18 @@
+# Converted from https://github.com/coollabsio/coolify/blob/HEAD/templates/compose/excalidraw.yaml
+# Copyright of the authors of Coolify, under the Apache License 2.0. Changed for Dockilot.
+
+services:
+  excalidraw:
+    image: excalidraw/excalidraw:latest
+    healthcheck:
+      test:
+        - CMD
+        - wget
+        - '--spider'
+        - '--quiet'
+        - 'http://localhost'
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+    stop_grace_period: 30s

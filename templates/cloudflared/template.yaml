@@ -1,0 +1,20 @@
+apiVersion: dockilot.io/repository/v1
+id: cloudflared
+name: Cloudflared
+description: Client for Cloudflare Tunnel, a daemon that exposes private services through the Cloudflare edge.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/cloudflared.svg
+tags:
+  - proxy
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      The policy of the host must allow: the network namespace of the host.
+      Documentation: https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/
+    variables:
+      - name: CLOUDFLARE_TUNNEL_TOKEN
+        required: false
+        secret: true
+        generate: none
+    sha256: 7c530e29f9b79311ff157a4071edadb048f953a7f18a4d55bee73b0cbc888ecc

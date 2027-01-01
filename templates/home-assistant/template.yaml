@@ -1,0 +1,25 @@
+apiVersion: dockilot.io/repository/v1
+id: home-assistant
+name: Home Assistant
+description: Open source home automation that puts local control and privacy first.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/home-assistant.svg
+tags:
+  - automation
+  - home-automation
+  - iot
+  - smart-home
+  - domotics
+  - mqtt
+  - zigbee
+  - zwave
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: homeassistant (port 8123).
+      Change these files in the Compose file only, as they are written again with each container: /config/configuration.yaml.
+      The policy of the host must allow: privileged containers; the host path /run/dbus.
+      Documentation: https://www.home-assistant.io/installation/linux#docker-compose
+    variables: []
+    sha256: 2b2784053778c62a4486dd152507427f023dda5858d0a10a74586becfc8e162d

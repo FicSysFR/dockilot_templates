@@ -1,0 +1,22 @@
+apiVersion: dockilot.io/repository/v1
+id: slash
+name: Slash
+description: An open source, self-hosted links shortener and sharing platform.
+tags:
+  - productivity
+  - links
+  - shortener
+  - sharing
+  - url
+  - short
+  - link
+versions:
+  - version: 2026.11.17
+    compose: compose.yaml
+    releasedAt: 2026-11-17
+    notes: |-
+      Once deployed, give a domain to: slash (port 5231).
+      Coolify marks this template as outdated.
+      Documentation: https://github.com/yourselfhosted/slash
+    variables: []
+    sha256: 53b24732075a70d7a647c994b9d59480db1fc04ce58475f21dc5359e547d88c1

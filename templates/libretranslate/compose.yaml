@@ -1,0 +1,20 @@
+# Converted from https://github.com/coollabsio/coolify/blob/HEAD/templates/compose/libretranslate.yaml
+# Copyright of the authors of Coolify, under the Apache License 2.0. Changed for Dockilot.
+
+services:
+  libretranslate:
+    image: "libretranslate/libretranslate:v1.9.6"
+    environment:
+      - LT_SSL=${LT_SSL:-true}
+      - LT_UPDATE_MODELS=${LT_UPDATE_MODELS:-true}
+      - LT_LOAD_ONLY=${LT_LOAD_ONLY:-en,es,fr,de,ja}
+    volumes:
+      - libretranslate-api-keys:/app/db
+      - libretranslate-models:/home/libretranslate/.local
+    healthcheck:
+      test: [ "CMD-SHELL", "./venv/bin/python scripts/healthcheck.py" ]
+    restart: unless-stopped
+    stop_grace_period: 30s
+volumes:
+  libretranslate-api-keys: {}
+  libretranslate-models: {}

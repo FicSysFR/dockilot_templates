@@ -1,0 +1,40 @@
+apiVersion: dockilot.io/repository/v1
+id: owlee
+name: Owlee
+description: Self-hosted monitoring with uptime checks, status pages, incidents, error tracking, and web analytics in one app.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/owlee.svg
+tags:
+  - monitoring
+  - uptime
+  - status page
+  - incidents
+  - error tracking
+  - analytics
+  - opentelemetry
+versions:
+  - version: 2026.12.16
+    compose: compose.yaml
+    releasedAt: 2026-12-16
+    notes: |-
+      Once deployed, give a domain to: owlee (port 8080).
+      Documentation: https://github.com/coollabsio/owlee/blob/main/docs/install.md
+    variables:
+      - name: SERVICE_URL_OWLEE
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: SERVICE_REALBASE64_32_OWLEE
+        description: "32 random bytes in Base64: openssl rand -base64 32"
+        required: true
+        secret: true
+        generate: base64:32
+      - name: OWLEE_SMTP_HOST
+        required: false
+      - name: OWLEE_SMTP_USERNAME
+        required: false
+      - name: OWLEE_SMTP_PASSWORD
+        required: false
+        secret: true
+        generate: none
+      - name: OWLEE_SMTP_FROM
+        required: false
+    sha256: c07d342360771f7661b1fe1d8e5a36cbd515840935632bffe6dbe655cbaa92a0

@@ -1,0 +1,20 @@
+apiVersion: dockilot.io/repository/v1
+id: readeck
+name: Readeck
+description: Simple web application that lets you save the precious readable content of web pages you like and want to keep forever.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/readeck.svg
+tags:
+  - productivity
+  - read-it-later
+  - pocket-alternative
+  - omnivore-alternative
+  - instapaper-alternative
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: readeck (port 8000).
+      Documentation: https://readeck.org/en/docs/
+    variables: []
+    sha256: 603a8c6b958d6ded96c7a6a7f9328e1b713c47711da81e380a3c8a59ceab2d52

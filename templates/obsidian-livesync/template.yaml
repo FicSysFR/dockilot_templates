@@ -1,0 +1,35 @@
+apiVersion: dockilot.io/repository/v1
+id: obsidian-livesync
+name: Obsidian Livesync
+description: Self-hosted sync backend for Obsidian LiveSync plugin using CouchDB
+tags:
+  - storage
+  - obsidian
+  - couchdb
+  - sync
+  - notes
+  - markdown
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: couchdb (port 5984).
+      Documentation: https://github.com/vrtmrz/obsidian-livesync/blob/main/docs/setup_own_server.md
+    variables:
+      - name: SERVICE_USER_COUCHDB
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_64_COUCHDB
+        description: "64 letters and digits, such as the output of: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: alphanumeric:64
+      - name: MAX_DOCUMENT_SIZE
+        description: "Max size of a single document (bytes). Default: 50MB."
+        required: false
+      - name: MAX_HTTP_REQUEST_SIZE
+        description: "Max HTTP request size (bytes). Should be slightly above MAX_DOCUMENT_SIZE to allow multipart overhead. Raise only if you attach very large files to your notes. Default: 64MB."
+        required: false
+    sha256: d1d393043719599c96c44ed0eb96ab2ba6bfe4f24e2dd6c5100f0573096ca25d

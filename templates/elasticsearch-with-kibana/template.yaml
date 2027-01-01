@@ -1,0 +1,66 @@
+apiVersion: dockilot.io/repository/v1
+id: elasticsearch-with-kibana
+name: Elasticsearch with Kibana
+description: Elastic + Kibana is a Free and Open Source Search, Monitoring, and Visualization Stack
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/elasticsearch.svg
+tags:
+  - monitoring
+  - elastic
+  - kibana
+  - elasticsearch
+  - search
+  - visualization
+  - logging
+  - observability
+  - analytics
+  - stack
+  - devops
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: kibana (port 5601).
+      The policy of the host must allow: the host path /etc/localtime.
+      Documentation: https://www.elastic.co/docs/deploy-manage/deploy/self-managed/install-kibana-with-docker
+    variables:
+      - name: SERVICE_PASSWORD_ELASTICSEARCH
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_PASSWORD_KIBANA
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: ELASTICSEARCH_SERVICEACCOUNTTOKEN
+        description: Kibana authenticates to Elasticsearch using this service token
+        required: false
+        secret: true
+        generate: none
+      - name: SERVICE_FQDN_KIBANA
+        description: Public domain alone, such as app.example.com
+        required: true
+      - name: SERVICE_URL_KIBANA
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: SERVICE_PASSWORD_XPACKSECURITY
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_PASSWORD_XPACKREPORTING
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_PASSWORD_XPACKENCRYPTEDSAVEDOBJECTS
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: TELEMETRY_OPTIN
+        description: Disable telemetry by default (opt-in only)
+        required: false
+    sha256: bc08a3550a25295ae627cfeb6dbab91fe0cb632b86e7da84ce3228a01b185876

@@ -1,0 +1,38 @@
+apiVersion: dockilot.io/repository/v1
+id: healthchecks
+name: Healthchecks
+description: Healthchecks is a cron job monitoring service. It listens for HTTP requests and email messages from your cron jobs and scheduled tasks.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/healthchecks.webp
+tags:
+  - monitoring
+  - status
+  - performance
+  - web
+  - services
+  - applications
+  - real-time
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: healthchecks (port 8000).
+      Documentation: https://healthchecks.io/docs
+    variables:
+      - name: SERVICE_PASSWORD_64_HEALTHCHECKS
+        description: "64 letters and digits, such as the output of: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: alphanumeric:64
+      - name: SECRET_KEY
+        required: false
+        secret: true
+        generate: none
+      - name: SERVICE_URL_HEALTHCHECKS
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: EMAIL_HOST_PASSWORD
+        required: false
+        secret: true
+        generate: none
+    sha256: 5b28c464acff21b28cae8eb6a91bb170ad63777711a8221a6c5c8cb739c5904a

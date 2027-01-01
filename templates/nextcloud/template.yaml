@@ -1,0 +1,21 @@
+apiVersion: dockilot.io/repository/v1
+id: nextcloud
+name: Nextcloud
+description: NextCloud is a self-hosted, open-source platform that provides file storage, collaboration, and communication tools for seamless data management.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/nextcloud.svg
+tags:
+  - storage
+  - cloud
+  - collaboration
+  - communication
+  - filestorage
+  - data
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: nextcloud (port 80).
+      Documentation: https://docs.nextcloud.com
+    variables: []
+    sha256: ecf39c795af252d0b36117b8e4cf8af322ed1aec9935f1951f8c1ca3b6d41d6e

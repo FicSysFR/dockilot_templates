@@ -1,0 +1,22 @@
+apiVersion: dockilot.io/repository/v1
+id: glance
+name: Glance
+description: A self-hosted dashboard that puts all your feeds in one place.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/glance.png
+tags:
+  - productivity
+  - dashboard
+  - server
+  - applications
+  - interface
+  - rrss
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: glance (port 8080).
+      Change these files in the Compose file only, as they are written again with each container: /app/config/glance.yml.
+      Documentation: https://github.com/glanceapp/glance
+    variables: []
+    sha256: 1195276a63d6b0e66788e827aad1637eeefc49a4a3e80c7165b75b9b2f724488

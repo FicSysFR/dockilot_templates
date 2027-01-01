@@ -1,0 +1,32 @@
+apiVersion: dockilot.io/repository/v1
+id: redmine
+name: Redmine
+description: Redmine is a flexible project management web application.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/redmine.svg
+tags:
+  - productivity
+  - redmine
+  - project management
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: redmine (port 3000).
+      Documentation: https://www.redmine.org/
+    variables:
+      - name: SERVICE_PASSWORD_64_REDMINE
+        description: "64 letters and digits, such as the output of: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: alphanumeric:64
+      - name: SERVICE_USER_POSTGRES
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_64_POSTGRES
+        description: "64 letters and digits, such as the output of: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: alphanumeric:64
+    sha256: 49252c3e53d519be1c3919e84b243c13f7cdb80988d672a41dd770a8c3413d2c

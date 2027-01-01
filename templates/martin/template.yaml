@@ -1,0 +1,32 @@
+apiVersion: dockilot.io/repository/v1
+id: martin
+name: Martin
+description: Martin is a tile server able to generate and serve vector tiles on the fly from large PostGIS databases, PMTiles (local or remote), and MBTiles files, allowing multiple tile sources to be dynamically combined into one.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/martin.png
+tags:
+  - backend
+  - postgis
+  - vector
+  - tiles
+versions:
+  - version: 2026.12.29
+    compose: compose.yaml
+    releasedAt: 2026-12-29
+    notes: |-
+      Once deployed, give a domain to: martin (port 3000).
+      Coolify marks this template as outdated.
+      Documentation: https://maplibre.org/martin/
+    variables:
+      - name: SERVICE_URL_MARTIN
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: SERVICE_USER_POSTGRES
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_POSTGRES
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+    sha256: 81c34b4bed2de5ea3d829cd5d0beb1c2f918d8872aa49fc238e7db0f1211b048

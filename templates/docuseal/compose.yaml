@@ -1,0 +1,19 @@
+# Converted from https://github.com/coollabsio/coolify/blob/HEAD/templates/compose/docuseal.yaml
+# Copyright of the authors of Coolify, under the Apache License 2.0. Changed for Dockilot.
+
+services:
+  docuseal:
+    image: docuseal/docuseal:3.3.6
+    environment:
+      - HOST=${SERVICE_URL_DOCUSEAL}
+    volumes:
+      - docuseal-data:/data
+    healthcheck:
+      test: [ "CMD", "wget", "-q", "--spider", "http://127.0.0.1:3000" ]
+      interval: 5s
+      timeout: 20s
+      retries: 10
+    restart: unless-stopped
+    stop_grace_period: 30s
+volumes:
+  docuseal-data: {}

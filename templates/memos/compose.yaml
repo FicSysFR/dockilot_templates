@@ -1,0 +1,12 @@
+# Converted from https://github.com/coollabsio/coolify/blob/HEAD/templates/compose/memos.yaml
+# Copyright of the authors of Coolify, under the Apache License 2.0. Changed for Dockilot.
+
+services:
+  memos:
+    image: neosmemo/memos:26.11.0
+    volumes:
+      - memos:/var/opt/memos
+    restart: unless-stopped
+    stop_grace_period: 30s
+volumes:
+  memos: {}

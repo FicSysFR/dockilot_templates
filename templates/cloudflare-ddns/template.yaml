@@ -1,0 +1,24 @@
+apiVersion: dockilot.io/repository/v1
+id: cloudflare-ddns
+name: Cloudflare Ddns
+description: A small, feature-rich, and robust Cloudflare DDNS updater.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/cloudflare-ddns.svg
+tags:
+  - automation
+  - cloud
+  - ddns
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      The policy of the host must allow: the network namespace of the host.
+      Documentation: https://github.com/favonia/cloudflare-ddns
+    variables:
+      - name: CLOUDFLARE_API_TOKEN
+        required: true
+        secret: true
+        generate: none
+      - name: DOMAINS
+        required: true
+    sha256: 15696b96397bf0367a2d0d0f4d41c51b61d84e64b8f23d60b5e87940e9cdf05c

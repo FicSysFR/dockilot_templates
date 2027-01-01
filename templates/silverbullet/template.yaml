@@ -1,0 +1,28 @@
+apiVersion: dockilot.io/repository/v1
+id: silverbullet
+name: Silverbullet
+description: SilverBullet is a tool to develop, organize, and structure your personal knowledge and to make it universally accessible across all your devices.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/silverbullet.png
+tags:
+  - productivity
+  - note-taking
+  - markdown
+  - pkm
+versions:
+  - version: 2026.12.29
+    compose: compose.yaml
+    releasedAt: 2026-12-29
+    notes: |-
+      Once deployed, give a domain to: silverbullet (port 3000).
+      Documentation: https://docs.silverbullet.md
+    variables:
+      - name: SERVICE_USER_SILVERBULLET
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_SILVERBULLET
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+    sha256: 609467a36859f693482ed2fac59f89dd0433a79f8cd273eb2d0d6da7fd40ef49

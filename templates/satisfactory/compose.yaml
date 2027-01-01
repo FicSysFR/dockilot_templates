@@ -1,0 +1,33 @@
+# Converted from https://github.com/coollabsio/coolify/blob/HEAD/templates/compose/satisfactory.yaml
+# Copyright of the authors of Coolify, under the Apache License 2.0. Changed for Dockilot.
+
+services:
+  satisfactory-server:
+    image: wolveix/satisfactory-server:v1.9.11
+    ports:
+      - ${SERVER_GAME_PORT:-7777}:7777/tcp
+      - ${SERVER_GAME_PORT:-7777}:7777/udp
+      - ${SERVER_MESSAGING_PORT:-8888}:8888/tcp
+    volumes:
+      - satisfactory-server:/config
+    environment:
+      - AUTOSAVENUM=${AUTOSAVE_NUM:-5}
+      - DEBUG=${DEBUG:-false}
+      - DISABLESEASONALEVENTS=${DISABLE_SEASONAL_EVENTS:-false}
+      - LOG=${LOG:-false}
+      - MAXOBJECTS=${MAX_OBJECTS:?}
+      - MAXPLAYERS=${MAX_PLAYERS:?}
+      - MAXTICKRATE=${MAX_TICK_RATE:-30}
+      - MULTIHOME=${MULTI_HOME:-::}
+      - PGID=${PGID:?}
+      - PUID=${PUID:?}
+      - SERVERGAMEPORT=${SERVER_GAME_PORT:-7777}
+      - SERVERMESSAGINGPORT=${SERVER_MESSAGING_PORT:-8888}
+      - SERVERSTREAMING=${SERVER_STREAMING:-true}
+      - SKIPUPDATE=${SKIP_UPDATE:-false}
+      - STEAMBETA=${STEAM_BETA:-false}
+      - TIMEOUT=${TIMEOUT:-30}
+    restart: unless-stopped
+    stop_grace_period: 30s
+volumes:
+  satisfactory-server: {}

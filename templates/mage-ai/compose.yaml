@@ -1,0 +1,29 @@
+# Converted from https://github.com/coollabsio/coolify/blob/HEAD/templates/compose/mage-ai.yaml
+# Copyright of the authors of Coolify, under the Apache License 2.0. Changed for Dockilot.
+
+services:
+  mage-ai:
+    image: 'mageai/mageai:0.9.80'
+    command: 'mage start default_project'
+    environment:
+      - PROJECT_NAME=default_project
+      - USER_CODE_PATH=/home/src/default_project
+      - ENV=production
+    volumes:
+      - 'mageai_data:/home/src/'
+    restart: unless-stopped
+    healthcheck:
+      test:
+        - CMD
+        - curl
+        - '-s'
+        - '-f'
+        - '-o'
+        - /dev/null
+        - 'http://127.0.0.1:6789'
+      interval: 30s
+      timeout: 10s
+      retries: 5
+    stop_grace_period: 30s
+volumes:
+  mageai_data: {}

@@ -1,0 +1,104 @@
+apiVersion: dockilot.io/repository/v1
+id: langfuse
+name: Langfuse
+description: Langfuse is an open-source LLM engineering platform that helps teams collaboratively debug, analyze, and iterate on their LLM applications.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/langfuse.svg
+tags:
+  - ai
+  - qdrant
+  - weaviate
+  - langchain
+  - openai
+  - gpt
+  - llm
+  - lmops
+  - langfuse
+  - llmops
+  - tracing
+  - observation
+  - metrics
+versions:
+  - version: 2026.12.14
+    compose: compose.yaml
+    releasedAt: 2026-12-14
+    notes: |-
+      Once deployed, give a domain to: langfuse (port 3000).
+      Documentation: https://langfuse.com/docs
+    variables:
+      - name: SERVICE_URL_LANGFUSE
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: SERVICE_USER_POSTGRES
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_POSTGRES
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_PASSWORD_SALT
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_HEX_64_ENCRYPTIONKEY
+        description: "64 hexadecimal digits: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: hex:64
+      - name: SERVICE_USER_CLICKHOUSE
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_CLICKHOUSE
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: LANGFUSE_S3_EVENT_UPLOAD_ACCESS_KEY_ID
+        required: false
+      - name: LANGFUSE_S3_EVENT_UPLOAD_SECRET_ACCESS_KEY
+        required: false
+        secret: true
+        generate: none
+      - name: LANGFUSE_S3_EVENT_UPLOAD_ENDPOINT
+        required: false
+      - name: LANGFUSE_S3_MEDIA_UPLOAD_ACCESS_KEY_ID
+        required: false
+      - name: LANGFUSE_S3_MEDIA_UPLOAD_SECRET_ACCESS_KEY
+        required: false
+        secret: true
+        generate: none
+      - name: LANGFUSE_S3_MEDIA_UPLOAD_ENDPOINT
+        required: false
+      - name: LANGFUSE_S3_BATCH_EXPORT_ENDPOINT
+        required: false
+      - name: LANGFUSE_S3_BATCH_EXPORT_EXTERNAL_ENDPOINT
+        required: false
+      - name: LANGFUSE_S3_BATCH_EXPORT_ACCESS_KEY_ID
+        required: false
+      - name: LANGFUSE_S3_BATCH_EXPORT_SECRET_ACCESS_KEY
+        required: false
+        secret: true
+        generate: none
+      - name: SERVICE_PASSWORD_REDIS
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_BASE64_NEXTAUTHSECRET
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_USER_LANGFUSE
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_LANGFUSE
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+    sha256: 0c68bb394806b22b387359e074d0642c3f0cc07a7322d25575be884c5cb7e235

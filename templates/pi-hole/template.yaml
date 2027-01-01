@@ -1,0 +1,27 @@
+apiVersion: dockilot.io/repository/v1
+id: pi-hole
+name: Pi Hole
+description: Network-wide Ad Blocking
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/pihole.svg
+tags:
+  - proxy
+  - ad-block
+  - dns
+  - sinkhole
+  - ntp
+  - dhcp
+versions:
+  - version: 2026.11.28
+    compose: compose.yaml
+    releasedAt: 2026-11-28
+    notes: |-
+      Once deployed, give a domain to: pihole (port 80).
+      The policy of the host must allow: the capability NET_ADMIN, as good as root; the capability SYS_TIME.
+      Documentation: https://pi-hole.net/
+    variables:
+      - name: SERVICE_PASSWORD_PIHOLE
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+    sha256: 23de1da4615aba2f1bb51b53c01091d97a2c7b02aeea7bad8db0147b1d4c6d9b

@@ -1,0 +1,88 @@
+apiVersion: dockilot.io/repository/v1
+id: ente-photos-with-s3
+name: Ente Photos with S3
+description: Ente Photos is a fully open source, End to End Encrypted alternative to Google Photos and Apple Photos.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/ente-photos.svg
+tags:
+  - media
+  - photos
+  - gallery
+  - backup
+  - encryption
+  - privacy
+  - self-hosted
+  - google-photos
+  - alternative
+versions:
+  - version: 2026.11.3
+    compose: compose.yaml
+    releasedAt: 2026-11-03
+    notes: |-
+      Once deployed, give a domain to: museum (port 8080, the address of SERVICE_URL_MUSEUM); web (port 3000, the address of SERVICE_URL_WEB); albums (port 3002, the address of SERVICE_URL_ALBUMS); minio (port 9000, the address of MINIO_SERVER_URL); minio (port 9001, the address of MINIO_BROWSER_REDIRECT_URL).
+      Documentation: https://help.ente.io/self-hosting/installation/compose
+    variables:
+      - name: SERVICE_USER_POSTGRES
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_POSTGRES
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_URL_ALBUMS
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: SERVICE_USER_MINIO
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_MINIO
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: MINIO_SERVER_URL
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: SERVICE_REALBASE64_ENCRYPTION
+        description: "32 random bytes in Base64: openssl rand -base64 32"
+        required: true
+        secret: true
+        generate: base64:32
+      - name: SERVICE_REALBASE64_64_HASH
+        description: '64 random bytes in Base64: openssl rand -base64 64 | tr -d "\n"'
+        required: true
+        secret: true
+        generate: base64:64
+      - name: SERVICE_PASSWORD_64_JWT
+        description: "64 letters and digits, such as the output of: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: alphanumeric:64
+      - name: ENTE_SMTP_HOST
+        required: false
+      - name: ENTE_SMTP_PORT
+        required: false
+      - name: ENTE_SMTP_USERNAME
+        required: false
+      - name: ENTE_SMTP_PASSWORD
+        required: false
+        secret: true
+        generate: none
+      - name: ENTE_SMTP_EMAIL
+        required: false
+      - name: ENTE_SMTP_SENDER_NAME
+        required: false
+      - name: ENTE_SMTP_ENCRYPTION
+        required: false
+      - name: SERVICE_URL_MUSEUM
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: SERVICE_URL_WEB
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: MINIO_BROWSER_REDIRECT_URL
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+    sha256: f611c8c6f252c6682a13dc528fc9f93f26e5c58b4d40398aa75ef4f92b2b080b

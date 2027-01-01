@@ -1,0 +1,26 @@
+# Converted from https://github.com/coollabsio/coolify/blob/HEAD/templates/compose/gitea.yaml
+# Copyright of the authors of Coolify, under the Apache License 2.0. Changed for Dockilot.
+
+services:
+  gitea:
+    image: gitea/gitea:28.4.0
+    environment:
+      - USER_UID=1000
+      - USER_GID=1000
+    ports:
+      - 22222:22
+    volumes:
+      - gitea-data:/data
+      - gitea-timezone:/etc/timezone:ro
+      - gitea-localtime:/etc/localtime:ro
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://127.0.0.1:3000" ]
+      interval: 2s
+      timeout: 10s
+      retries: 15
+    restart: unless-stopped
+    stop_grace_period: 30s
+volumes:
+  gitea-data: {}
+  gitea-timezone: {}
+  gitea-localtime: {}

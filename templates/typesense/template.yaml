@@ -1,0 +1,23 @@
+apiVersion: dockilot.io/repository/v1
+id: typesense
+name: Typesense
+description: Cutting-edge, in-memory search engine for mere mortals. Knowledge of rocket science optional.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/typesense.png
+tags:
+  - search
+  - search-engine
+  - search-api
+  - elasticsearch-alternative
+versions:
+  - version: 2026.11.17
+    compose: compose.yaml
+    releasedAt: 2026-11-17
+    notes: |-
+      Once deployed, give a domain to: typesense (port 8108).
+      Documentation: https://typesense.org/docs
+    variables:
+      - name: TYPESENSE_API_KEY
+        required: true
+        secret: true
+        generate: none
+    sha256: 5fd9a5fbbea31463de29096e9faf5bc7a982c11377b4bb8ddef80dff1a8ac5a0

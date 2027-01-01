@@ -1,0 +1,21 @@
+apiVersion: dockilot.io/repository/v1
+id: radarr
+name: Radarr
+description: Radarr⁠ - A fork of Sonarr to work with movies à la Couchpotato.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/radarr.svg
+tags:
+  - media
+  - server
+  - movies
+versions:
+  - version: 2026.11.17
+    compose: compose.yaml
+    releasedAt: 2026-11-17
+    notes: |-
+      Once deployed, give a domain to: radarr (port 7878).
+      Documentation: https://hub.docker.com/r/linuxserver/radarr
+    variables:
+      - name: SERVICE_URL_RADARR
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+    sha256: 406d1d35f5879b7b60ff07fe4093f89bb79b17ed8b58962b6642e22777fa461d

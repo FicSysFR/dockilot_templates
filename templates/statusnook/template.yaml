@@ -1,0 +1,27 @@
+apiVersion: dockilot.io/repository/v1
+id: statusnook
+name: Statusnook
+description: Effortlessly deploy a status page and start monitoring endpoints in minutes
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/statusnook.svg
+tags:
+  - monitoring
+  - go
+  - html
+  - sqlite
+  - self
+  - hosted
+  - status
+  - page
+  - htmx
+  - smtp
+  - slack
+versions:
+  - version: 2026.11.17
+    compose: compose.yaml
+    releasedAt: 2026-11-17
+    notes: |-
+      Once deployed, give a domain to: statusnook (port 8000).
+      Coolify marks this template as outdated.
+      Documentation: https://statusnook.com
+    variables: []
+    sha256: e8f5b371c812f5fbd892f64eff9723efb4b23799c3f9d26313d670e63e8a5b8e

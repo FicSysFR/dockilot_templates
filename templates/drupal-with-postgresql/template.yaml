@@ -1,0 +1,25 @@
+apiVersion: dockilot.io/repository/v1
+id: drupal-with-postgresql
+name: Drupal with PostgreSQL
+description: Drupal is a free and open-source web content management system written in PHP and distributed under the GNU General Public License.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/drupal.svg
+tags:
+  - cms
+  - blog
+  - content
+  - management
+  - postgresql
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: drupal (port 80).
+      Documentation: https://www.drupal.org/about
+    variables:
+      - name: SERVICE_PASSWORD_POSTGRES
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+    sha256: 1354ae69a1b73d3ad3b245b6a3240bfc80c8e1e2fa629062f9f27c3c93f80170

@@ -1,0 +1,18 @@
+apiVersion: dockilot.io/repository/v1
+id: libretranslate
+name: Libretranslate
+description: Free and open-source machine translation API, entirely self-hosted.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/libretranslate.svg
+tags:
+  - ai
+  - translate
+  - api
+versions:
+  - version: 2026.11.17
+    compose: compose.yaml
+    releasedAt: 2026-11-17
+    notes: |-
+      Once deployed, give a domain to: libretranslate (port 5000).
+      Documentation: https://libretranslate.com/docs/
+    variables: []
+    sha256: a85bd27943daaf013907d29fea805fa8612acc1660f43438e98a63a08e7f45fc

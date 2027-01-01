@@ -1,0 +1,24 @@
+apiVersion: dockilot.io/repository/v1
+id: executor
+name: Executor
+description: Self-hosted AI agent integrations and code execution server.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/executor.png
+tags:
+  - development
+  - executor
+  - ai
+  - agents
+  - mcp
+  - automation
+versions:
+  - version: 2026.12.29
+    compose: compose.yaml
+    releasedAt: 2026-12-29
+    notes: |-
+      Once deployed, give a domain to: executor (port 4788).
+      Documentation: https://executor.sh/docs/run/self-host
+    variables:
+      - name: SERVICE_URL_EXECUTOR
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+    sha256: 9c90beb971e0a5a1ea1789a4984840713a2f663a499bc972bcc2602ca0378a74

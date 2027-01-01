@@ -1,0 +1,42 @@
+apiVersion: dockilot.io/repository/v1
+id: langflow
+name: Langflow
+description: Langflow is an open-source, Python-based, customizable framework for building AI applications.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/langflow.svg
+tags:
+  - ai
+  - langflow
+  - openai
+  - gpt
+  - llm
+  - workflow
+  - automation
+  - open source
+  - low code
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: langflow (port 7860).
+      Documentation: https://docs.langflow.org
+    variables:
+      - name: SERVICE_USER_LANGFLOW
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_LANGFLOW
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_USER_POSTGRES
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_POSTGRES
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+    sha256: 12d982dbe35b26fe122f64745b38d2f4d4fe3e7db4da09c4f8e44c3c9a322b4f

@@ -1,0 +1,18 @@
+apiVersion: dockilot.io/repository/v1
+id: glances
+name: Glances
+description: An Eye on your system
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/glances.png
+tags:
+  - monitoring
+  - monitoring tool python cross platform
+versions:
+  - version: 2026.11.17
+    compose: compose.yaml
+    releasedAt: 2026-11-17
+    notes: |-
+      Once deployed, give a domain to: glances (port 61208).
+      The policy of the host must allow: privileged containers; the PID namespace of the host; the socket /var/run/docker.sock; the socket /run/user/1000/podman/podman.sock.
+      Documentation: https://nicolargo.github.io/glances/
+    variables: []
+    sha256: 903cd517fdcc7a5a4793b2ae8c57625883cfe5253bb7e817cad6f63a478591eb

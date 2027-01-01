@@ -1,0 +1,77 @@
+apiVersion: dockilot.io/repository/v1
+id: documenso
+name: Documenso
+description: Document signing, finally open source
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/documenso.png
+tags:
+  - productivity
+  - signing
+  - opensource
+  - document
+  - pdf
+  - e-signature
+  - digital-signature
+  - document-signing
+  - pdf-signing
+  - docusign
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: documenso (port 3000).
+      Documentation: https://docs.documenso.com/
+    variables:
+      - name: SERVICE_URL_DOCUMENSO
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: SERVICE_BASE64_AUTHSECRET
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_BASE64_ENCRYPTIONKEY
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_BASE64_SECONDARYENCRYPTIONKEY
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: NEXT_PRIVATE_RESEND_API_KEY
+        required: false
+        secret: true
+        generate: none
+      - name: NEXT_PRIVATE_SMTP_TRANSPORT
+        required: false
+      - name: NEXT_PRIVATE_SMTP_HOST
+        required: false
+      - name: NEXT_PRIVATE_SMTP_PORT
+        required: false
+      - name: NEXT_PRIVATE_SMTP_USERNAME
+        required: false
+      - name: NEXT_PRIVATE_SMTP_PASSWORD
+        required: false
+        secret: true
+        generate: none
+      - name: NEXT_PRIVATE_SMTP_FROM_NAME
+        required: false
+      - name: NEXT_PRIVATE_SMTP_FROM_ADDRESS
+        required: false
+      - name: SERVICE_USER_POSTGRES
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_POSTGRES
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_PASSWORD_DOCUMENSO
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+    sha256: d0f00a2f2d78fdcf3357a53e7aa923b6dd36e84fa172e473c8d11fbf1d405959

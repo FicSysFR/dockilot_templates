@@ -1,0 +1,19 @@
+apiVersion: dockilot.io/repository/v1
+id: whoogle
+name: Whoogle
+description: Whoogle is a self-hosted, privacy-focused search engine front-end for accessing Google search results without tracking and data collection.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/whoogle.png
+tags:
+  - search
+  - privacy
+  - search engine
+versions:
+  - version: 2026.11.17
+    compose: compose.yaml
+    releasedAt: 2026-11-17
+    notes: |-
+      Once deployed, give a domain to: whoogle (port 5000).
+      Coolify marks this template as outdated.
+      Documentation: https://github.com/benbusby/whoogle-search?tab=readme-ov-file
+    variables: []
+    sha256: 274f159059a9dbfec766e39991a00e41686bc3a05a68114a69a35faeda669522

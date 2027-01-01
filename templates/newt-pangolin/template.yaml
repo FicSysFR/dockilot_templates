@@ -1,0 +1,24 @@
+apiVersion: dockilot.io/repository/v1
+id: newt-pangolin
+name: Newt Pangolin
+description: Pangolin tunnels your services to the internet so you can access anything from anywhere.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/pangolin-logo.png
+tags:
+  - proxy
+  - wireguard
+  - reverse-proxy
+  - zero-trust-network-access
+  - open source
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: "Documentation: https://docs.digpangolin.com/manage/sites/install-site"
+    variables:
+      - name: NEWT_ID
+        required: true
+      - name: NEWT_SECRET
+        required: true
+        secret: true
+        generate: none
+    sha256: 5b91bebf5b0076dbb05f4650f2d22e493d5c73ff76169ed0c12353417fcca541

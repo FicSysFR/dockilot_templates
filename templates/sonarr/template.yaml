@@ -1,0 +1,21 @@
+apiVersion: dockilot.io/repository/v1
+id: sonarr
+name: Sonarr
+description: Sonarr⁠ (formerly NZBdrone) is a PVR for usenet and bittorrent users. It can monitor multiple RSS feeds for new episodes of your favorite shows and will grab, sort and rename them. It can also be configured to automatically upgrade the quality of files already downloaded when a better quality format becomes available.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/sonarr.svg
+tags:
+  - media
+  - server
+  - tv
+versions:
+  - version: 2026.11.17
+    compose: compose.yaml
+    releasedAt: 2026-11-17
+    notes: |-
+      Once deployed, give a domain to: sonarr (port 8989).
+      Documentation: https://hub.docker.com/r/linuxserver/sonarr
+    variables:
+      - name: SERVICE_URL_SONARR
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+    sha256: 769acf3e852f23d3136b25b368b675c110f6c7419707749637649b0e6b8fa0fd

@@ -1,0 +1,38 @@
+apiVersion: dockilot.io/repository/v1
+id: jitsi
+name: Jitsi
+description: Self-hosted Jitsi Meet — open-source video conferencing platform
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/jitsi.svg
+tags:
+  - productivity
+  - jitsi
+  - video
+  - conference
+  - webrtc
+  - meeting
+  - self-hosted
+versions:
+  - version: 2026.11.17
+    compose: compose.yaml
+    releasedAt: 2026-11-17
+    notes: |-
+      Once deployed, give a domain to: jitsi-web (port 8000).
+      Documentation: https://jitsi.github.io/handbook/docs/devops-guide/devops-guide-docker/
+    variables:
+      - name: SERVICE_URL_JITSI
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: SERVICE_PASSWORD_JICOFO
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_PASSWORD_JVB
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: JVB_ADVERTISE_IPS
+        description: "Optional: set your public IP only if STUN auto-detection fails or the server is behind NAT / multiple interfaces"
+        required: false
+    sha256: 51951205c407a76a98fa0af79fb196b8caebd7ebb57ff60b6901e6982baee3eb

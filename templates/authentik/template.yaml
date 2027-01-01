@@ -1,0 +1,59 @@
+apiVersion: dockilot.io/repository/v1
+id: authentik
+name: Authentik
+description: An open-source Identity Provider, focused on flexibility and versatility.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/authentik.png
+tags:
+  - auth
+  - identity
+  - login
+  - user
+  - oauth
+  - openid
+  - oidc
+  - authentication
+  - saml
+  - auth0
+  - okta
+versions:
+  - version: 2026.12.29
+    compose: compose.yaml
+    releasedAt: 2026-12-29
+    notes: |-
+      Once deployed, give a domain to: authentik-server (port 9000).
+      The policy of the host must allow: the socket /var/run/docker.sock.
+      Documentation: https://docs.goauthentik.io/install-config/install/docker-compose/
+    variables:
+      - name: SERVICE_USER_POSTGRESQL
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_POSTGRESQL
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_PASSWORD_64_AUTHENTIKSERVER
+        description: "64 letters and digits, such as the output of: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: alphanumeric:64
+      - name: AUTHENTIK_EMAIL__HOST
+        required: false
+      - name: AUTHENTIK_EMAIL__PORT
+        required: false
+      - name: AUTHENTIK_EMAIL__USERNAME
+        required: false
+      - name: AUTHENTIK_EMAIL__PASSWORD
+        required: false
+        secret: true
+        generate: none
+      - name: AUTHENTIK_EMAIL__USE_TLS
+        required: false
+      - name: AUTHENTIK_EMAIL__USE_SSL
+        required: false
+      - name: AUTHENTIK_EMAIL__TIMEOUT
+        required: false
+      - name: AUTHENTIK_EMAIL__FROM
+        required: false
+    sha256: aaa3b10d6ede8d22666c0c4a24dd61941cbf8454b7cfef4ab4a1c823b29bcbc0

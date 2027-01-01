@@ -1,0 +1,53 @@
+apiVersion: dockilot.io/repository/v1
+id: signoz
+name: Signoz
+description: An observability platform native to OpenTelemetry with logs, traces and metrics.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/signoz.svg
+tags:
+  - monitoring
+  - telemetry
+  - server
+  - applications
+  - interface
+  - logs
+  - traces
+  - metrics
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: signoz (port 8080); otel-collector (port 4318).
+      Documentation: https://signoz.io/docs/introduction/
+    variables:
+      - name: SERVICE_REALBASE64_JWTSECRET
+        description: "32 random bytes in Base64: openssl rand -base64 32"
+        required: true
+        secret: true
+        generate: base64:32
+      - name: SIGNOZ_EMAILING_SMTP_ADDRESS
+        required: false
+      - name: SIGNOZ_EMAILING_SMTP_FROM
+        required: false
+      - name: SIGNOZ_EMAILING_SMTP_AUTH_USERNAME
+        required: false
+      - name: SIGNOZ_EMAILING_SMTP_AUTH_PASSWORD
+        required: false
+        secret: true
+        generate: none
+      - name: SIGNOZ_ALERTMANAGER_SIGNOZ_GLOBAL_SMTP__AUTH__PASSWORD
+        required: false
+        secret: true
+        generate: none
+      - name: SIGNOZ_ALERTMANAGER_SIGNOZ_GLOBAL_SMTP__AUTH__USERNAME
+        required: false
+      - name: SIGNOZ_ALERTMANAGER_SIGNOZ_GLOBAL_SMTP__FROM
+        required: false
+      - name: SIGNOZ_ALERTMANAGER_SIGNOZ_GLOBAL_SMTP__SMARTHOST
+        required: false
+      - name: SERVICE_PASSWORD_64_OTELAUTH
+        description: "64 letters and digits, such as the output of: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: alphanumeric:64
+    sha256: 3596c886338d348720e9ed9dbcf8b841784695013ae4096a0f1f6b38d6df48a4

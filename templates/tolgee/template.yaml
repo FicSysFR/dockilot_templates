@@ -1,0 +1,39 @@
+apiVersion: dockilot.io/repository/v1
+id: tolgee
+name: Tolgee
+description: Tolgee is a localization management platform for developers and translators.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/tolgee.svg
+tags:
+  - productivity
+  - localization
+  - translation
+  - management
+  - platform
+versions:
+  - version: 2026.11.17
+    compose: compose.yaml
+    releasedAt: 2026-11-17
+    notes: |-
+      Once deployed, give a domain to: tolgee (port 8080).
+      Documentation: https://tolgee.io/
+    variables:
+      - name: SERVICE_PASSWORD_TOLGEE
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_PASSWORD_JWT
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_USER_POSTGRESQL
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_POSTGRESQL
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+    sha256: d9d0d6b097701d6a1e20096d020a37969665bd5eb7e2bd908715aa0f926cd9e0

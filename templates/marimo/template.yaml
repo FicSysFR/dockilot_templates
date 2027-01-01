@@ -1,0 +1,25 @@
+apiVersion: dockilot.io/repository/v1
+id: marimo
+name: Marimo
+description: An open-source reactive notebook for Python — reproducible, git-friendly, SQL built-in, executable as a script, and shareable as an app.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/marimo.svg
+tags:
+  - devtools
+  - notebook
+  - python
+  - data
+  - analysis
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: marimo (port 8080).
+      Documentation: https://marimo.io/
+    variables:
+      - name: SERVICE_PASSWORD_MARIMO
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+    sha256: a89d259bd4761cd9623c91ce7ac279f6e07e80bba4b5b31e8098d30651babc36

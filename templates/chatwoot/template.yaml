@@ -1,0 +1,67 @@
+apiVersion: dockilot.io/repository/v1
+id: chatwoot
+name: Chatwoot
+description: Delightful customer relationships at scale.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/chatwoot.svg
+tags:
+  - helpdesk
+  - chatwoot
+  - chat
+  - api
+  - open
+  - source
+  - rails
+  - redis
+  - postgresql
+  - sidekiq
+versions:
+  - version: 2026.11.17
+    compose: compose.yaml
+    releasedAt: 2026-11-17
+    notes: |-
+      Once deployed, give a domain to: chatwoot (port 3000).
+      Documentation: https://www.chatwoot.com/docs/self-hosted/
+    variables:
+      - name: SERVICE_PASSWORD_CHATWOOT
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_URL_CHATWOOT
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: CHATWOOT_DEFAULT_LOCALE
+        required: false
+      - name: SERVICE_PASSWORD_REDIS
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_USER_POSTGRES
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_POSTGRES
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: CHATWOOT_MAILER_SENDER_EMAIL
+        required: false
+      - name: CHATWOOT_SMTP_ADDRESS
+        required: false
+      - name: CHATWOOT_SMTP_AUTHENTICATION
+        required: false
+      - name: CHATWOOT_SMTP_DOMAIN
+        required: false
+      - name: CHATWOOT_SMTP_ENABLE_STARTTLS_AUTO
+        required: false
+      - name: CHATWOOT_SMTP_PORT
+        required: false
+      - name: CHATWOOT_SMTP_USERNAME
+        required: false
+      - name: CHATWOOT_SMTP_PASSWORD
+        required: false
+        secret: true
+        generate: none
+    sha256: e3819f583ee47bb7342e1f287ccd4d9f012e5541bae30ccbb8ed1fa6d075e60c

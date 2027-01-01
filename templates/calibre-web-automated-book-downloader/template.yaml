@@ -1,0 +1,27 @@
+apiVersion: dockilot.io/repository/v1
+id: calibre-web-automated-book-downloader
+name: Calibre Web Automated Book Downloader
+description: An intuitive web interface for searching and requesting book downloads, designed to work seamlessly with Calibre-Web-Automated.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/calibre-web-automated-with-downloader.png
+tags:
+  - media
+  - calibre
+  - calibre-web
+  - ebook
+  - library
+  - epub
+  - ereader
+  - kindle
+  - book
+  - reader
+  - download
+  - downloader
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: calibre-web-automated (port 8083); calibre-web-downloader (port 8084).
+      Documentation: https://github.com/calibrain/calibre-web-automated-book-downloader
+    variables: []
+    sha256: 3e6daf9103d01b742958f2fc51847dc6185d737152fab90133bf4384630a0a31

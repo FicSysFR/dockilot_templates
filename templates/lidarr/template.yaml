@@ -1,0 +1,19 @@
+apiVersion: dockilot.io/repository/v1
+id: lidarr
+name: Lidarr
+description: Lidarr - a music collection manager for Usenet and BitTorrent users
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/lidarr.svg
+tags:
+  - media
+  - server
+  - music
+  - audio
+versions:
+  - version: 2026.9.3
+    compose: compose.yaml
+    releasedAt: 2026-09-03
+    notes: |-
+      Once deployed, give a domain to: lidarr (port 8686).
+      Documentation: https://hub.docker.com/r/linuxserver/lidarr
+    variables: []
+    sha256: 11ec975d1562f79b933181cdbab7d5d79c25593c18a08c833a6342dff7559340

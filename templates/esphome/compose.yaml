@@ -1,0 +1,18 @@
+# Converted from https://github.com/coollabsio/coolify/blob/HEAD/templates/compose/esphome.yaml
+# Copyright of the authors of Coolify, under the Apache License 2.0. Changed for Dockilot.
+
+services:
+  esphome:
+    image: ghcr.io/esphome/esphome:2026.10.2
+    volumes:
+      - esp_config:/config
+      - /etc/localtime:/etc/localtime:ro
+    privileged: true
+    network_mode: host
+    environment:
+      - ESPHOME_USERNAME=${SERVICE_USER_ADMIN}
+      - ESPHOME_PASSWORD=${SERVICE_PASSWORD_ADMIN}
+    restart: unless-stopped
+    stop_grace_period: 30s
+volumes:
+  esp_config: {}

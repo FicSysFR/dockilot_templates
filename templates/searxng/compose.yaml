@@ -1,0 +1,77 @@
+# Converted from https://github.com/coollabsio/coolify/blob/HEAD/templates/compose/searxng.yaml
+# Copyright of the authors of Coolify, under the Apache License 2.0. Changed for Dockilot.
+
+services:
+  searxng:
+    image: searxng/searxng:2026.11.15-2d500cb6b
+    depends_on:
+      valkey:
+        condition: service_healthy
+    environment:
+      - INSTANCE_NAME=${INSTANCE_NAME:-coolify}
+      - BASE_URL=${SERVICE_URL_SEARXNG}
+      - SEARXNG_URL=${SERVICE_URL_SEARXNG}
+      - SEARXNG_BIND_ADDRESS=${SEARXNG_BIND_ADDRESS:-0.0.0.0}
+      - SEARXNG_SECRET=${SERVICE_PASSWORD_SEARXNGSECRET}
+      - SEARXNG_VALKEY_URL=valkey://valkey:6379/0
+    healthcheck:
+      test:
+        - CMD
+        - wget
+        - "-q"
+        - "--spider"
+        - "http://127.0.0.1:8080/healthz"
+      interval: 5s
+      timeout: 5s
+      retries: 3
+    configs:
+      - source: searxng-settings.yml
+        target: /etc/searxng/settings.yml
+        mode: "0755"
+      - source: searxng-limiter.toml
+        target: /etc/searxng/limiter.toml
+        mode: "0755"
+    restart: unless-stopped
+    stop_grace_period: 30s
+
+  valkey:
+    image: "valkey/valkey:9-alpine"
+    command: valkey-server --save 300 1 --save 60 1000 --loglevel warning
+    restart: always
+    volumes:
+      - "valkey-data:/data"
+    healthcheck:
+      test:
+        - CMD
+        - valkey-cli
+        - ping
+      interval: 5s
+      timeout: 5s
+      retries: 3
+    stop_grace_period: 30s
+volumes:
+  valkey-data: {}
+configs:
+  searxng-settings.yml:
+    content: |
+      # see https://docs.searxng.org/admin/settings/settings.html#settings-use-default-settings
+      use_default_settings: true
+      server:
+        limiter: false
+        image_proxy: true
+      search:
+        formats:
+          - html
+          - csv
+          - json
+          - rss
+      ui:
+        static_use_hash: true
+  searxng-limiter.toml:
+    content: |
+      # This configuration file updates the default configuration file
+      # See https://github.com/searxng/searxng/blob/master/searx/botdetection/limiter.toml
+
+      [botdetection.ip_limit]
+      # activate link_token method in the ip_limit method
+      link_token = true

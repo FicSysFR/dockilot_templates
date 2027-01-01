@@ -1,0 +1,44 @@
+apiVersion: dockilot.io/repository/v1
+id: beszel
+name: Beszel
+description: A lightweight server resource monitoring hub with historical data, docker stats, and alerts.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/beszel.svg
+tags:
+  - monitoring
+  - beszel
+  - server
+  - stats
+  - alerts
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: beszel (port 8090).
+      The policy of the host must allow: the network namespace of the host; the socket /var/run/docker.sock.
+      Documentation: https://github.com/henrygd/beszel?tab=readme-ov-file#getting-started
+    variables:
+      - name: SERVICE_URL_BESZEL
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: TOKEN
+        description: From hub token settings
+        required: false
+        secret: true
+        generate: none
+      - name: KEY
+        description: SSH public key(s) from hub
+        required: false
+      - name: DISABLE_SSH
+        description: Disable SSH
+        required: false
+      - name: LOG_LEVEL
+        description: Logging level
+        required: false
+      - name: SKIP_GPU
+        description: Skip GPU monitoring
+        required: false
+      - name: SYSTEM_NAME
+        description: Custom system name
+        required: false
+    sha256: 88bb22ae46c69dee6f9f3e0d3ee824d9fafab02c4ae4c3092ef431b6c90b6061

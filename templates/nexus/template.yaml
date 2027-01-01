@@ -1,0 +1,26 @@
+apiVersion: dockilot.io/repository/v1
+id: nexus
+name: Nexus
+description: Open source Universal Repository Manager (x86_64 version, official), the initial password of admin is in /nexus-data/admin.password in the container
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/nexus.png
+tags:
+  - devtools
+  - repository
+  - manager
+  - open source
+  - docker
+  - registry
+  - container
+versions:
+  - version: 2026.12.14
+    compose: compose.yaml
+    releasedAt: 2026-12-14
+    notes: |-
+      Once deployed, give a domain to: nexus (port 8081).
+      Documentation: https://help.sonatype.com/en/sonatype-nexus-repository.html
+    variables:
+      - name: NEXUS_SECURITY_RANDOMPASSWORD
+        required: false
+        secret: true
+        generate: none
+    sha256: 22095e14a2fbb489c86d9975ae7b4aa58fdf509d39c64f9d99a9ba02c0023484

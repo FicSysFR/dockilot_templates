@@ -1,0 +1,37 @@
+apiVersion: dockilot.io/repository/v1
+id: orbit
+name: Orbit
+description: Self-hosted workspace for teams with tasks, docs, chat, and an MCP server for AI clients.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/orbit.svg
+tags:
+  - productivity
+  - orbit
+  - tasks
+  - docs
+  - wiki
+  - chat
+  - project-management
+  - kanban
+  - mcp
+  - ai
+  - coollabs
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: orbit (port 8080).
+      Documentation: https://github.com/coollabsio/orbit/blob/main/docs/operations.md
+    variables:
+      - name: SERVICE_URL_ORBIT
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: ORBIT_TRUSTED_PROXIES
+        description: The proxy is on a Docker network. Loopback is for the healthcheck.
+        required: false
+      - name: SERVICE_REALBASE64_32_APPKEY
+        description: "32 random bytes in Base64: openssl rand -base64 32"
+        required: true
+        secret: true
+        generate: base64:32
+    sha256: 73bffc0acdbd144528b50fb4b20ca501ac8f9968d180b9c426d79f2160d8ecd4

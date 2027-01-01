@@ -1,0 +1,16 @@
+# Converted from https://github.com/coollabsio/coolify/blob/HEAD/templates/compose/dozzle.yaml
+# Copyright of the authors of Coolify, under the Apache License 2.0. Changed for Dockilot.
+
+services:
+  dozzle:
+    image: amir20/dozzle:v11.4.3
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    healthcheck:
+      test: [ "CMD", "/dozzle", "healthcheck" ]
+      interval: 3s
+      timeout: 30s
+      retries: 5
+      start_period: 30s
+    restart: unless-stopped
+    stop_grace_period: 30s

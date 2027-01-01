@@ -1,0 +1,30 @@
+apiVersion: dockilot.io/repository/v1
+id: onetimesecret
+name: Onetimesecret
+description: Share sensitive information securely with self-destructing links that are only viewable once.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/onetimesecret.svg
+tags:
+  - security
+  - auth
+  - password
+  - secret
+  - secure
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: onetimesecret (port 3000).
+      Documentation: https://docs.onetimesecret.com
+    variables:
+      - name: SERVICE_PASSWORD_REDIS
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_PASSWORD_ONETIMESECRET
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+    sha256: 33901a0abac0cb42f6ae019f07bf4acf7f4970cfe042174fe44141154d5ee2f6

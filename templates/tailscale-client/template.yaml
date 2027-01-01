@@ -1,0 +1,23 @@
+apiVersion: dockilot.io/repository/v1
+id: tailscale-client
+name: Tailscale Client
+description: Tailscale securely connects your devices over the internet using WireGuard.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/tailscale.svg
+tags:
+  - networking
+  - vpn
+  - wireguard
+  - remote-access
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      The policy of the host must allow: the capability net_admin, as good as root; devices of the host.
+      Documentation: https://tailscale.com/kb
+    variables:
+      - name: TS_AUTHKEY
+        required: true
+        secret: true
+        generate: none
+    sha256: 22f93e0034568a082719c9d337e3a86a3a7d9a27e5519ae7231f495562b8a4ff

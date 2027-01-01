@@ -1,0 +1,41 @@
+apiVersion: dockilot.io/repository/v1
+id: freescout
+name: Freescout
+description: FreeScout is the super lightweight and powerful free open source help desk and shared inbox written in PHP (Laravel framework).
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/freescout.png
+tags:
+  - helpdesk
+  - support
+  - ticketing
+  - customer-support
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: freescout (port 80).
+      Documentation: https://github.com/freescout-help-desk/freescout/wiki/
+    variables:
+      - name: SERVICE_USER_MARIADB
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_MARIADB
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_URL_FREESCOUT
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: SERVICE_PASSWORD_ADMIN
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_PASSWORD_ROOT
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+    sha256: bca9321220dd0a82dcb04e2ea1e06849c355843ac02150d123ca65b68f3fccca

@@ -1,0 +1,20 @@
+apiVersion: dockilot.io/repository/v1
+id: jenkins
+name: Jenkins
+description: Jenkins is an open source automation server, Jenkins provides hundreds of plugins to support building, deploying and automating any project.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/jenkins.svg
+tags:
+  - ci
+  - jenkins
+  - automation
+  - open-source
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: jenkins (port 8080).
+      The policy of the host must allow: the socket /var/run/docker.sock.
+      Documentation: https://www.jenkins.io/doc/
+    variables: []
+    sha256: 543dcd269113ebe475500b431e3d98a63317b0a63c407cb538c1550e40e23af6

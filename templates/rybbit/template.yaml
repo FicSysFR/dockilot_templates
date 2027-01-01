@@ -1,0 +1,44 @@
+apiVersion: dockilot.io/repository/v1
+id: rybbit
+name: Rybbit
+description: Open-source, privacy-first web analytics.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/rybbit.svg
+tags:
+  - analytics
+  - web
+  - privacy
+  - self-hosted
+  - clickhouse
+  - postgres
+versions:
+  - version: 2026.11.17
+    compose: compose.yaml
+    releasedAt: 2026-11-17
+    notes: |-
+      Once deployed, give a domain to: rybbit_backend (port 3001, path /api, the address of SERVICE_URL_RYBBIT); rybbit (port 3002, the address of SERVICE_URL_RYBBIT).
+      Documentation: https://rybbit.io/docs
+    variables:
+      - name: SERVICE_URL_RYBBIT
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: SERVICE_PASSWORD_CLICKHOUSE
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_PASSWORD_POSTGRES
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_BASE64_64_BACKEND
+        description: "64 letters and digits, such as the output of: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: alphanumeric:64
+      - name: SERVICE_PASSWORD_REDIS
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+    sha256: 1c0f03042f2c17df344914edcde0d24a8fe4dbd7d2373c5dd35c8eb27143df98

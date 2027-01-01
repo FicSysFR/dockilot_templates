@@ -1,0 +1,76 @@
+apiVersion: dockilot.io/repository/v1
+id: litellm
+name: Litellm
+description: Call all LLM APIs using the OpenAI format. Use Bedrock, Azure, OpenAI, Cohere, Anthropic, Ollama, Sagemaker, HuggingFace, Replicate, Groq (100+ LLMs)
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/litellm.svg
+tags:
+  - ai
+  - qdrant
+  - weaviate
+  - langchain
+  - openai
+  - gpt
+  - llm
+  - lmops
+  - anthropic
+  - cohere
+  - ollama
+  - sagemaker
+  - huggingface
+  - replicate
+  - groq
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: litellm (port 4000).
+      Documentation: https://docs.litellm.ai
+    variables:
+      - name: SERVICE_PASSWORD_MASTERKEY
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_PASSWORD_SALTKEY
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_USER_UI
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_UI
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_USER_POSTGRES
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_POSTGRES
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: OPENAI_API_KEY
+        required: false
+        secret: true
+        generate: none
+      - name: OPENAI_API_BASE
+        required: false
+      - name: ANTHROPIC_API_KEY
+        required: false
+        secret: true
+        generate: none
+      - name: ANTHROPIC_API_BASE
+        required: false
+      - name: VOYAGE_API_KEY
+        required: false
+        secret: true
+        generate: none
+      - name: VOYAGE_API_BASE
+        required: false
+    sha256: 5f269d71c2222e37a0143b22ef5a2274fd0ad984bb3a7267825310da0bb2f160

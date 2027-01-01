@@ -1,0 +1,27 @@
+# Converted from https://github.com/coollabsio/coolify/blob/HEAD/templates/compose/9router.yaml
+# Copyright of the authors of Coolify, under the Apache License 2.0. Changed for Dockilot.
+
+services:
+  9router:
+    image: decolua/9router:0.5.116
+    volumes:
+      - '9router:/app/data'
+    environment:
+      - DATA_DIR=/app/data
+      - INITIAL_PASSWORD=${SERVICE_PASSWORD_PASSWORD}
+      - JWT_SECRET=${SERVICE_PASSWORD_64_JWTSECRET}
+      - API_KEY_SECRET=${SERVICE_PASSWORD_KEYSECRET}
+      - MACHINE_ID_SALT=${SERVICE_HEX_64_HMACSALT}
+    healthcheck:
+      test:
+        - CMD
+        - wget
+        - --spider
+        - 'http://127.0.0.1:20128/'
+      interval: 5s
+      timeout: 10s
+      retries: 5
+    restart: unless-stopped
+    stop_grace_period: 30s
+volumes:
+  9router: {}

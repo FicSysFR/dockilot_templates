@@ -1,0 +1,39 @@
+apiVersion: dockilot.io/repository/v1
+id: forgejo-with-postgresql
+name: Forgejo with PostgreSQL
+description: Forgejo is a self-hosted lightweight software forge. Easy to install and low maintenance, it just does the job.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/forgejo.svg
+tags:
+  - git
+  - version control
+  - collaboration
+  - code
+  - hosting
+  - lightweight
+  - postgresql
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: forgejo (port 3000).
+      Documentation: https://forgejo.org/docs
+    variables:
+      - name: SERVICE_URL_FORGEJO
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: FORGEJO__migrations__ALLOWED_DOMAINS
+        required: false
+      - name: SERVICE_FQDN_FORGEJO
+        description: Public domain alone, such as app.example.com
+        required: true
+      - name: SERVICE_USER_POSTGRESQL
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_POSTGRESQL
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+    sha256: 9be3170166094c1e8443a661cfaa3d52e80cc6e265055c012abee240a6b0bb62

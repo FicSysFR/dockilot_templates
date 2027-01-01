@@ -1,0 +1,20 @@
+apiVersion: dockilot.io/repository/v1
+id: databasus
+name: Databasus
+description: Databasus is a free, open source and self-hosted tool to backup PostgreSQL, MySQL, and MongoDB.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/databasus.svg
+tags:
+  - devtools
+  - postgres
+  - mysql
+  - mongo
+  - backup
+versions:
+  - version: 2026.12.18
+    compose: compose.yaml
+    releasedAt: 2026-12-18
+    notes: |-
+      Once deployed, give a domain to: databasus (port 4005).
+      Documentation: https://databasus.com/installation
+    variables: []
+    sha256: 7352ea075eddb08e2c432cb6b07dd506516d8c93bbc66269b6c619afcccaf5de

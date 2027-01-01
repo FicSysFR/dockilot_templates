@@ -1,0 +1,53 @@
+apiVersion: dockilot.io/repository/v1
+id: convex
+name: Convex
+description: Convex is the open-source reactive database for app developers.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/convex.svg
+tags:
+  - backend
+  - database
+  - reactive
+  - ai
+  - agents
+  - chatbot
+  - api
+  - team
+  - bot
+  - flows
+versions:
+  - version: 2026.11.3
+    compose: compose.yaml
+    releasedAt: 2026-11-03
+    notes: |-
+      Once deployed, give a domain to: backend (port 3210, the address of SERVICE_URL_BACKEND); backend (port 3211, the address of SERVICE_URL_SITE); dashboard (port 6791).
+      Documentation: https://github.com/convex/convex-backend/blob/main/self-hosted/README.md
+    variables:
+      - name: SERVICE_HEX_64_SECRET
+        description: "64 hexadecimal digits: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: hex:64
+      - name: SERVICE_URL_BACKEND
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: SERVICE_URL_SITE
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: DISABLE_BEACON
+        default: "false"
+        required: true
+      - name: REDACT_LOGS_TO_CLIENT
+        default: "false"
+        required: true
+      - name: DO_NOT_REQUIRE_SSL
+        default: "true"
+        required: true
+      - name: AWS_SECRET_ACCESS_KEY
+        required: false
+        secret: true
+        generate: none
+      - name: AWS_SESSION_TOKEN
+        required: false
+        secret: true
+        generate: none
+    sha256: 71199fb4e13aca7207a874da76db7e262b9c934ba1beb5792b2dc6413c640183

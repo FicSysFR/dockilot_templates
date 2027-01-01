@@ -1,0 +1,29 @@
+apiVersion: dockilot.io/repository/v1
+id: gotenberg
+name: Gotenberg
+description: Gotenberg is a Docker-powered stateless API for PDF files.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/gotenberg.png
+tags:
+  - devtools
+  - api
+  - backend
+  - pdf
+  - tool
+versions:
+  - version: 2026.11.19
+    compose: compose.yaml
+    releasedAt: 2026-11-19
+    notes: |-
+      Once deployed, give a domain to: gotenberg (port 3000).
+      Documentation: https://gotenberg.dev/docs/getting-started/introduction
+    variables:
+      - name: SERVICE_USER_GOTENBERG
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_GOTENBERG
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+    sha256: 4cca912295cf5def41f699d0d837fd396c968d26f3714bdb724a217489cb6df2

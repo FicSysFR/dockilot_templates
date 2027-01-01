@@ -1,0 +1,22 @@
+apiVersion: dockilot.io/repository/v1
+id: cryptgeon
+name: Cryptgeon
+description: Secure note / file sharing service inspired by PrivNote.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/cryptgeon.png
+tags:
+  - security
+  - cryptgeon
+  - secure
+  - note
+  - sharing
+  - privnote
+  - file
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: app (port 8000).
+      Documentation: https://github.com/cupcakearmy/cryptgeon
+    variables: []
+    sha256: 420f0a92cfb7fc8f84335d3be6c5261defe81fa769e86ab059aa48348aaaabde

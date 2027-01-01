@@ -1,0 +1,49 @@
+apiVersion: dockilot.io/repository/v1
+id: monica
+name: Monica
+description: Monica is an open-source personal relationship manager that helps you organize your social life.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/monica.svg
+tags:
+  - productivity
+  - crm
+  - contacts
+  - personal
+  - relationship-manager
+  - php
+  - laravel
+versions:
+  - version: 2026.11.25
+    compose: compose.yaml
+    releasedAt: 2026-11-25
+    notes: |-
+      Once deployed, give a domain to: monica (port 80).
+      Documentation: https://github.com/monicahq/docker
+    variables:
+      - name: SERVICE_BASE64_APPKEY
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_PASSWORD_64_HASHSALT
+        description: "64 letters and digits, such as the output of: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: alphanumeric:64
+      - name: SERVICE_URL_MONICA
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: SERVICE_USER_MARIADB
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_MARIADB
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_PASSWORD_MARIADBROOT
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+    sha256: 7b17a53fa4d0e0e747ce00cdccbfac4aa1380e29cce143cb7fcb2352f3800203

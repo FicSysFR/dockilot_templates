@@ -1,0 +1,21 @@
+apiVersion: dockilot.io/repository/v1
+id: libreoffice
+name: Libreoffice
+description: LibreOffice is a free and powerful office suite.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/libreoffice.svg
+tags:
+  - productivity
+  - office
+  - document
+  - spreadsheet
+  - presentation
+  - open-source
+versions:
+  - version: 2026.11.17
+    compose: compose.yaml
+    releasedAt: 2026-11-17
+    notes: |-
+      Once deployed, give a domain to: libreoffice (port 3000).
+      Documentation: https://docs.linuxserver.io/images/docker-libreoffice/
+    variables: []
+    sha256: 15bf4724102b9228fca2ce590c454f5e1a287f59a0008384952c3ebc4d8ae26e

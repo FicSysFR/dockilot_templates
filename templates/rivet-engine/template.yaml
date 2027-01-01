@@ -1,0 +1,27 @@
+apiVersion: dockilot.io/repository/v1
+id: rivet-engine
+name: Rivet Engine
+description: Build and scale stateful workloads with long-lived processes
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/rivet.svg
+tags:
+  - development
+  - stateful
+  - actors
+  - realtime
+  - backend
+  - serverless
+  - postgresql
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: rivet-engine (port 6420).
+      Documentation: https://www.rivet.dev/docs
+    variables:
+      - name: SERVICE_BASE64_TOKEN
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+    sha256: 069e54762134683ff76af56c4a29b5b23d5e14098e0ad8face0bafea0c262f11

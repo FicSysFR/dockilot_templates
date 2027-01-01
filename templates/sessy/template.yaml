@@ -1,0 +1,33 @@
+apiVersion: dockilot.io/repository/v1
+id: sessy
+name: Sessy
+description: Email observability platform for monitoring and analyzing email systems.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/sessy.svg
+tags:
+  - monitoring
+  - email
+  - observability
+  - analytics
+versions:
+  - version: 2026.1.14
+    compose: compose.yaml
+    releasedAt: 2026-01-14
+    notes: |-
+      Once deployed, give a domain to: sessy (port 80).
+      Documentation: https://github.com/marckohlbrugge/sessy/blob/main/docs/docker-deployment.md
+    variables:
+      - name: SERVICE_HEX_64_SESSYSECRET
+        description: "64 hexadecimal digits: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: hex:64
+      - name: SERVICE_USER_SESSY
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_SESSY
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+    sha256: 45a4c8b5214599bc880f272be8ea70f4962cce03589e4abc5c76dd8b7b1da94e

@@ -1,0 +1,33 @@
+apiVersion: dockilot.io/repository/v1
+id: lowcoder
+name: Lowcoder
+description: Lowcoder (forked from OpenBlocks) is a self-hosted, open-source, low-code platform for building internal tools.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/lowcoder.svg
+tags:
+  - productivity
+  - lowcoder
+  - openblocks
+  - low
+  - code
+  - platform
+  - open
+  - source
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: lowcoder (port 3000).
+      Documentation: https://docs.lowcoder.cloud/
+    variables:
+      - name: SERVICE_PASSWORD_ENCRYPTION
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_PASSWORD_SALT
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+    sha256: 4f360e91adff9e54e69ad871b7a292659304c896afdbd9326c2e1139e89669c9

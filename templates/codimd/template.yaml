@@ -1,0 +1,41 @@
+apiVersion: dockilot.io/repository/v1
+id: codimd
+name: Codimd
+description: Realtime collaborative markdown notes on all platforms
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/codimd.png
+tags:
+  - productivity
+  - markdown
+  - md
+  - editor
+  - opensource
+  - collaborative
+  - realtime-collaboration
+  - notes
+versions:
+  - version: 2026.11.17
+    compose: compose.yaml
+    releasedAt: 2026-11-17
+    notes: |-
+      Once deployed, give a domain to: codimd (port 3000).
+      Coolify marks this template as outdated.
+      Documentation: https://hackmd.io/c/codimd-documentation
+    variables:
+      - name: SERVICE_FQDN_CODIMD
+        description: Public domain alone, such as app.example.com
+        required: true
+      - name: SERVICE_PASSWORD_SESSIONSECRET
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_USER_POSTGRES
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_POSTGRES
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+    sha256: a9acfd7acb1167353c643b5b40f0a257d6d4229470f03b39d303fd5e5bd0f57a

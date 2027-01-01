@@ -1,0 +1,17 @@
+# Converted from https://github.com/coollabsio/coolify/blob/HEAD/templates/compose/uptime-kuma.yaml
+# Copyright of the authors of Coolify, under the Apache License 2.0. Changed for Dockilot.
+
+services:
+  uptime-kuma:
+    image: louislam/uptime-kuma:2
+    volumes:
+      - uptime-kuma-data:/app/data
+    healthcheck:
+      test: [ "CMD-SHELL", "extra/healthcheck" ]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+    stop_grace_period: 30s
+volumes:
+  uptime-kuma-data: {}

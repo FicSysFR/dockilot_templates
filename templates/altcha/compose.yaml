@@ -1,0 +1,23 @@
+# Converted from https://github.com/coollabsio/coolify/blob/HEAD/templates/compose/altcha.yaml
+# Copyright of the authors of Coolify, under the Apache License 2.0. Changed for Dockilot.
+
+services:
+  altcha:
+    image: 'ghcr.io/altcha-org/sentinel:${ALTCHA_VERSION:-1.43.0}'
+    environment:
+      - DEFAULT_ROOT_PASSWORD=${SERVICE_PASSWORD_ALTCHA}
+    volumes:
+      - altcha-data:/data
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - "grep -q ':1F90 ' /proc/net/tcp /proc/net/tcp6"
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    restart: unless-stopped
+    stop_grace_period: 30s
+
+volumes:
+  altcha-data:

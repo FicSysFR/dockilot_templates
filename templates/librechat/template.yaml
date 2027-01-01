@@ -1,0 +1,88 @@
+apiVersion: dockilot.io/repository/v1
+id: librechat
+name: Librechat
+description: Self-hosted, powerful, and privacy-focused chat UI for multiple AI models
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/librechat.svg
+tags:
+  - ai
+  - chat
+  - gpt
+  - claude
+  - palm
+  - openai
+  - azure
+  - huggingface
+  - anthropic
+  - ollama
+  - llm
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: librechat (port 3080).
+      Documentation: https://docs.librechat.ai/install/configuration/dotenv.html
+    variables:
+      - name: SERVICE_URL_LIBRECHAT
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: SERVICE_USER_MONGO
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_MONGO
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_PASSWORD_MEILI
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_PASSWORD_JWT
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_PASSWORD_64_JWT
+        description: "64 letters and digits, such as the output of: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: alphanumeric:64
+      - name: SERVICE_PASSWORD_64_CREDS
+        description: "64 letters and digits, such as the output of: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: alphanumeric:64
+      - name: SERVICE_PASSWORD_CREDS
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_ANTHROPIC_API_KEY
+        required: false
+        secret: true
+        generate: none
+      - name: SERVICE_GOOGLE_API_KEY
+        required: false
+        secret: true
+        generate: none
+      - name: SERVICE_OPENAI_API_KEY
+        required: false
+        secret: true
+        generate: none
+      - name: SERVICE_ASSISTANTS_API_KEY
+        required: false
+        secret: true
+        generate: none
+      - name: SERVICE_USER_POSTGRES
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_POSTGRES
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+    sha256: c35051d5329ebf2652a8210c8da29d85fd16e59aa43a6efe50c704b8bc4bf7f6

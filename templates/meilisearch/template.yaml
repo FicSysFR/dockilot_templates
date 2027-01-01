@@ -1,0 +1,26 @@
+apiVersion: dockilot.io/repository/v1
+id: meilisearch
+name: Meilisearch
+description: MeiliSearch is a powerful, fast, easy to use and deploy search engine.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/meilisearch.svg
+tags:
+  - search
+  - engine
+  - fulltext
+  - full
+  - text
+  - meilisearch
+versions:
+  - version: 2026.11.17
+    compose: compose.yaml
+    releasedAt: 2026-11-17
+    notes: |-
+      Once deployed, give a domain to: meilisearch (port 7700).
+      Documentation: https://www.meilisearch.com
+    variables:
+      - name: SERVICE_PASSWORD_MEILISEARCH
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+    sha256: 03b1382781ef0f98863415fe48be378103529c5a81df12de83eb88580924eadb

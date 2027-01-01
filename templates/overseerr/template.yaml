@@ -1,0 +1,23 @@
+apiVersion: dockilot.io/repository/v1
+id: overseerr
+name: Overseerr
+description: Seerr (formerly Overseerr) is a request management and media discovery tool for Jellyfin, Plex, and Emby.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/overseerr.svg
+tags:
+  - media
+  - request
+  - plex
+  - jellyfin
+  - emby
+  - sonarr
+  - radarr
+  - seerr
+versions:
+  - version: 2026.11.17
+    compose: compose.yaml
+    releasedAt: 2026-11-17
+    notes: |-
+      Once deployed, give a domain to: overseerr (port 5055).
+      Documentation: https://docs.seerr.dev/getting-started/docker
+    variables: []
+    sha256: e8a8f7c8bb9cefeb2313af1aeb33e0bc075dc844ef1c7f8ca84ca1ddb519b26b

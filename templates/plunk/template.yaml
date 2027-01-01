@@ -1,0 +1,64 @@
+apiVersion: dockilot.io/repository/v1
+id: plunk
+name: Plunk
+description: Plunk, The Open-Source Email Platform for AWS
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/plunk.svg
+tags:
+  - email
+  - plunk
+  - automation
+  - aws
+  - ses
+versions:
+  - version: 2026.11.15
+    compose: compose.yaml
+    releasedAt: 2026-11-15
+    notes: |-
+      Once deployed, give a domain to: plunk (port 3000, the address of SERVICE_FQDN_PLUNK and SERVICE_URL_PLUNK); plunk-api (port 8080, the address of SERVICE_FQDN_API and SERVICE_URL_API).
+      Documentation: https://docs.useplunk.com/self-hosting/introduction
+    variables:
+      - name: SERVICE_USER_POSTGRES
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_POSTGRES
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_PASSWORD_64_JWTSECRET
+        description: "64 letters and digits, such as the output of: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: alphanumeric:64
+      - name: SERVICE_FQDN_API
+        description: Public domain alone, such as app.example.com
+        required: true
+      - name: SERVICE_URL_API
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: SERVICE_FQDN_PLUNK
+        description: Public domain alone, such as app.example.com
+        required: true
+      - name: SERVICE_URL_PLUNK
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: AWS_SES_REGION
+        required: true
+      - name: AWS_SES_ACCESS_KEY_ID
+        required: true
+      - name: AWS_SES_SECRET_ACCESS_KEY
+        required: true
+        secret: true
+        generate: none
+      - name: S3_ENDPOINT
+        required: false
+      - name: S3_ACCESS_KEY_ID
+        required: false
+      - name: S3_ACCESS_KEY_SECRET
+        required: false
+        secret: true
+        generate: none
+      - name: S3_PUBLIC_URL
+        required: false
+    sha256: f5c699c030a67b64ab4d4bc31f55a01a30895218a2a853569c423d26d57c1d1c

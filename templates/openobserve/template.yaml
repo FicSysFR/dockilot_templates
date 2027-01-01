@@ -1,0 +1,30 @@
+apiVersion: dockilot.io/repository/v1
+id: openobserve
+name: Openobserve
+description: Cloud-native observability platform for logs, metrics, traces, RUM, errors and session replays — a 140x cheaper alternative to Elasticsearch, Splunk and Datadog.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/openobserve.svg
+tags:
+  - monitoring
+  - logs
+  - metrics
+  - traces
+  - observability
+  - opentelemetry
+  - otel
+  - elasticsearch
+  - splunk
+  - datadog
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: openobserve (port 5080).
+      Documentation: https://openobserve.ai/docs/
+    variables:
+      - name: SERVICE_PASSWORDWITHSYMBOLS_OPENOBSERVE
+        description: 32 characters, with letters, digits and symbols
+        required: true
+        secret: true
+        generate: none
+    sha256: e44829c13cd41002be2933916fb10d057cf718aef7e6894e39ed100da7f96d05

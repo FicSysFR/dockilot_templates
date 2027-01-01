@@ -1,0 +1,21 @@
+# Converted from https://github.com/coollabsio/coolify/blob/HEAD/templates/compose/nitropage.yaml
+# Copyright of the authors of Coolify, under the Apache License 2.0. Changed for Dockilot.
+
+services:
+  nitropage:
+    image: nitropage/nitropage:0.70.3-sqlite
+    environment:
+      - NP_AUTH_SALT=${SERVICE_BASE64_SALT}
+      - NP_AUTH_PASSWORD=${SERVICE_PASSWORD_64_SESSION}
+      - DATABASE_URL=file:../.data/dev.db
+    volumes:
+      - nitropage-data:/app/.data
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://127.0.0.1:3000/admin" ]
+      interval: 2s
+      timeout: 10s
+      retries: 15
+    restart: unless-stopped
+    stop_grace_period: 30s
+volumes:
+  nitropage-data: {}

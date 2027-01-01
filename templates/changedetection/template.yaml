@@ -1,0 +1,23 @@
+apiVersion: dockilot.io/repository/v1
+id: changedetection
+name: Changedetection
+description: Website change detection monitor and notifications.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/changedetection.png
+tags:
+  - monitoring
+  - web
+  - alert
+  - monitor
+versions:
+  - version: 2026.11.17
+    compose: compose.yaml
+    releasedAt: 2026-11-17
+    notes: |-
+      Once deployed, give a domain to: changedetection (port 5000).
+      The policy of the host must allow: the capability SYS_ADMIN, as good as root.
+      Documentation: https://github.com/dgtlmoon/changedetection.io/
+    variables:
+      - name: SERVICE_URL_CHANGEDETECTION
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+    sha256: 38a72a39b1b9dfc70305edcfe893f63d964b417fcb97def5ca9bb4d7752b30bd

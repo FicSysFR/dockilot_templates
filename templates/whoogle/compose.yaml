@@ -1,0 +1,13 @@
+# Converted from https://github.com/coollabsio/coolify/blob/HEAD/templates/compose/whoogle.yaml
+# Copyright of the authors of Coolify, under the Apache License 2.0. Changed for Dockilot.
+
+services:
+  whoogle:
+    image: benbusby/whoogle-search:1.2.4
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://127.0.0.1:5000" ]
+      interval: 2s
+      timeout: 10s
+      retries: 15
+    restart: unless-stopped
+    stop_grace_period: 30s

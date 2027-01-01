@@ -1,0 +1,18 @@
+# Converted from https://github.com/coollabsio/coolify/blob/HEAD/templates/compose/portainer.yaml
+# Copyright of the authors of Coolify, under the Apache License 2.0. Changed for Dockilot.
+
+services:
+  portainer:
+    image: portainer/portainer-ce:2.45.3-alpine
+    volumes:
+      - '/var/run/docker.sock:/var/run/docker.sock'
+      - 'portainer_data:/data'
+    healthcheck:
+      test: [ "CMD-SHELL", "wget -qO- http://127.0.0.1:9000/" ]
+      interval: 20s
+      timeout: 20s
+      retries: 10
+    restart: unless-stopped
+    stop_grace_period: 30s
+volumes:
+  portainer_data: {}

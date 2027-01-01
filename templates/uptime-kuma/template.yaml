@@ -1,0 +1,22 @@
+apiVersion: dockilot.io/repository/v1
+id: uptime-kuma
+name: Uptime Kuma
+description: Uptime Kuma is a monitoring tool for tracking the status and performance of your applications in real-time.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/uptime-kuma.svg
+tags:
+  - monitoring
+  - status
+  - performance
+  - web
+  - services
+  - applications
+  - real-time
+versions:
+  - version: 2026.1.8
+    compose: compose.yaml
+    releasedAt: 2026-01-08
+    notes: |-
+      Once deployed, give a domain to: uptime-kuma (port 3001).
+      Documentation: https://github.com/louislam/uptime-kuma?tab=readme-ov-file
+    variables: []
+    sha256: 1caf8d4ef00e307fb671aa093b2380702888475ba570d2613c0d67b7da94f734

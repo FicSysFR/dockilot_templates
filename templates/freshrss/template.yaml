@@ -1,0 +1,17 @@
+apiVersion: dockilot.io/repository/v1
+id: freshrss
+name: Freshrss
+description: A free, self-hostable feed aggregator.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/freshrss.png
+tags:
+  - rss
+  - feed
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: freshrss (port 80).
+      Documentation: https://freshrss.org/index.html
+    variables: []
+    sha256: da904ab4e780dc06489a8c324c5f2a34a725e4469052ca9461dc62490d5f15f0

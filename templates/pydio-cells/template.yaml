@@ -1,0 +1,32 @@
+apiVersion: dockilot.io/repository/v1
+id: pydio-cells
+name: Pydio Cells
+description: High-performance large file sharing, native no-code automation, and a collaboration-centric architecture that simplifies access control without compromising security or compliance.
+tags:
+  - storage
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: cells (port 8080).
+      Documentation: https://docs.pydio.com/
+    variables:
+      - name: SERVICE_URL_CELLS
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: SERVICE_PASSWORD_MYSQLROOT
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_USER_MYSQL
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_MYSQL
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+    sha256: c78bcbef1aeaab62082a48fc16ed7daff220b6859055fb92d7fae592a21ce0a9

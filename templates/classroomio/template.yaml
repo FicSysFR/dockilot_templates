@@ -1,0 +1,74 @@
+apiVersion: dockilot.io/repository/v1
+id: classroomio
+name: Classroomio
+description: Open-source LMS to build and teach courses with lessons, quizzes, certificates, student management, and an AI tutor.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/classroomio.svg
+tags:
+  - lms
+  - education
+  - courses
+  - teaching
+  - e-learning
+versions:
+  - version: 2026.11.25
+    compose: compose.yaml
+    releasedAt: 2026-11-25
+    notes: |-
+      Once deployed, give a domain to: storage (port 9000, the address of SERVICE_URL_STORAGE); dashboard (port 3082, the address of SERVICE_URL_DASHBOARD).
+      Documentation: https://classroomio.com/docs/self-hosted/coolify
+    variables:
+      - name: SERVICE_USER_POSTGRES
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_POSTGRES
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_USER_STORAGE
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_STORAGE
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_HEX_64_BETTERAUTH
+        description: "64 hexadecimal digits: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: hex:64
+      - name: SERVICE_HEX_64_PRIVATESERVER
+        description: "64 hexadecimal digits: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: hex:64
+      - name: SERVICE_URL_DASHBOARD
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: SERVICE_URL_STORAGE
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: SMTP_HOST
+        required: false
+      - name: SMTP_PORT
+        required: false
+      - name: SMTP_USER
+        required: false
+      - name: SMTP_PASSWORD
+        required: false
+        secret: true
+        generate: none
+      - name: SMTP_SENDER
+        required: false
+      - name: OPENAI_API_KEY
+        required: false
+        secret: true
+        generate: none
+      - name: LICENSE_KEY
+        required: false
+        secret: true
+        generate: none
+    sha256: f8e20b9ea34901285a78791054c9c888b1f96f38983e329b181c7b2a09925286

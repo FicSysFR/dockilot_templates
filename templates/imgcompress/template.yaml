@@ -1,0 +1,20 @@
+apiVersion: dockilot.io/repository/v1
+id: imgcompress
+name: Imgcompress
+description: Offline image compression, conversion, and AI background removal for Docker homelabs.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/imgcompress.png
+tags:
+  - media
+  - compress
+  - photo
+  - server
+  - metadata
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: imgcompress (port 5000).
+      Documentation: https://imgcompress.karimzouine.com
+    variables: []
+    sha256: faebb9030df15708e56275ff9f2a96afd857dea25a3aa1d2f269a6b7fa04a97c

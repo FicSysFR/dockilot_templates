@@ -1,0 +1,28 @@
+apiVersion: dockilot.io/repository/v1
+id: kuzzle
+name: Kuzzle
+description: Kuzzle is a generic backend offering the basic building blocks common to every application.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/kuzzle.png
+tags:
+  - backend
+  - api
+  - realtime
+  - websocket
+  - mqtt
+  - rest
+  - sdk
+  - iot
+  - geofencing
+  - low-code
+versions:
+  - version: 2026.11.17
+    compose: compose.yaml
+    releasedAt: 2026-11-17
+    notes: |-
+      Once deployed, give a domain to: kuzzle (port 7512).
+      The policy of the host must allow: the capability SYS_PTRACE, as good as root; kernel parameters.
+      Documentation: https://kuzzle.io
+    variables:
+      - name: DEBUG_SHOW_HIDDEN
+        required: false
+    sha256: fb8124a585e9b04c8ea1a250722f8a9160490f5c4e67fc862199b3a18d71169d

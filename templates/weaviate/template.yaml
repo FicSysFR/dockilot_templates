@@ -1,0 +1,27 @@
+apiVersion: dockilot.io/repository/v1
+id: weaviate
+name: Weaviate
+description: Weaviate is an open-source vector database that stores both objects and vectors, allowing for combining vector search with structured filtering.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/weaviate.png
+tags:
+  - ai
+  - vector-database
+  - semantic-search
+  - machine-learning
+  - bm25
+  - embeddings
+  - llm
+versions:
+  - version: 2026.11.17
+    compose: compose.yaml
+    releasedAt: 2026-11-17
+    notes: |-
+      Once deployed, give a domain to: weaviate (port 8080).
+      Documentation: https://weaviate.io/developers/weaviate
+    variables:
+      - name: SERVICE_PASSWORD_APIKEYS
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+    sha256: 4d1e1c0a75ab131491d3bb63686e702cff0880085a6445a6fc9a28db63a33e1e

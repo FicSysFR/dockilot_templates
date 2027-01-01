@@ -1,0 +1,30 @@
+apiVersion: dockilot.io/repository/v1
+id: joplin
+name: Joplin
+description: Self-hosted sync server for Joplin
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/joplin.png
+tags:
+  - productivity
+  - joplin
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: joplin (port 22300).
+      Default login is "admin@localhost" and password "admin". Change it at once.
+      Documentation: https://github.com/laurent22/joplin/blob/dev/packages/server/README.md
+    variables:
+      - name: SERVICE_PASSWORD_64_POSTGRES
+        description: "64 letters and digits, such as the output of: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: alphanumeric:64
+      - name: SERVICE_USER_POSTGRES
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_URL_JOPLIN
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+    sha256: bfea90fdb6af34f24dae161be11cdbd9bbfaf1cd6981f243554cf5dea5c05eaa

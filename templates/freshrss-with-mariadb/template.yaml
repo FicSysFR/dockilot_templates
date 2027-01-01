@@ -1,0 +1,31 @@
+apiVersion: dockilot.io/repository/v1
+id: freshrss-with-mariadb
+name: Freshrss with MariaDB
+description: A free, self-hostable feed aggregator.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/freshrss.png
+tags:
+  - rss
+  - feed
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: freshrss (port 80).
+      Documentation: https://freshrss.org/index.html
+    variables:
+      - name: SERVICE_USER_MARIADB
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_MARIADB
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_PASSWORD_ROOT
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+    sha256: 18aeb1fcfaf680a8924de38ad2946ffb2b70d2394666f4940ec41f1a72049a46

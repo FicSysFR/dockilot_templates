@@ -1,0 +1,31 @@
+apiVersion: dockilot.io/repository/v1
+id: obsidian
+name: Obsidian
+description: Note-taking app with linking, organizing, and hundreds of plugins - runs in your browser via remote desktop
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/obsidian.svg
+tags:
+  - productivity
+  - notes
+  - obsidian
+  - markdown
+  - desktop
+  - gui
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: obsidian (port 3000).
+      The policy of the host must allow: containers without a security profile.
+      Documentation: https://docs.linuxserver.io/images/docker-obsidian
+    variables:
+      - name: SERVICE_USER_OBSIDIAN
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_OBSIDIAN
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+    sha256: 09518786bf8d94eb2680d1e1a6674385d9d0d4a1cf0a94c58f2521423af70c46

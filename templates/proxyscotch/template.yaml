@@ -1,0 +1,27 @@
+apiVersion: dockilot.io/repository/v1
+id: proxyscotch
+name: Proxyscotch
+description: A simple proxy server created for https://hoppscotch.io - CORS proxy
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/hoppscotch.png
+tags:
+  - proxy
+  - hoppscotch
+  - cors
+versions:
+  - version: 2026.4.6
+    compose: compose.yaml
+    releasedAt: 2026-04-06
+    notes: |-
+      Once deployed, give a domain to: proxyscotch (port 9159).
+      Documentation: https://github.com/hoppscotch/proxyscotch
+    variables:
+      - name: SERVICE_PASSWORD_TOKEN
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: BANNED_OUTPUTS
+        required: false
+      - name: BANNED_DESTS
+        required: false
+    sha256: a187ac413e9cc05876c060fe624edd5a3baffadc59f5df130950c9e3838edcf6

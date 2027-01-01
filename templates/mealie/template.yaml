@@ -1,0 +1,20 @@
+apiVersion: dockilot.io/repository/v1
+id: mealie
+name: Mealie
+description: A recipe manager and meal planner.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/mealie.png
+tags:
+  - productivity
+  - recipe manager
+  - meal planner
+  - cooking
+  - food
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: mealie (port 9000).
+      Documentation: https://docs.mealie.io/
+    variables: []
+    sha256: 351ec3ecee55ea88aaf6b6aedfabe70932c516643a8506a36560153b231be774

@@ -1,0 +1,26 @@
+apiVersion: dockilot.io/repository/v1
+id: drizzle-gateway
+name: Drizzle Gateway
+description: Free self-hosted Drizzle Studio on steroids
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/drizzle.jpeg
+tags:
+  - devtools
+  - drizzle
+  - gateway
+  - self-hosted
+  - open-source
+  - low-code
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: drizzle-gateway (port 4983).
+      Documentation: https://gateway.drizzle.team/
+    variables:
+      - name: SERVICE_PASSWORD_DRIZZLE
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+    sha256: b4cd91f674f793f536f3b4f0dc33306edf3f684211dd4cf73f46625e40dc12cc

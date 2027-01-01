@@ -1,0 +1,32 @@
+apiVersion: dockilot.io/repository/v1
+id: surrealdb
+name: Surrealdb
+description: A scalable, distributed, collaborative, document-graph database for the realtime web.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/surrealdb.svg
+tags:
+  - database
+  - surrealdb
+  - multi-model
+  - sql
+  - nosql
+  - graph
+  - realtime
+  - rocksdb
+versions:
+  - version: 2026.12.16
+    compose: compose.yaml
+    releasedAt: 2026-12-16
+    notes: |-
+      Once deployed, give a domain to: surrealdb (port 8000).
+      Documentation: https://surrealdb.com/docs/surrealdb/installation/running/docker
+    variables:
+      - name: SERVICE_USER_SURREALDB
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_SURREALDB
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+    sha256: 5a5113f07be8064ffb987eec2a3eac56f236ef2f9c7556192b89a2d6ce48d326

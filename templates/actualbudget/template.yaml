@@ -1,0 +1,22 @@
+apiVersion: dockilot.io/repository/v1
+id: actualbudget
+name: Actualbudget
+description: A local-first personal finance app.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/actualbudget.png
+tags:
+  - finance
+  - budgeting
+  - actual
+  - budget
+  - money
+  - expenses
+  - income
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: actual_server (port 5006).
+      Documentation: https://actualbudget.org/docs/install/docker
+    variables: []
+    sha256: f526b86ee9888564e954fa0a143d38448ff29f6faecded0baf67f78b9c5f6274

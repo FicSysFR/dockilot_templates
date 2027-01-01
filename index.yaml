@@ -1,0 +1,1125 @@
+# Written by scripts/coolify-templates of Dockilot: changes made by hand are lost.
+apiVersion: dockilot.io/repository/v1
+templates:
+  - id: 9router
+    url: templates/9router/template.yaml
+    latest: 2026.11.16
+  - id: activepieces
+    url: templates/activepieces/template.yaml
+    latest: 2026.11.16
+  - id: actualbudget
+    url: templates/actualbudget/template.yaml
+    latest: 2026.11.16
+  - id: affine
+    url: templates/affine/template.yaml
+    latest: 2026.11.17
+  - id: airbyte
+    url: templates/airbyte/template.yaml
+    latest: 2026.11.25
+  - id: alexandrie
+    url: templates/alexandrie/template.yaml
+    latest: 2026.11.16
+  - id: altcha
+    url: templates/altcha/template.yaml
+    latest: 2026.11.26
+  - id: anythingllm
+    url: templates/anythingllm/template.yaml
+    latest: 2026.11.17
+  - id: appflowy
+    url: templates/appflowy/template.yaml
+    latest: 2026.11.16
+  - id: apprise-api
+    url: templates/apprise-api/template.yaml
+    latest: 2026.11.16
+  - id: appsmith
+    url: templates/appsmith/template.yaml
+    latest: 2026.11.16
+  - id: appwrite
+    url: templates/appwrite/template.yaml
+    latest: 2026.11.16
+  - id: argilla
+    url: templates/argilla/template.yaml
+    latest: 2026.11.17
+  - id: audiobookshelf
+    url: templates/audiobookshelf/template.yaml
+    latest: 2026.11.16
+  - id: authentik
+    url: templates/authentik/template.yaml
+    latest: 2026.12.29
+  - id: autobase
+    url: templates/autobase/template.yaml
+    latest: 2026.12.29
+  - id: babybuddy
+    url: templates/babybuddy/template.yaml
+    latest: 2026.11.16
+  - id: backrest
+    url: templates/backrest/template.yaml
+    latest: 2026.11.26
+  - id: bento-pdf
+    url: templates/bento-pdf/template.yaml
+    latest: 2026.11.16
+  - id: beszel-agent
+    url: templates/beszel-agent/template.yaml
+    latest: 2026.11.16
+  - id: beszel
+    url: templates/beszel/template.yaml
+    latest: 2026.11.16
+  - id: bitcoin-core
+    url: templates/bitcoin-core/template.yaml
+    latest: 2026.11.16
+  - id: bluesky-pds
+    url: templates/bluesky-pds/template.yaml
+    latest: 2026.11.16
+  - id: bookstack
+    url: templates/bookstack/template.yaml
+    latest: 2026.11.17
+  - id: browserless
+    url: templates/browserless/template.yaml
+    latest: 2026.11.17
+  - id: budibase
+    url: templates/budibase/template.yaml
+    latest: 2026.11.17
+  - id: bugsink
+    url: templates/bugsink/template.yaml
+    latest: 2026.11.3
+  - id: bulwark
+    url: templates/bulwark/template.yaml
+    latest: 2026.11.16
+  - id: buzz
+    url: templates/buzz/template.yaml
+    latest: 2026.11.17
+  - id: calibre-web-automated-book-downloader
+    url: templates/calibre-web-automated-book-downloader/template.yaml
+    latest: 2026.11.16
+  - id: calibre-web
+    url: templates/calibre-web/template.yaml
+    latest: 2026.11.17
+  - id: cap-captcha
+    url: templates/cap-captcha/template.yaml
+    latest: 2026.11.16
+  - id: cap
+    url: templates/cap/template.yaml
+    latest: 2026.4.6
+  - id: castopod
+    url: templates/castopod/template.yaml
+    latest: 2026.11.17
+  - id: celld
+    url: templates/celld/template.yaml
+    latest: 2026.11.17
+  - id: changedetection
+    url: templates/changedetection/template.yaml
+    latest: 2026.11.17
+  - id: chatwoot
+    url: templates/chatwoot/template.yaml
+    latest: 2026.11.17
+  - id: checkmate
+    url: templates/checkmate/template.yaml
+    latest: 2026.11.17
+  - id: chibisafe
+    url: templates/chibisafe/template.yaml
+    latest: 2026.11.16
+  - id: chroma
+    url: templates/chroma/template.yaml
+    latest: 2026.11.16
+  - id: classicpress-with-mariadb
+    url: templates/classicpress-with-mariadb/template.yaml
+    latest: 2026.11.16
+  - id: classicpress-with-mysql
+    url: templates/classicpress-with-mysql/template.yaml
+    latest: 2026.11.16
+  - id: classicpress-without-database
+    url: templates/classicpress-without-database/template.yaml
+    latest: 2026.11.16
+  - id: classroomio
+    url: templates/classroomio/template.yaml
+    latest: 2026.11.25
+  - id: cloudbeaver
+    url: templates/cloudbeaver/template.yaml
+    latest: 2026.11.16
+  - id: cloudflare-ddns
+    url: templates/cloudflare-ddns/template.yaml
+    latest: 2026.11.16
+  - id: cloudflared
+    url: templates/cloudflared/template.yaml
+    latest: 2026.11.16
+  - id: cloudreve
+    url: templates/cloudreve/template.yaml
+    latest: 2026.11.16
+  - id: cockpit
+    url: templates/cockpit/template.yaml
+    latest: 2026.11.17
+  - id: code-server
+    url: templates/code-server/template.yaml
+    latest: 2026.11.16
+  - id: codimd
+    url: templates/codimd/template.yaml
+    latest: 2026.11.17
+  - id: convertx
+    url: templates/convertx/template.yaml
+    latest: 2026.11.16
+  - id: convex
+    url: templates/convex/template.yaml
+    latest: 2026.11.3
+  - id: cryptgeon
+    url: templates/cryptgeon/template.yaml
+    latest: 2026.11.16
+  - id: cyberchef
+    url: templates/cyberchef/template.yaml
+    latest: 2026.11.16
+  - id: dashy
+    url: templates/dashy/template.yaml
+    latest: 2026.11.17
+  - id: databasus
+    url: templates/databasus/template.yaml
+    latest: 2026.12.18
+  - id: dbx
+    url: templates/dbx/template.yaml
+    latest: 2026.11.26
+  - id: deno-kv
+    url: templates/deno-kv/template.yaml
+    latest: 2026.11.17
+  - id: dify
+    url: templates/dify/template.yaml
+    latest: 2026.11.17
+  - id: directus-with-postgresql
+    url: templates/directus-with-postgresql/template.yaml
+    latest: 2026.11.16
+  - id: directus
+    url: templates/directus/template.yaml
+    latest: 2026.11.16
+  - id: diun
+    url: templates/diun/template.yaml
+    latest: 2026.11.16
+  - id: docker-registry
+    url: templates/docker-registry/template.yaml
+    latest: 2026.1.5
+  - id: docling
+    url: templates/docling/template.yaml
+    latest: 2026.11.16
+  - id: docmost
+    url: templates/docmost/template.yaml
+    latest: 2026.11.17
+  - id: documenso
+    url: templates/documenso/template.yaml
+    latest: 2026.11.16
+  - id: docuseal-with-postgres
+    url: templates/docuseal-with-postgres/template.yaml
+    latest: 2026.11.17
+  - id: docuseal
+    url: templates/docuseal/template.yaml
+    latest: 2026.11.16
+  - id: dograh
+    url: templates/dograh/template.yaml
+    latest: 2026.11.25
+  - id: dokuwiki
+    url: templates/dokuwiki/template.yaml
+    latest: 2026.11.17
+  - id: dolibarr
+    url: templates/dolibarr/template.yaml
+    latest: 2026.11.16
+  - id: dozzle-with-auth
+    url: templates/dozzle-with-auth/template.yaml
+    latest: 2026.12.14
+  - id: dozzle
+    url: templates/dozzle/template.yaml
+    latest: 2026.11.16
+  - id: drizzle-gateway
+    url: templates/drizzle-gateway/template.yaml
+    latest: 2026.11.16
+  - id: drupal-with-postgresql
+    url: templates/drupal-with-postgresql/template.yaml
+    latest: 2026.11.16
+  - id: duplicati
+    url: templates/duplicati/template.yaml
+    latest: 2026.11.16
+  - id: easyappointments
+    url: templates/easyappointments/template.yaml
+    latest: 2026.11.16
+  - id: elasticsearch-with-kibana
+    url: templates/elasticsearch-with-kibana/template.yaml
+    latest: 2026.11.16
+  - id: elasticsearch
+    url: templates/elasticsearch/template.yaml
+    latest: 2025.8.18
+  - id: electricsql
+    url: templates/electricsql/template.yaml
+    latest: 2026.11.16
+  - id: emby
+    url: templates/emby/template.yaml
+    latest: 2026.11.17
+  - id: embystat
+    url: templates/embystat/template.yaml
+    latest: 2026.11.17
+  - id: emqx-enterprise
+    url: templates/emqx-enterprise/template.yaml
+    latest: 2026.11.16
+  - id: engram
+    url: templates/engram/template.yaml
+    latest: 2026.11.16
+  - id: ente-photos-with-s3
+    url: templates/ente-photos-with-s3/template.yaml
+    latest: 2026.11.3
+  - id: ente-photos
+    url: templates/ente-photos/template.yaml
+    latest: 2026.11.3
+  - id: esphome
+    url: templates/esphome/template.yaml
+    latest: 2026.11.16
+  - id: espocrm
+    url: templates/espocrm/template.yaml
+    latest: 2026.10.22
+  - id: evolution-api
+    url: templates/evolution-api/template.yaml
+    latest: 2026.12.29
+  - id: excalidraw
+    url: templates/excalidraw/template.yaml
+    latest: 2026.11.17
+  - id: executor
+    url: templates/executor/template.yaml
+    latest: 2026.12.29
+  - id: faraday
+    url: templates/faraday/template.yaml
+    latest: 2026.11.16
+  - id: fider
+    url: templates/fider/template.yaml
+    latest: 2026.11.17
+  - id: fileflows
+    url: templates/fileflows/template.yaml
+    latest: 2026.12.30
+  - id: firefly
+    url: templates/firefly/template.yaml
+    latest: 2026.11.17
+  - id: firefox
+    url: templates/firefox/template.yaml
+    latest: 2026.11.16
+  - id: fizzy
+    url: templates/fizzy/template.yaml
+    latest: 2025.12.3
+  - id: flipt
+    url: templates/flipt/template.yaml
+    latest: 2026.12.29
+  - id: flowise-with-databases
+    url: templates/flowise-with-databases/template.yaml
+    latest: 2026.12.29
+  - id: flowise
+    url: templates/flowise/template.yaml
+    latest: 2026.12.29
+  - id: forgejo-with-mariadb
+    url: templates/forgejo-with-mariadb/template.yaml
+    latest: 2026.11.16
+  - id: forgejo-with-mysql
+    url: templates/forgejo-with-mysql/template.yaml
+    latest: 2026.11.16
+  - id: forgejo-with-postgresql
+    url: templates/forgejo-with-postgresql/template.yaml
+    latest: 2026.11.16
+  - id: forgejo-with-runner-with-mariadb
+    url: templates/forgejo-with-runner-with-mariadb/template.yaml
+    latest: 2026.11.16
+  - id: forgejo-with-runner-with-mysql
+    url: templates/forgejo-with-runner-with-mysql/template.yaml
+    latest: 2026.11.16
+  - id: forgejo-with-runner-with-postgresql
+    url: templates/forgejo-with-runner-with-postgresql/template.yaml
+    latest: 2026.11.16
+  - id: forgejo-with-runner
+    url: templates/forgejo-with-runner/template.yaml
+    latest: 2026.11.16
+  - id: forgejo
+    url: templates/forgejo/template.yaml
+    latest: 2026.11.16
+  - id: formbricks
+    url: templates/formbricks/template.yaml
+    latest: 2026.11.17
+  - id: foundryvtt
+    url: templates/foundryvtt/template.yaml
+    latest: 2026.12.14
+  - id: freescout
+    url: templates/freescout/template.yaml
+    latest: 2026.11.16
+  - id: freshrss-with-mariadb
+    url: templates/freshrss-with-mariadb/template.yaml
+    latest: 2026.11.16
+  - id: freshrss-with-mysql
+    url: templates/freshrss-with-mysql/template.yaml
+    latest: 2026.11.16
+  - id: freshrss-with-postgresql
+    url: templates/freshrss-with-postgresql/template.yaml
+    latest: 2026.11.17
+  - id: freshrss
+    url: templates/freshrss/template.yaml
+    latest: 2026.11.16
+  - id: garage
+    url: templates/garage/template.yaml
+    latest: 2026.11.16
+  - id: getoutline
+    url: templates/getoutline/template.yaml
+    latest: 2026.11.16
+  - id: ghost
+    url: templates/ghost/template.yaml
+    latest: 2026.11.16
+  - id: gitea-runner
+    url: templates/gitea-runner/template.yaml
+    latest: 2026.11.17
+  - id: gitea-with-mariadb
+    url: templates/gitea-with-mariadb/template.yaml
+    latest: 2026.11.16
+  - id: gitea-with-mysql
+    url: templates/gitea-with-mysql/template.yaml
+    latest: 2026.11.16
+  - id: gitea-with-postgresql
+    url: templates/gitea-with-postgresql/template.yaml
+    latest: 2026.11.17
+  - id: gitea
+    url: templates/gitea/template.yaml
+    latest: 2026.11.16
+  - id: github-runner
+    url: templates/github-runner/template.yaml
+    latest: 2025.8.17
+  - id: gitlab
+    url: templates/gitlab/template.yaml
+    latest: 2026.11.16
+  - id: glance
+    url: templates/glance/template.yaml
+    latest: 2026.11.16
+  - id: glances
+    url: templates/glances/template.yaml
+    latest: 2026.11.17
+  - id: glitchtip
+    url: templates/glitchtip/template.yaml
+    latest: 2026.11.16
+  - id: glpi
+    url: templates/glpi/template.yaml
+    latest: 2026.11.16
+  - id: goatcounter
+    url: templates/goatcounter/template.yaml
+    latest: 2026.11.17
+  - id: gotenberg
+    url: templates/gotenberg/template.yaml
+    latest: 2026.11.19
+  - id: gotify
+    url: templates/gotify/template.yaml
+    latest: 2026.11.16
+  - id: gowa
+    url: templates/gowa/template.yaml
+    latest: 2026.11.16
+  - id: grafana-with-postgresql
+    url: templates/grafana-with-postgresql/template.yaml
+    latest: 2026.11.17
+  - id: grafana
+    url: templates/grafana/template.yaml
+    latest: 2026.11.17
+  - id: gramps-web
+    url: templates/gramps-web/template.yaml
+    latest: 2026.12.14
+  - id: grimmory
+    url: templates/grimmory/template.yaml
+    latest: 2026.11.17
+  - id: grist
+    url: templates/grist/template.yaml
+    latest: 2026.11.17
+  - id: grocy
+    url: templates/grocy/template.yaml
+    latest: 2026.10.22
+  - id: hatchet
+    url: templates/hatchet/template.yaml
+    latest: 2026.11.17
+  - id: healthchecks
+    url: templates/healthchecks/template.yaml
+    latest: 2026.11.16
+  - id: heimdall
+    url: templates/heimdall/template.yaml
+    latest: 2026.11.17
+  - id: hermes-agent-with-webui
+    url: templates/hermes-agent-with-webui/template.yaml
+    latest: 2026.11.16
+  - id: hermes-agent
+    url: templates/hermes-agent/template.yaml
+    latest: 2026.11.16
+  - id: heyform
+    url: templates/heyform/template.yaml
+    latest: 2026.11.17
+  - id: hi-events
+    url: templates/hi-events/template.yaml
+    latest: 2026.11.16
+  - id: homarr
+    url: templates/homarr/template.yaml
+    latest: 2026.11.16
+  - id: home-assistant
+    url: templates/home-assistant/template.yaml
+    latest: 2026.11.16
+  - id: homebox
+    url: templates/homebox/template.yaml
+    latest: 2026.11.16
+  - id: homepage
+    url: templates/homepage/template.yaml
+    latest: 2026.12.29
+  - id: honcho
+    url: templates/honcho/template.yaml
+    latest: 2026.11.16
+  - id: hoppscotch
+    url: templates/hoppscotch/template.yaml
+    latest: 2026.11.16
+  - id: imgcompress
+    url: templates/imgcompress/template.yaml
+    latest: 2026.11.16
+  - id: immich
+    url: templates/immich/template.yaml
+    latest: 2026.11.17
+  - id: infisical
+    url: templates/infisical/template.yaml
+    latest: 2026.11.16
+  - id: influxdb
+    url: templates/influxdb/template.yaml
+    latest: 2026.11.16
+  - id: inngest
+    url: templates/inngest/template.yaml
+    latest: 2026.11.16
+  - id: invoice-ninja
+    url: templates/invoice-ninja/template.yaml
+    latest: 2026.10.22
+  - id: it-tools
+    url: templates/it-tools/template.yaml
+    latest: 2026.11.17
+  - id: jean
+    url: templates/jean/template.yaml
+    latest: 2026.11.16
+  - id: jellyfin
+    url: templates/jellyfin/template.yaml
+    latest: 2026.5.12
+  - id: jenkins
+    url: templates/jenkins/template.yaml
+    latest: 2026.11.16
+  - id: jitsi
+    url: templates/jitsi/template.yaml
+    latest: 2026.11.17
+  - id: joomla-with-mariadb
+    url: templates/joomla-with-mariadb/template.yaml
+    latest: 2026.11.16
+  - id: joplin
+    url: templates/joplin/template.yaml
+    latest: 2026.11.16
+  - id: jupyter-notebook-python
+    url: templates/jupyter-notebook-python/template.yaml
+    latest: 2026.11.17
+  - id: karakeep
+    url: templates/karakeep/template.yaml
+    latest: 2026.11.17
+  - id: keycloak-with-postgres
+    url: templates/keycloak-with-postgres/template.yaml
+    latest: 2026.11.16
+  - id: keycloak
+    url: templates/keycloak/template.yaml
+    latest: 2026.11.16
+  - id: kimai
+    url: templates/kimai/template.yaml
+    latest: 2026.11.16
+  - id: kuzzle
+    url: templates/kuzzle/template.yaml
+    latest: 2026.11.17
+  - id: labelstudio
+    url: templates/labelstudio/template.yaml
+    latest: 2026.11.17
+  - id: langflow
+    url: templates/langflow/template.yaml
+    latest: 2026.11.16
+  - id: langfuse
+    url: templates/langfuse/template.yaml
+    latest: 2026.12.14
+  - id: leantime
+    url: templates/leantime/template.yaml
+    latest: 2026.11.16
+  - id: librechat
+    url: templates/librechat/template.yaml
+    latest: 2026.11.16
+  - id: libreoffice
+    url: templates/libreoffice/template.yaml
+    latest: 2026.11.17
+  - id: librespeed
+    url: templates/librespeed/template.yaml
+    latest: 2026.11.17
+  - id: libretranslate
+    url: templates/libretranslate/template.yaml
+    latest: 2026.11.17
+  - id: lidarr
+    url: templates/lidarr/template.yaml
+    latest: 2026.9.3
+  - id: limesurvey
+    url: templates/limesurvey/template.yaml
+    latest: 2026.11.16
+  - id: linkding-plus
+    url: templates/linkding-plus/template.yaml
+    latest: 2026.11.17
+  - id: linkding
+    url: templates/linkding/template.yaml
+    latest: 2026.11.17
+  - id: linkwarden
+    url: templates/linkwarden/template.yaml
+    latest: 2026.11.17
+  - id: listmonk
+    url: templates/listmonk/template.yaml
+    latest: 2026.11.16
+  - id: litellm
+    url: templates/litellm/template.yaml
+    latest: 2026.11.16
+  - id: livekit
+    url: templates/livekit/template.yaml
+    latest: 2026.11.26
+  - id: lobe-chat
+    url: templates/lobe-chat/template.yaml
+    latest: 2026.11.17
+  - id: logto
+    url: templates/logto/template.yaml
+    latest: 2026.11.17
+  - id: lowcoder
+    url: templates/lowcoder/template.yaml
+    latest: 2026.11.16
+  - id: mage-ai
+    url: templates/mage-ai/template.yaml
+    latest: 2026.11.16
+  - id: mailpit
+    url: templates/mailpit/template.yaml
+    latest: 2026.11.16
+  - id: marimo
+    url: templates/marimo/template.yaml
+    latest: 2026.11.16
+  - id: martin
+    url: templates/martin/template.yaml
+    latest: 2026.12.29
+  - id: matrix-synapse-with-postgresql
+    url: templates/matrix-synapse-with-postgresql/template.yaml
+    latest: 2026.11.17
+  - id: matrix-synapse-with-sqlite
+    url: templates/matrix-synapse-with-sqlite/template.yaml
+    latest: 2026.11.17
+  - id: mattermost
+    url: templates/mattermost/template.yaml
+    latest: 2026.11.17
+  - id: mcphub
+    url: templates/mcphub/template.yaml
+    latest: 2026.11.25
+  - id: mealie
+    url: templates/mealie/template.yaml
+    latest: 2026.11.16
+  - id: mediawiki
+    url: templates/mediawiki/template.yaml
+    latest: 2026.11.16
+  - id: meilisearch
+    url: templates/meilisearch/template.yaml
+    latest: 2026.11.17
+  - id: memos
+    url: templates/memos/template.yaml
+    latest: 2026.11.16
+  - id: metabase
+    url: templates/metabase/template.yaml
+    latest: 2026.11.16
+  - id: metamcp
+    url: templates/metamcp/template.yaml
+    latest: 2026.11.17
+  - id: metube
+    url: templates/metube/template.yaml
+    latest: 2026.11.16
+  - id: mindsdb
+    url: templates/mindsdb/template.yaml
+    latest: 2026.11.17
+  - id: minecraft
+    url: templates/minecraft/template.yaml
+    latest: 2026.11.17
+  - id: miniflux
+    url: templates/miniflux/template.yaml
+    latest: 2026.11.17
+  - id: mixpost
+    url: templates/mixpost/template.yaml
+    latest: 2026.11.17
+  - id: monica
+    url: templates/monica/template.yaml
+    latest: 2026.11.25
+  - id: mosquitto
+    url: templates/mosquitto/template.yaml
+    latest: 2026.11.16
+  - id: n8n-with-postgres-and-worker
+    url: templates/n8n-with-postgres-and-worker/template.yaml
+    latest: 2026.11.16
+  - id: n8n-with-postgres-worker-and-ai-assistant
+    url: templates/n8n-with-postgres-worker-and-ai-assistant/template.yaml
+    latest: 2026.11.19
+  - id: n8n-with-postgresql
+    url: templates/n8n-with-postgresql/template.yaml
+    latest: 2026.11.16
+  - id: n8n
+    url: templates/n8n/template.yaml
+    latest: 2026.11.16
+  - id: navidrome
+    url: templates/navidrome/template.yaml
+    latest: 2026.11.16
+  - id: neon-ws-proxy
+    url: templates/neon-ws-proxy/template.yaml
+    latest: 2026.11.17
+  - id: netbird-client
+    url: templates/netbird-client/template.yaml
+    latest: 2026.11.19
+  - id: netbird-proxy
+    url: templates/netbird-proxy/template.yaml
+    latest: 2026.11.19
+  - id: netbird
+    url: templates/netbird/template.yaml
+    latest: 2026.11.19
+  - id: newapi
+    url: templates/newapi/template.yaml
+    latest: 2026.11.17
+  - id: newt-pangolin
+    url: templates/newt-pangolin/template.yaml
+    latest: 2026.11.16
+  - id: next-image-transformation
+    url: templates/next-image-transformation/template.yaml
+    latest: 2026.11.17
+  - id: nextcloud-with-mariadb
+    url: templates/nextcloud-with-mariadb/template.yaml
+    latest: 2026.11.17
+  - id: nextcloud-with-mysql
+    url: templates/nextcloud-with-mysql/template.yaml
+    latest: 2026.11.16
+  - id: nextcloud-with-postgres
+    url: templates/nextcloud-with-postgres/template.yaml
+    latest: 2026.11.17
+  - id: nextcloud
+    url: templates/nextcloud/template.yaml
+    latest: 2026.11.16
+  - id: nexus-arm
+    url: templates/nexus-arm/template.yaml
+    latest: 2026.12.14
+  - id: nexus
+    url: templates/nexus/template.yaml
+    latest: 2026.12.14
+  - id: nitropage-with-postgresql
+    url: templates/nitropage-with-postgresql/template.yaml
+    latest: 2026.11.17
+  - id: nitropage
+    url: templates/nitropage/template.yaml
+    latest: 2026.11.17
+  - id: nocobase
+    url: templates/nocobase/template.yaml
+    latest: 2026.11.16
+  - id: nocodb
+    url: templates/nocodb/template.yaml
+    latest: 2026.11.16
+  - id: nodebb
+    url: templates/nodebb/template.yaml
+    latest: 2026.11.17
+  - id: notifuse
+    url: templates/notifuse/template.yaml
+    latest: 2026.11.26
+  - id: ntfy
+    url: templates/ntfy/template.yaml
+    latest: 2026.11.16
+  - id: obsidian-livesync
+    url: templates/obsidian-livesync/template.yaml
+    latest: 2026.11.16
+  - id: obsidian
+    url: templates/obsidian/template.yaml
+    latest: 2026.11.16
+  - id: odoo
+    url: templates/odoo/template.yaml
+    latest: 2026.11.16
+  - id: ollama-with-open-webui
+    url: templates/ollama-with-open-webui/template.yaml
+    latest: 2026.11.17
+  - id: once-campfire
+    url: templates/once-campfire/template.yaml
+    latest: 2026.11.17
+  - id: onedev
+    url: templates/onedev/template.yaml
+    latest: 2026.11.16
+  - id: onetimesecret
+    url: templates/onetimesecret/template.yaml
+    latest: 2026.11.16
+  - id: open-archiver
+    url: templates/open-archiver/template.yaml
+    latest: 2026.11.17
+  - id: open-webui
+    url: templates/open-webui/template.yaml
+    latest: 2026.11.17
+  - id: openclaw
+    url: templates/openclaw/template.yaml
+    latest: 2026.12.29
+  - id: openobserve
+    url: templates/openobserve/template.yaml
+    latest: 2026.11.16
+  - id: openpanel
+    url: templates/openpanel/template.yaml
+    latest: 2026.11.17
+  - id: opensearch
+    url: templates/opensearch/template.yaml
+    latest: 2026.11.25
+  - id: openwa-with-postgresql-and-redis
+    url: templates/openwa-with-postgresql-and-redis/template.yaml
+    latest: 2026.11.16
+  - id: openwa
+    url: templates/openwa/template.yaml
+    latest: 2026.11.16
+  - id: opnform
+    url: templates/opnform/template.yaml
+    latest: 2026.11.16
+  - id: orbit
+    url: templates/orbit/template.yaml
+    latest: 2026.11.16
+  - id: organizr
+    url: templates/organizr/template.yaml
+    latest: 2026.10.22
+  - id: overseerr
+    url: templates/overseerr/template.yaml
+    latest: 2026.11.17
+  - id: owlee
+    url: templates/owlee/template.yaml
+    latest: 2026.12.16
+  - id: pairdrop
+    url: templates/pairdrop/template.yaml
+    latest: 2026.11.16
+  - id: palworld
+    url: templates/palworld/template.yaml
+    latest: 2026.12.29
+  - id: paperless
+    url: templates/paperless/template.yaml
+    latest: 2026.11.17
+  - id: passbolt
+    url: templates/passbolt/template.yaml
+    latest: 2026.11.16
+  - id: paymenter
+    url: templates/paymenter/template.yaml
+    latest: 2026.12.29
+  - id: peertube
+    url: templates/peertube/template.yaml
+    latest: 2026.11.16
+  - id: penpot-with-s3
+    url: templates/penpot-with-s3/template.yaml
+    latest: 2026.12.27
+  - id: penpot
+    url: templates/penpot/template.yaml
+    latest: 2026.12.27
+  - id: pgadmin
+    url: templates/pgadmin/template.yaml
+    latest: 2026.11.16
+  - id: pgbackweb
+    url: templates/pgbackweb/template.yaml
+    latest: 2026.11.17
+  - id: phpmyadmin
+    url: templates/phpmyadmin/template.yaml
+    latest: 2026.11.16
+  - id: pi-hole
+    url: templates/pi-hole/template.yaml
+    latest: 2026.11.28
+  - id: plane
+    url: templates/plane/template.yaml
+    latest: 2026.11.16
+  - id: plex
+    url: templates/plex/template.yaml
+    latest: 2026.11.16
+  - id: plunk
+    url: templates/plunk/template.yaml
+    latest: 2026.11.15
+  - id: pocket-id-with-postgresql
+    url: templates/pocket-id-with-postgresql/template.yaml
+    latest: 2026.11.16
+  - id: pocket-id
+    url: templates/pocket-id/template.yaml
+    latest: 2026.11.16
+  - id: pocketbase
+    url: templates/pocketbase/template.yaml
+    latest: 2026.11.16
+  - id: portabase
+    url: templates/portabase/template.yaml
+    latest: 2026.11.16
+  - id: portainer
+    url: templates/portainer/template.yaml
+    latest: 2026.11.16
+  - id: postiz
+    url: templates/postiz/template.yaml
+    latest: 2026.11.25
+  - id: prefect
+    url: templates/prefect/template.yaml
+    latest: 2025.8.17
+  - id: privatebin
+    url: templates/privatebin/template.yaml
+    latest: 2026.11.17
+  - id: prowlarr
+    url: templates/prowlarr/template.yaml
+    latest: 2026.11.16
+  - id: proxyscotch
+    url: templates/proxyscotch/template.yaml
+    latest: 2026.4.6
+  - id: pterodactyl-panel
+    url: templates/pterodactyl-panel/template.yaml
+    latest: 2026.11.16
+  - id: pterodactyl-with-wings
+    url: templates/pterodactyl-with-wings/template.yaml
+    latest: 2026.12.19
+  - id: pydio-cells
+    url: templates/pydio-cells/template.yaml
+    latest: 2026.11.16
+  - id: qbittorrent
+    url: templates/qbittorrent/template.yaml
+    latest: 2026.11.22
+  - id: qdrant
+    url: templates/qdrant/template.yaml
+    latest: 2026.11.16
+  - id: rabbitmq
+    url: templates/rabbitmq/template.yaml
+    latest: 2026.11.17
+  - id: radarr
+    url: templates/radarr/template.yaml
+    latest: 2026.11.17
+  - id: rallly
+    url: templates/rallly/template.yaml
+    latest: 2026.11.16
+  - id: reactive-resume
+    url: templates/reactive-resume/template.yaml
+    latest: 2026.10.23
+  - id: readeck
+    url: templates/readeck/template.yaml
+    latest: 2026.11.16
+  - id: redis-insight
+    url: templates/redis-insight/template.yaml
+    latest: 2026.12.30
+  - id: redlib
+    url: templates/redlib/template.yaml
+    latest: 2025.8.17
+  - id: redmine
+    url: templates/redmine/template.yaml
+    latest: 2026.11.16
+  - id: rivet-engine
+    url: templates/rivet-engine/template.yaml
+    latest: 2026.11.16
+  - id: rocketchat
+    url: templates/rocketchat/template.yaml
+    latest: 2026.11.16
+  - id: rybbit
+    url: templates/rybbit/template.yaml
+    latest: 2026.11.17
+  - id: ryot
+    url: templates/ryot/template.yaml
+    latest: 2026.11.17
+  - id: satisfactory
+    url: templates/satisfactory/template.yaml
+    latest: 2026.11.16
+  - id: seafile
+    url: templates/seafile/template.yaml
+    latest: 2026.11.16
+  - id: searxng
+    url: templates/searxng/template.yaml
+    latest: 2026.11.17
+  - id: seaweedfs
+    url: templates/seaweedfs/template.yaml
+    latest: 2026.11.16
+  - id: sequin
+    url: templates/sequin/template.yaml
+    latest: 2026.11.17
+  - id: sessy
+    url: templates/sessy/template.yaml
+    latest: 2026.1.14
+  - id: sftpgo
+    url: templates/sftpgo/template.yaml
+    latest: 2026.4.6
+  - id: shlink
+    url: templates/shlink/template.yaml
+    latest: 2026.11.16
+  - id: shoutrrr
+    url: templates/shoutrrr/template.yaml
+    latest: 2026.12.18
+  - id: signoz
+    url: templates/signoz/template.yaml
+    latest: 2026.11.16
+  - id: silverbullet
+    url: templates/silverbullet/template.yaml
+    latest: 2026.12.29
+  - id: simstudio
+    url: templates/simstudio/template.yaml
+    latest: 2026.11.25
+  - id: siyuan
+    url: templates/siyuan/template.yaml
+    latest: 2026.11.16
+  - id: slash
+    url: templates/slash/template.yaml
+    latest: 2026.11.17
+  - id: snipe-it
+    url: templates/snipe-it/template.yaml
+    latest: 2026.10.22
+  - id: soju
+    url: templates/soju/template.yaml
+    latest: 2026.11.16
+  - id: soketi
+    url: templates/soketi/template.yaml
+    latest: 2026.11.17
+  - id: sonarr
+    url: templates/sonarr/template.yaml
+    latest: 2026.11.17
+  - id: spacebot
+    url: templates/spacebot/template.yaml
+    latest: 2026.11.17
+  - id: sparkyfitness
+    url: templates/sparkyfitness/template.yaml
+    latest: 2026.11.16
+  - id: stalwart
+    url: templates/stalwart/template.yaml
+    latest: 2026.11.16
+  - id: statusnook
+    url: templates/statusnook/template.yaml
+    latest: 2026.11.17
+  - id: stirling-pdf
+    url: templates/stirling-pdf/template.yaml
+    latest: 2026.11.16
+  - id: strapi
+    url: templates/strapi/template.yaml
+    latest: 2026.11.17
+  - id: supabase
+    url: templates/supabase/template.yaml
+    latest: 2026.11.19
+  - id: superplane
+    url: templates/superplane/template.yaml
+    latest: 2026.11.25
+  - id: superset-with-postgresql
+    url: templates/superset-with-postgresql/template.yaml
+    latest: 2026.11.17
+  - id: supertokens-with-mysql
+    url: templates/supertokens-with-mysql/template.yaml
+    latest: 2026.11.17
+  - id: supertokens-with-postgresql
+    url: templates/supertokens-with-postgresql/template.yaml
+    latest: 2026.11.17
+  - id: sure
+    url: templates/sure/template.yaml
+    latest: 2026.11.16
+  - id: surrealdb
+    url: templates/surrealdb/template.yaml
+    latest: 2026.12.16
+  - id: syncthing
+    url: templates/syncthing/template.yaml
+    latest: 2026.11.16
+  - id: tailscale-client
+    url: templates/tailscale-client/template.yaml
+    latest: 2026.11.16
+  - id: teable
+    url: templates/teable/template.yaml
+    latest: 2026.11.17
+  - id: termix
+    url: templates/termix/template.yaml
+    latest: 2026.11.16
+  - id: terraria-server
+    url: templates/terraria-server/template.yaml
+    latest: 2026.11.16
+  - id: tolgee
+    url: templates/tolgee/template.yaml
+    latest: 2026.11.17
+  - id: traccar
+    url: templates/traccar/template.yaml
+    latest: 2026.11.16
+  - id: trailbase
+    url: templates/trailbase/template.yaml
+    latest: 2026.11.16
+  - id: transmission
+    url: templates/transmission/template.yaml
+    latest: 2026.11.16
+  - id: trigger
+    url: templates/trigger/template.yaml
+    latest: 2026.11.19
+  - id: triliumnext
+    url: templates/triliumnext/template.yaml
+    latest: 2026.11.16
+  - id: twenty
+    url: templates/twenty/template.yaml
+    latest: 2026.11.16
+  - id: typesense
+    url: templates/typesense/template.yaml
+    latest: 2026.11.17
+  - id: umami
+    url: templates/umami/template.yaml
+    latest: 2026.11.16
+  - id: unleash-with-postgresql
+    url: templates/unleash-with-postgresql/template.yaml
+    latest: 2026.12.14
+  - id: unleash-without-database
+    url: templates/unleash-without-database/template.yaml
+    latest: 2026.12.14
+  - id: unstructured
+    url: templates/unstructured/template.yaml
+    latest: 2026.11.17
+  - id: uptime-kuma-with-mariadb
+    url: templates/uptime-kuma-with-mariadb/template.yaml
+    latest: 2026.1.8
+  - id: uptime-kuma-with-mysql
+    url: templates/uptime-kuma-with-mysql/template.yaml
+    latest: 2026.1.8
+  - id: uptime-kuma
+    url: templates/uptime-kuma/template.yaml
+    latest: 2026.1.8
+  - id: usesend
+    url: templates/usesend/template.yaml
+    latest: 2026.11.16
+  - id: vault
+    url: templates/vault/template.yaml
+    latest: 2026.12.29
+  - id: vaultwarden
+    url: templates/vaultwarden/template.yaml
+    latest: 2026.11.16
+  - id: vert
+    url: templates/vert/template.yaml
+    latest: 2025.8.17
+  - id: vikunja-with-postgresql
+    url: templates/vikunja-with-postgresql/template.yaml
+    latest: 2026.11.17
+  - id: vikunja
+    url: templates/vikunja/template.yaml
+    latest: 2026.11.20
+  - id: wakapi
+    url: templates/wakapi/template.yaml
+    latest: 2026.11.17
+  - id: weaviate
+    url: templates/weaviate/template.yaml
+    latest: 2026.11.17
+  - id: web-check
+    url: templates/web-check/template.yaml
+    latest: 2026.11.17
+  - id: weblate
+    url: templates/weblate/template.yaml
+    latest: 2026.11.17
+  - id: whoogle
+    url: templates/whoogle/template.yaml
+    latest: 2026.11.17
+  - id: wikijs
+    url: templates/wikijs/template.yaml
+    latest: 2026.11.16
+  - id: windmill
+    url: templates/windmill/template.yaml
+    latest: 2026.11.17
+  - id: wings
+    url: templates/wings/template.yaml
+    latest: 2026.12.19
+  - id: wireguard-easy
+    url: templates/wireguard-easy/template.yaml
+    latest: 2026.11.17
+  - id: wordpress-with-mariadb
+    url: templates/wordpress-with-mariadb/template.yaml
+    latest: 2026.11.16
+  - id: wordpress-with-mysql
+    url: templates/wordpress-with-mysql/template.yaml
+    latest: 2026.11.16
+  - id: wordpress-with-openlitespeed
+    url: templates/wordpress-with-openlitespeed/template.yaml
+    latest: 2026.11.19
+  - id: wordpress-without-database
+    url: templates/wordpress-without-database/template.yaml
+    latest: 2026.11.16
+  - id: yamtrack-with-postgresql
+    url: templates/yamtrack-with-postgresql/template.yaml
+    latest: 2026.11.17
+  - id: yamtrack
+    url: templates/yamtrack/template.yaml
+    latest: 2026.11.17
+  - id: zammad
+    url: templates/zammad/template.yaml
+    latest: 2026.11.25
+  - id: zero
+    url: templates/zero/template.yaml
+    latest: 2026.11.16
+  - id: zipline
+    url: templates/zipline/template.yaml
+    latest: 2026.11.16

@@ -1,0 +1,51 @@
+apiVersion: dockilot.io/repository/v1
+id: seafile
+name: Seafile
+description: Open source cloud storage system for file sync, share and document collaboration
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/seafile.svg
+tags:
+  - storage
+  - file-manager
+  - file-sharing
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: seafile (port 80, the address of SERVICE_FQDN_SEAFILE and SERVICE_URL_SEAFILE); seadoc (port 80, the address of SERVICE_URL_SEADOC).
+      Documentation: https://manual.seafile.com
+    variables:
+      - name: SERVICE_FQDN_SEAFILE
+        description: Public domain alone, such as app.example.com
+        required: true
+      - name: SERVICE_PASSWORD_MYSQLROOT
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_USER_MYSQL
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_MYSQL
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_PASSWORD_ADMIN
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_PASSWORD_64_JWT
+        description: "64 letters and digits, such as the output of: openssl rand -hex 32"
+        required: true
+        secret: true
+        generate: alphanumeric:64
+      - name: SERVICE_URL_SEAFILE
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: SERVICE_URL_SEADOC
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+    sha256: 67a9deed65b80181bdf7a13f10bbe90f690e3ac77edfec84a1030e7e2cd86419

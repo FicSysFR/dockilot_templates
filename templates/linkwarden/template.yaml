@@ -1,0 +1,43 @@
+apiVersion: dockilot.io/repository/v1
+id: linkwarden
+name: Linkwarden
+description: A self-hostable collaborative bookmark manager to collect, organize, and preserve web pages.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/linkwarden.svg
+tags:
+  - productivity
+  - bookmarks
+  - collaboration
+  - archive
+  - links
+  - self-hosted
+versions:
+  - version: 2026.11.17
+    compose: compose.yaml
+    releasedAt: 2026-11-17
+    notes: |-
+      Once deployed, give a domain to: linkwarden (port 3000).
+      Documentation: https://docs.linkwarden.app/self-hosting/setup
+    variables:
+      - name: SERVICE_URL_LINKWARDEN
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: SERVICE_PASSWORD_LINKWARDENNEXTAUTH
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_PASSWORD_MEILI
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_USER_POSTGRES
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_POSTGRES
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+    sha256: 81030dc5246fecf732a0a47cafd90005746a12c4e43bebcf1f0e3fc11c360308

@@ -1,0 +1,28 @@
+apiVersion: dockilot.io/repository/v1
+id: qdrant
+name: Qdrant
+description: Qdrant is a vector similarity search engine that provides a production-ready service with a convenient API to store, search, and manage points (i.e. vectors) with an additional payload.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/qdrant.png
+tags:
+  - database
+  - ai
+  - vector-database
+  - semantic-search
+  - machine-learning
+  - bm25
+  - embeddings
+  - llm
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: qdrant (port 6333).
+      Documentation: https://qdrant.tech/documentation/
+    variables:
+      - name: SERVICE_PASSWORD_QDRANTAPIKEY
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+    sha256: ce338258ab3efa18bf098bbb808fee09019ea1b907714584c791ec088a3cab07

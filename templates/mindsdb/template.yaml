@@ -1,0 +1,44 @@
+apiVersion: dockilot.io/repository/v1
+id: mindsdb
+name: Mindsdb
+description: MindsDB is the platform for building AI from enterprise data, enabling smarter organizations.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/mindsdb.svg
+tags:
+  - ai
+  - mysql
+  - postgresdb
+  - machine-learning
+versions:
+  - version: 2026.11.17
+    compose: compose.yaml
+    releasedAt: 2026-11-17
+    notes: |-
+      Once deployed, give a domain to: mindsdb (port 47334); mindsdb (port 47335, path /api).
+      Coolify marks this template as outdated.
+      Documentation: https://docs.mindsdb.com/what-is-mindsdb
+    variables:
+      - name: FLASK_DEBUG
+        description: This will make sure http requests are logged regardless of log level
+        required: false
+      - name: OPENAI_API_KEY
+        required: false
+        secret: true
+        generate: none
+      - name: LANGFUSE_HOST
+        required: false
+      - name: LANGFUSE_PUBLIC_KEY
+        required: false
+      - name: LANGFUSE_SECRET_KEY
+        required: false
+        secret: true
+        generate: none
+      - name: SERVICE_USER_POSTGRES
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_POSTGRES
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+    sha256: ef7a90bd0e368550972a1986f5c51b976ffca3e4233ca662f983c379d3b3a1ad

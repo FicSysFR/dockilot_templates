@@ -1,0 +1,25 @@
+apiVersion: dockilot.io/repository/v1
+id: appsmith
+name: Appsmith
+description: A low-code application platform for building internal tools.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/appsmith.svg
+tags:
+  - productivity
+  - lowcode
+  - nocode
+  - no
+  - low
+  - platform
+versions:
+  - version: 2026.11.16
+    compose: compose.yaml
+    releasedAt: 2026-11-16
+    notes: |-
+      Once deployed, give a domain to: appsmith (port 80).
+      Documentation: https://appsmith.com
+    variables:
+      - name: APPSMITH_SENTRY_DSN
+        required: false
+      - name: APPSMITH_SMART_LOOK_ID
+        required: false
+    sha256: 9a061d80170f520c060506ab1eb6a32c124207060c0deb03f1417558e1ac6a97

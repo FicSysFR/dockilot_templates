@@ -1,0 +1,55 @@
+apiVersion: dockilot.io/repository/v1
+id: grist
+name: Grist
+description: Grist is a modern relational spreadsheet. It combines the flexibility of a spreadsheet with the robustness of a database.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/grist.svg
+tags:
+  - productivity
+  - lowcode
+  - nocode
+  - spreadsheet
+  - database
+  - relational
+versions:
+  - version: 2026.11.17
+    compose: compose.yaml
+    releasedAt: 2026-11-17
+    notes: |-
+      Once deployed, give a domain to: grist (port 8484).
+      Documentation: https://support.getgrist.com/
+    variables:
+      - name: SERVICE_URL_GRIST
+        description: Public address, with its scheme and without a slash at the end, such as https://app.example.com
+        required: true
+      - name: SERVICE_FQDN_GRIST
+        description: Public domain alone, such as app.example.com
+        required: true
+      - name: OIDC_IDP_ISSUER
+        required: true
+      - name: OIDC_IDP_CLIENT_ID
+        required: true
+      - name: OIDC_IDP_CLIENT_SECRET
+        required: true
+        secret: true
+        generate: none
+      - name: SERVICE_REALBASE64_128
+        description: "32 random bytes in Base64: openssl rand -base64 32"
+        required: true
+        secret: true
+        generate: base64:32
+      - name: ALLOWED_WEBHOOK_DOMAINS
+        required: false
+      - name: SERVICE_USER_POSTGRES
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_POSTGRES
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: FREE_COACHING_CALL_URL
+        required: false
+      - name: CONTACT_SUPPORT_URL
+        required: false
+    sha256: ca60a83a89c8b2d10fcab93338b639a2b5990acf6fcb53bc4961c71e0540915f

@@ -1,0 +1,42 @@
+apiVersion: dockilot.io/repository/v1
+id: sequin
+name: Sequin
+description: The fastest Postgres change data capture
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/sequin.svg
+tags:
+  - analytics
+  - postgres
+  - sync
+  - data
+versions:
+  - version: 2026.11.17
+    compose: compose.yaml
+    releasedAt: 2026-11-17
+    notes: |-
+      Once deployed, give a domain to: sequin (port 7376).
+      Coolify marks this template as outdated.
+      Documentation: https://sequinstream.com/docs/
+    variables:
+      - name: SERVICE_FQDN_SEQUIN
+        description: Public domain alone, such as app.example.com
+        required: true
+      - name: SERVICE_USER_POSTGRES
+        default: dockilot
+        description: Name of an account that is created
+        required: true
+      - name: SERVICE_PASSWORD_POSTGRES
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+      - name: SERVICE_REALBASE64_64_SECRETKEY
+        description: '64 random bytes in Base64: openssl rand -base64 64 | tr -d "\n"'
+        required: true
+        secret: true
+        generate: base64:64
+      - name: SERVICE_REALBASE64_VAULTKEY
+        description: "32 random bytes in Base64: openssl rand -base64 32"
+        required: true
+        secret: true
+        generate: base64:32
+    sha256: e7c10257751b4912eca15933d7684932d738464da4f9186fb8227538ac7db44b

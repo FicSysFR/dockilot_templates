@@ -1,0 +1,26 @@
+apiVersion: dockilot.io/repository/v1
+id: elasticsearch
+name: Elasticsearch
+description: Elasticsearch is free and Open Source, Distributed, RESTful Search Engine.
+icon: https://raw.githubusercontent.com/coollabsio/coolify/077debbb7ba728a12332f3243424d8cc425e1121/public/svgs/elasticsearch.svg
+tags:
+  - search
+  - engine
+  - fulltext
+  - full
+  - text
+  - elasticsearch
+versions:
+  - version: 2025.8.18
+    compose: compose.yaml
+    releasedAt: 2025-08-18
+    notes: |-
+      Once deployed, give a domain to: elasticsearch (port 9200).
+      Documentation: https://www.elastic.co/products/elasticsearch
+    variables:
+      - name: SERVICE_PASSWORD_ELASTICSEARCH
+        description: "32 letters and digits, such as the output of: openssl rand -hex 16"
+        required: true
+        secret: true
+        generate: alphanumeric:32
+    sha256: f1613139ae0e1394c60b6760107989743d0370c497022d1761e3425489df1d8f
